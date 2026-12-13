@@ -8,767 +8,14 @@ import streamlit as st
 # --------------------------------
 
 st.set_page_config(
-    page_title="EduMetric | Student Performance Prediction System",
+    page_title="EduMetric — Student Performance Prediction",
     page_icon="🎓",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="expanded",
 )
 
 # --------------------------------
-# 2. Custom SaaS CSS Styling
-# --------------------------------
-
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-    @keyframes fadeSlideIn {
-        from {
-            opacity: 0;
-            transform: translateY(6px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    /* Subtle White & Blue Gradient Page Background */
-    .stApp {
-        background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 38%, #FFFFFF 100%);
-        color: #0F172A;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-
-    .stApp p, .stApp li, .stApp label, .stApp input, .stApp button {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-
-    /* Hide Default Streamlit Branding */
-    #MainMenu { visibility: hidden; }
-    footer { visibility: hidden; }
-    header[data-testid="stHeader"] {
-        background-color: transparent;
-    }
-
-    .block-container {
-        max-width: 1120px;
-        padding-top: 1.75rem;
-        padding-bottom: 3rem;
-    }
-
-    /* Sidebar Design */
-    section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFF 100%) !important;
-        border-right: 1px solid #CBD5E1 !important;
-    }
-
-    section[data-testid="stSidebar"] > div {
-        padding-top: 1.5rem;
-    }
-
-    .sidebar-brand {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0 0.25rem 1.2rem 0.25rem;
-        margin-bottom: 1.15rem;
-        border-bottom: 1px solid #E2E8F0;
-    }
-
-    .sidebar-logo {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #FFFFFF;
-        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
-        flex-shrink: 0;
-    }
-
-    .sidebar-brand-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.25;
-    }
-
-    .sidebar-brand-name {
-        font-size: 1.1rem;
-        font-weight: 700;
-        color: #0F172A;
-        letter-spacing: -0.01em;
-    }
-
-    .sidebar-brand-sub {
-        font-size: 0.76rem;
-        font-weight: 500;
-        color: #334155;
-    }
-
-    .sidebar-section-label {
-        font-size: 0.72rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #334155;
-        margin: 0.25rem 0 0.65rem 0.25rem;
-    }
-
-    /* Sidebar Navigation Buttons */
-    section[data-testid="stSidebar"] .stButton {
-        margin-bottom: 0.4rem;
-    }
-
-    section[data-testid="stSidebar"] .stButton > button[kind="primary"],
-    section[data-testid="stSidebar"] .stButton > button[data-testid="baseButton-primary"],
-    section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-primary"] {
-        background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%) !important;
-        color: #1D4ED8 !important;
-        border: 1px solid #93C5FD !important;
-        border-left: 4px solid #2563EB !important;
-        border-radius: 10px !important;
-        font-weight: 600 !important;
-        justify-content: flex-start !important;
-        padding: 0.65rem 0.9rem !important;
-        box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08) !important;
-    }
-
-    section[data-testid="stSidebar"] .stButton > button[kind="secondary"],
-    section[data-testid="stSidebar"] .stButton > button[data-testid="baseButton-secondary"],
-    section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"] {
-        background-color: transparent !important;
-        color: #0F172A !important;
-        border: 1px solid transparent !important;
-        border-radius: 10px !important;
-        font-weight: 500 !important;
-        justify-content: flex-start !important;
-        padding: 0.65rem 0.9rem !important;
-        box-shadow: none !important;
-    }
-
-    section[data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover,
-    section[data-testid="stSidebar"] .stButton > button[data-testid="baseButton-secondary"]:hover,
-    section[data-testid="stSidebar"] .stButton > button[data-testid="stBaseButton-secondary"]:hover {
-        background-color: #F1F5F9 !important;
-        border-color: #CBD5E1 !important;
-        color: #0F172A !important;
-    }
-
-    .sidebar-step-tracker {
-        margin-top: 1.5rem;
-        padding: 1rem;
-        background-color: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-radius: 12px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-
-    .sidebar-tracker-title {
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: #0F172A;
-        margin-bottom: 0.7rem;
-    }
-
-    .tracker-item {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        padding: 0.35rem 0;
-        font-size: 0.82rem;
-        color: #334155;
-    }
-
-    .tracker-item.active {
-        color: #1D4ED8;
-        font-weight: 600;
-    }
-
-    .tracker-item.done {
-        color: #0F172A;
-        font-weight: 500;
-    }
-
-    .tracker-dot {
-        width: 22px;
-        height: 22px;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.75rem;
-        font-weight: 700;
-        flex-shrink: 0;
-        border: 1px solid #94A3B8;
-        color: #0F172A;
-        background-color: #FFFFFF;
-    }
-
-    .tracker-item.active .tracker-dot {
-        background-color: #2563EB;
-        border-color: #2563EB;
-        color: #FFFFFF;
-    }
-
-    .tracker-item.done .tracker-dot {
-        background-color: #DBEAFE;
-        border-color: #2563EB;
-        color: #1D4ED8;
-    }
-
-    /* Main Header Card */
-    .hero-header {
-        background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
-        border: 1px solid #BFDBFE;
-        border-radius: 14px;
-        padding: 1.5rem 1.75rem;
-        box-shadow: 0 4px 16px rgba(37, 99, 235, 0.07);
-        margin-bottom: 1.25rem;
-    }
-
-    .hero-badge {
-        display: inline-block;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: #1D4ED8;
-        background-color: #DBEAFE;
-        border: 1px solid #93C5FD;
-        border-radius: 999px;
-        padding: 0.22rem 0.75rem;
-        margin-bottom: 0.55rem;
-    }
-
-    .hero-title {
-        font-size: 1.7rem;
-        font-weight: 700;
-        color: #0F172A;
-        margin: 0 0 0.35rem 0;
-        letter-spacing: -0.02em;
-    }
-
-    .hero-subtitle {
-        font-size: 0.95rem;
-        color: #1E293B;
-        margin: 0;
-        line-height: 1.5;
-    }
-
-    /* Step Progress Indicator */
-    .progress-card {
-        background-color: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-radius: 12px;
-        padding: 1.1rem 1.4rem;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-        margin-bottom: 1.25rem;
-    }
-
-    .progress-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 0.65rem;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-    }
-
-    .progress-step-label {
-        font-size: 0.9rem;
-        font-weight: 700;
-        color: #1D4ED8;
-    }
-
-    .progress-step-name {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #0F172A;
-    }
-
-    .progress-track {
-        width: 100%;
-        height: 8px;
-        background-color: #E2E8F0;
-        border-radius: 999px;
-        overflow: hidden;
-        margin-bottom: 0.85rem;
-    }
-
-    .progress-fill {
-        height: 100%;
-        background: linear-gradient(90deg, #2563EB 0%, #3B82F6 100%);
-        border-radius: 999px;
-        transition: width 0.3s ease;
-    }
-
-    .step-pills {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.6rem;
-    }
-
-    .step-pill {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.5rem 0.75rem;
-        border-radius: 8px;
-        border: 1px solid #E2E8F0;
-        background-color: #F8FAFC;
-        font-size: 0.82rem;
-        color: #334155;
-        font-weight: 500;
-    }
-
-    .step-pill.active {
-        background-color: #EFF6FF;
-        border-color: #93C5FD;
-        color: #1D4ED8;
-        font-weight: 600;
-    }
-
-    .step-pill.completed {
-        background-color: #FFFFFF;
-        border-color: #BFDBFE;
-        color: #0F172A;
-        font-weight: 600;
-    }
-
-    .step-pill-num {
-        width: 22px;
-        height: 22px;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.74rem;
-        font-weight: 700;
-        background-color: #E2E8F0;
-        color: #0F172A;
-        flex-shrink: 0;
-    }
-
-    .step-pill.active .step-pill-num {
-        background-color: #2563EB;
-        color: #FFFFFF;
-    }
-
-    .step-pill.completed .step-pill-num {
-        background-color: #DBEAFE;
-        color: #1D4ED8;
-    }
-
-    /* Main Step Form Container */
-    div[data-testid="stVerticalBlockBorderWrapper"] {
-        background-color: #FFFFFF !important;
-        border: 1px solid #CBD5E1 !important;
-        border-radius: 14px !important;
-        padding: 1.5rem 1.75rem 1.75rem 1.75rem !important;
-        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05) !important;
-        animation: fadeSlideIn 0.25s ease-out;
-    }
-
-    .step-heading-block {
-        padding-bottom: 0.85rem;
-        margin-bottom: 1.15rem;
-        border-bottom: 1px solid #E2E8F0;
-    }
-
-    .step-heading-title {
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: #0F172A;
-        margin: 0 0 0.25rem 0;
-    }
-
-    .step-heading-desc {
-        font-size: 0.88rem;
-        color: #334155;
-        margin: 0;
-    }
-
-    /* Field Labels */
-    div[data-testid="stWidgetLabel"] label,
-    div[data-testid="stWidgetLabel"] p {
-        color: #0F172A !important;
-        font-weight: 600 !important;
-        font-size: 0.88rem !important;
-        margin-bottom: 0.3rem !important;
-    }
-
-    /* Transparent Select Boxes with Thin Black Border & Black Text/Arrow */
-    div[data-baseweb="select"] > div {
-        background-color: transparent !important;
-        background: transparent !important;
-        border: 1px solid #000000 !important;
-        border-radius: 8px !important;
-        min-height: 44px !important;
-        color: #000000 !important;
-        box-shadow: none !important;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    div[data-baseweb="select"] > div:hover {
-        border-color: #1D4ED8 !important;
-        background-color: rgba(239, 246, 255, 0.35) !important;
-    }
-
-    div[data-baseweb="select"] > div:focus-within {
-        background-color: transparent !important;
-        border-color: #2563EB !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
-    }
-
-    div[data-baseweb="select"] span,
-    div[data-baseweb="select"] input,
-    div[data-baseweb="select"] div {
-        color: #000000 !important;
-        background-color: transparent !important;
-        font-size: 0.92rem !important;
-    }
-
-    div[data-baseweb="select"] svg {
-        fill: #000000 !important;
-        color: #000000 !important;
-    }
-
-    /* Selectbox Dropdown Menu */
-    div[data-baseweb="popover"],
-    ul[data-baseweb="menu"],
-    div[role="listbox"] {
-        background-color: #FFFFFF !important;
-        border: 1px solid #000000 !important;
-        border-radius: 8px !important;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
-    }
-
-    ul[data-baseweb="menu"] li,
-    div[role="option"] {
-        background-color: #FFFFFF !important;
-        color: #000000 !important;
-        font-size: 0.9rem !important;
-    }
-
-    ul[data-baseweb="menu"] li:hover,
-    div[role="option"]:hover {
-        background-color: #EFF6FF !important;
-        color: #1D4ED8 !important;
-    }
-
-    /* Numerical Input Controls with Visible + and - Buttons */
-    div[data-testid="stNumberInput"] > div {
-        background-color: #FFFFFF !important;
-        border: 1px solid #0F172A !important;
-        border-radius: 8px !important;
-        min-height: 44px !important;
-        overflow: hidden;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    div[data-testid="stNumberInput"] > div:hover {
-        border-color: #1D4ED8 !important;
-    }
-
-    div[data-testid="stNumberInput"] > div:focus-within {
-        border-color: #2563EB !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18) !important;
-    }
-
-    div[data-testid="stNumberInput"] input {
-        background-color: #FFFFFF !important;
-        color: #000000 !important;
-        font-weight: 600 !important;
-        font-size: 0.94rem !important;
-        height: 42px !important;
-    }
-
-    div[data-testid="stNumberInput"] button {
-        background-color: #F8FAFC !important;
-        color: #000000 !important;
-        border-left: 1px solid #0F172A !important;
-        width: 38px !important;
-        height: 42px !important;
-        transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    div[data-testid="stNumberInput"] button:hover:not(:disabled) {
-        background-color: #DBEAFE !important;
-        color: #1D4ED8 !important;
-    }
-
-    div[data-testid="stNumberInput"] button:disabled {
-        opacity: 0.45 !important;
-    }
-
-    div[data-testid="stNumberInput"] button svg {
-        fill: #000000 !important;
-        color: #000000 !important;
-    }
-
-    /* Action Buttons inside Main Area */
-    .main-area-divider {
-        margin-top: 1.35rem;
-        margin-bottom: 1rem;
-        border-top: 1px solid #E2E8F0;
-    }
-
-    div[data-testid="stMain"] .stButton > button[kind="primary"],
-    div[data-testid="stMain"] .stButton > button[data-testid="baseButton-primary"],
-    div[data-testid="stMain"] .stButton > button[data-testid="stBaseButton-primary"] {
-        background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
-        color: #FFFFFF !important;
-        border: 1px solid #1D4ED8 !important;
-        border-radius: 8px !important;
-        padding: 0.65rem 1.35rem !important;
-        font-weight: 600 !important;
-        font-size: 0.95rem !important;
-        min-height: 44px !important;
-        box-shadow: 0 3px 10px rgba(37, 99, 235, 0.24) !important;
-        transition: transform 0.12s ease, box-shadow 0.15s ease !important;
-    }
-
-    div[data-testid="stMain"] .stButton > button[kind="primary"]:hover,
-    div[data-testid="stMain"] .stButton > button[data-testid="baseButton-primary"]:hover,
-    div[data-testid="stMain"] .stButton > button[data-testid="stBaseButton-primary"]:hover {
-        background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%) !important;
-        box-shadow: 0 5px 14px rgba(29, 78, 216, 0.32) !important;
-        transform: translateY(-1px);
-    }
-
-    div[data-testid="stMain"] .stButton > button[kind="secondary"],
-    div[data-testid="stMain"] .stButton > button[data-testid="baseButton-secondary"],
-    div[data-testid="stMain"] .stButton > button[data-testid="stBaseButton-secondary"] {
-        background-color: #FFFFFF !important;
-        color: #0F172A !important;
-        border: 1px solid #0F172A !important;
-        border-radius: 8px !important;
-        padding: 0.65rem 1.35rem !important;
-        font-weight: 600 !important;
-        font-size: 0.95rem !important;
-        min-height: 44px !important;
-        transition: background-color 0.15s ease, border-color 0.15s ease !important;
-    }
-
-    div[data-testid="stMain"] .stButton > button[kind="secondary"]:hover,
-    div[data-testid="stMain"] .stButton > button[data-testid="baseButton-secondary"]:hover,
-    div[data-testid="stMain"] .stButton > button[data-testid="stBaseButton-secondary"]:hover {
-        background-color: #F1F5F9 !important;
-        border-color: #1D4ED8 !important;
-        color: #1D4ED8 !important;
-    }
-
-    /* Prediction Results Cards */
-    .results-wrapper {
-        margin-top: 1.5rem;
-        animation: fadeSlideIn 0.25s ease-out;
-    }
-
-    .results-title {
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: #0F172A;
-        margin: 0 0 0.85rem 0;
-    }
-
-    .result-card {
-        background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-        border: 1px solid #CBD5E1;
-        border-radius: 12px;
-        padding: 1.5rem;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-        height: 100%;
-    }
-
-    .result-card-marks {
-        border-top: 4px solid #2563EB;
-    }
-
-    .result-card-pass {
-        border-top: 4px solid #16A34A;
-    }
-
-    .result-card-fail {
-        border-top: 4px solid #DC2626;
-    }
-
-    .result-label {
-        font-size: 0.8rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: #334155;
-        margin-bottom: 0.6rem;
-    }
-
-    .result-score {
-        font-size: 2.15rem;
-        font-weight: 700;
-        color: #0F172A;
-        line-height: 1.15;
-    }
-
-    .result-score span {
-        font-size: 1.1rem;
-        font-weight: 600;
-        color: #334155;
-    }
-
-    .result-subtext {
-        font-size: 0.88rem;
-        color: #334155;
-        margin-top: 0.55rem;
-        line-height: 1.45;
-    }
-
-    .status-badge-pass {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        padding: 0.45rem 1rem;
-        border-radius: 999px;
-        background-color: #DCFCE7;
-        border: 1px solid #86EFAC;
-        color: #166534;
-        font-size: 1.1rem;
-        font-weight: 700;
-    }
-
-    .status-badge-fail {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        padding: 0.45rem 1rem;
-        border-radius: 999px;
-        background-color: #FEE2E2;
-        border: 1px solid #FCA5A5;
-        color: #991B1B;
-        font-size: 1.1rem;
-        font-weight: 700;
-    }
-
-    .result-note {
-        margin-top: 1rem;
-        padding: 0.9rem 1.15rem;
-        background-color: #EFF6FF;
-        border: 1px solid #BFDBFE;
-        border-radius: 10px;
-        font-size: 0.87rem;
-        color: #0F172A;
-    }
-
-    /* Guide Cards */
-    .guide-card {
-        background-color: #FFFFFF;
-        border: 1px solid #CBD5E1;
-        border-radius: 12px;
-        padding: 1.35rem 1.5rem;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-        margin-bottom: 1rem;
-    }
-
-    .guide-card h3 {
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: #0F172A;
-        margin: 0 0 0.45rem 0;
-    }
-
-    .guide-card p, .guide-card li {
-        font-size: 0.92rem;
-        color: #1E293B;
-        line-height: 1.6;
-    }
-
-    /* Footer */
-    .app-footer {
-        margin-top: 2.5rem;
-        padding-top: 1.1rem;
-        border-top: 1px solid #CBD5E1;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        font-size: 0.84rem;
-        color: #334155;
-    }
-
-    @media (max-width: 768px) {
-        .step-pills {
-            grid-template-columns: 1fr;
-        }
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
-
-# --------------------------------
-# 3. Load Saved Models and Dataset
-# --------------------------------
-
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-
-
-@st.cache_resource
-def load_models():
-    reg = joblib.load(os.path.join(BASE_DIR, "regression_model.pkl"))
-    clf = joblib.load(os.path.join(BASE_DIR, "classification_model.pkl"))
-    cols = joblib.load(os.path.join(BASE_DIR, "feature_columns.pkl"))
-    return reg, clf, cols
-
-
-@st.cache_data
-def load_dataset():
-    return pd.read_csv(os.path.join(BASE_DIR, "student-mat.csv"), sep=";")
-
-
-reg_model, class_model, feature_columns = load_models()
-data = load_dataset()
-
-# --------------------------------
-# 4. Prediction Function
-# --------------------------------
-
-def predict_student(input_values):
-
-    input_columns = [
-        col for col in data.columns if col != "G3"
-    ]
-
-    input_data = dict(zip(input_columns, input_values))
-
-    student = pd.DataFrame([input_data])
-
-    # Convert categorical data into numerical data
-    student = pd.get_dummies(
-        student,
-        drop_first=True,
-        dtype=int
-    )
-
-    # Match training columns
-    student = student.reindex(
-        columns=feature_columns,
-        fill_value=0
-    )
-
-    # Regression prediction
-    marks = reg_model.predict(student)[0]
-
-    # Classification prediction
-    result = class_model.predict(student)[0]
-
-    status = "PASS" if result == 1 else "FAIL"
-
-    return float(marks), status
-
-
-# --------------------------------
-# 5. Full Field Names, Placeholders, & Option Labels
+# 2. Field Metadata & Display Mappings
 # --------------------------------
 
 FIELD_LABELS = {
@@ -812,6 +59,8 @@ FIELD_PLACEHOLDERS = {
     "address": "Select Address Type",
     "famsize": "Select Family Size",
     "Pstatus": "Select Living Status",
+    "Medu": "Select Mother's Education",
+    "Fedu": "Select Father's Education",
     "Mjob": "Select Mother's Occupation",
     "Fjob": "Select Father's Occupation",
     "reason": "Select Reason for Choosing School",
@@ -823,7 +72,7 @@ FIELD_PLACEHOLDERS = {
     "nursery": "Select Nursery Attendance Option",
     "higher": "Select Higher Education Interest",
     "internet": "Select Home Internet Access",
-    "romantic": "Select Romantic Relationship Status",
+    "romantic": "Select Relationship Status",
 }
 
 OPTION_LABELS = {
@@ -836,36 +85,50 @@ OPTION_LABELS = {
         "M": "Male",
     },
     "address": {
-        "U": "Urban Area",
-        "R": "Rural Area",
+        "U": "Urban",
+        "R": "Rural",
     },
     "famsize": {
+        "GT3": "Greater than 3 Members",
         "LE3": "3 or Fewer Members",
-        "GT3": "More than 3 Members",
     },
     "Pstatus": {
         "T": "Living Together",
         "A": "Living Apart",
     },
+    "Medu": {
+        0: "No Formal Education",
+        1: "Primary Education (Up to 4th Grade)",
+        2: "Middle School (5th to 9th Grade)",
+        3: "Secondary Education",
+        4: "Higher Education",
+    },
+    "Fedu": {
+        0: "No Formal Education",
+        1: "Primary Education (Up to 4th Grade)",
+        2: "Middle School (5th to 9th Grade)",
+        3: "Secondary Education",
+        4: "Higher Education",
+    },
     "Mjob": {
-        "teacher": "Teacher",
-        "health": "Healthcare",
-        "services": "Civil Services",
         "at_home": "At Home",
+        "health": "Healthcare",
         "other": "Other",
+        "services": "Civil Services",
+        "teacher": "Teacher",
     },
     "Fjob": {
-        "teacher": "Teacher",
-        "health": "Healthcare",
-        "services": "Civil Services",
         "at_home": "At Home",
+        "health": "Healthcare",
         "other": "Other",
+        "services": "Civil Services",
+        "teacher": "Teacher",
     },
     "reason": {
-        "home": "Close to Home",
-        "reputation": "School Reputation",
         "course": "Course Preference",
+        "home": "Close to Home",
         "other": "Other",
+        "reputation": "School Reputation",
     },
     "guardian": {
         "mother": "Mother",
@@ -882,13 +145,30 @@ OPTION_LABELS = {
     "romantic": {"yes": "Yes", "no": "No"},
 }
 
+FIELD_HELP = {
+    "age": "Student age in years.",
+    "traveltime": "1: Under 15 minutes, 2: 15 to 30 minutes, 3: 30 minutes to 1 hour, 4: Over 1 hour.",
+    "studytime": "1: Under 2 hours, 2: 2 to 5 hours, 3: 5 to 10 hours, 4: Over 10 hours per week.",
+    "failures": "Number of past class failures.",
+    "G1": "Score obtained in the first period examination (out of 20).",
+    "G2": "Score obtained in the second period examination (out of 20).",
+    "famrel": "Scale from 1 (Very Poor) to 5 (Excellent).",
+    "freetime": "Scale from 1 (Very Low) to 5 (Very High).",
+    "goout": "Scale from 1 (Very Low) to 5 (Very High).",
+    "Dalc": "Scale from 1 (Very Low) to 5 (Very High).",
+    "Walc": "Scale from 1 (Very Low) to 5 (Very High).",
+    "health": "Scale from 1 (Very Poor) to 5 (Very Good).",
+    "absences": "Total number of school absences.",
+}
+
 STEPS = [
     {
         "number": 1,
+        "title": "Student and Family Information",
         "short_title": "Student & Family",
-        "title": "Step 1: Student and Family Information",
-        "description": "Enter the student's personal profile, household details, and family background.",
-        "fields": [
+        "subtitle": "Provide basic demographic details, family background, and guardian information.",
+        "icon": "👤",
+        "columns": [
             "school",
             "sex",
             "age",
@@ -905,10 +185,11 @@ STEPS = [
     },
     {
         "number": 2,
-        "short_title": "Academic",
-        "title": "Step 2: Academic Information",
-        "description": "Provide study habits, educational support details, and prior period examination marks.",
-        "fields": [
+        "title": "Academic Information",
+        "short_title": "Academic Details",
+        "subtitle": "Enter study habits, educational support, and previous examination marks.",
+        "icon": "📚",
+        "columns": [
             "traveltime",
             "studytime",
             "failures",
@@ -921,10 +202,11 @@ STEPS = [
     },
     {
         "number": 3,
+        "title": "Lifestyle and Personal Information",
         "short_title": "Lifestyle & Personal",
-        "title": "Step 3: Lifestyle and Personal Information",
-        "description": "Complete extracurricular participation, daily routine, health, and attendance details.",
-        "fields": [
+        "subtitle": "Share extracurricular involvement, personal habits, health, and attendance details.",
+        "icon": "🌟",
+        "columns": [
             "activities",
             "nursery",
             "higher",
@@ -941,456 +223,1292 @@ STEPS = [
     },
 ]
 
+DROPDOWN_NUMERIC_COLUMNS = {"Medu", "Fedu"}
+
+# --------------------------------
+# 3. Custom White & Blue SaaS Styling
+# --------------------------------
+
+st.markdown(
+    """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Global Page Styling */
+html, body, .stApp {
+    background: linear-gradient(180deg, #EEF4FF 0%, #F8FBFF 42%, #FFFFFF 100%) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    color: #111827 !important;
+}
+
+/* Hide default Streamlit footer/menu while keeping header controls visible */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header[data-testid="stHeader"] {
+    background: transparent !important;
+}
+header[data-testid="stHeader"] button,
+header[data-testid="stHeader"] svg {
+    color: #111827 !important;
+    fill: #111827 !important;
+}
+
+.block-container {
+    max-width: 1120px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+/* Force crisp dark text across markdown containers */
+div[data-testid="stMarkdownContainer"],
+div[data-testid="stMarkdownContainer"] p,
+div[data-testid="stMarkdownContainer"] li,
+div[data-testid="stMarkdownContainer"] span {
+    color: #1F2937;
+}
+
+/* Sidebar Styling */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F3F8FF 100%) !important;
+    border-right: 1px solid #DBEAFE !important;
+}
+
+section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] span,
+section[data-testid="stSidebar"] label {
+    color: #111827 !important;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background: linear-gradient(135deg, #0F3D7A 0%, #1D4ED8 60%, #2563EB 100%);
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.18);
+    margin-bottom: 1.25rem;
+}
+
+.sidebar-logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    color: #FFFFFF !important;
+    flex-shrink: 0;
+}
+
+.sidebar-brand-text h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    line-height: 1.2 !important;
+}
+
+.sidebar-brand-text span {
+    font-size: 0.78rem !important;
+    color: #DBEAFE !important;
+    font-weight: 500 !important;
+}
+
+.sidebar-section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1E3A8A !important;
+    margin: 1.1rem 0 0.6rem 0;
+}
+
+.sidebar-step-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 10px;
+    margin-bottom: 0.45rem;
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    transition: all 0.2s ease;
+}
+
+.sidebar-step-item.active {
+    border-color: #2563EB;
+    background: #EFF6FF;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+}
+
+.sidebar-step-item.completed {
+    border-color: #BFDBFE;
+    background: #F8FAFF;
+}
+
+.sidebar-step-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: #E2E8F0;
+    color: #1E293B !important;
+}
+
+.sidebar-step-item.active .sidebar-step-badge {
+    background: #2563EB;
+    color: #FFFFFF !important;
+}
+
+.sidebar-step-item.completed .sidebar-step-badge {
+    background: #16A34A;
+    color: #FFFFFF !important;
+}
+
+.sidebar-step-label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #111827 !important;
+    line-height: 1.25;
+}
+
+.sidebar-step-sub {
+    font-size: 0.74rem;
+    color: #475569 !important;
+}
+
+.sidebar-info-card {
+    background: #FFFFFF;
+    border: 1px solid #DBEAFE;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    margin-top: 0.75rem;
+    box-shadow: 0 2px 10px rgba(30, 64, 175, 0.04);
+}
+
+.sidebar-info-card p {
+    margin: 0 !important;
+    font-size: 0.82rem !important;
+    line-height: 1.5 !important;
+    color: #334155 !important;
+}
+
+/* Top Brand Hero Header */
+.hero-card {
+    background: linear-gradient(135deg, #0F3D7A 0%, #1D4ED8 55%, #2563EB 100%);
+    border-radius: 18px;
+    padding: 1.9rem 2.25rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 14px 32px rgba(29, 78, 216, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.hero-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #FFFFFF !important;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.02em;
+}
+
+.hero-card h1 {
+    color: #FFFFFF !important;
+    font-size: 1.85rem !important;
+    font-weight: 800 !important;
+    margin: 0 0 0.45rem 0 !important;
+    letter-spacing: -0.02em;
+    line-height: 1.2 !important;
+}
+
+.hero-card p {
+    color: #E0ECFF !important;
+    font-size: 0.98rem !important;
+    margin: 0 !important;
+    line-height: 1.55 !important;
+    max-width: 720px;
+}
+
+/* Progress Stepper Card */
+.stepper-wrapper {
+    background: #FFFFFF;
+    border: 1px solid #DBEAFE;
+    border-radius: 16px;
+    padding: 1.15rem 1.5rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
+}
+
+.stepper-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.stepper-count {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #1D4ED8 !important;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 0.28rem 0.75rem;
+    border-radius: 999px;
+}
+
+.stepper-percent {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #334155 !important;
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 100%);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.stepper-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.step-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+}
+
+.step-pill.active {
+    background: #EFF6FF;
+    border-color: #2563EB;
+}
+
+.step-pill.completed {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+}
+
+.step-pill-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #CBD5E1;
+    color: #111827 !important;
+    flex-shrink: 0;
+}
+
+.step-pill.active .step-pill-num {
+    background: #2563EB;
+    color: #FFFFFF !important;
+}
+
+.step-pill.completed .step-pill-num {
+    background: #16A34A;
+    color: #FFFFFF !important;
+}
+
+.step-pill-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #111827 !important;
+}
+
+/* Main Step Card Container */
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"],
+.step-header-box {
+    animation: fadeSlideIn 0.25s ease-out;
+}
+
+.step-header-box {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8FBFF 100%);
+    border: 1px solid #DBEAFE;
+    border-left: 5px solid #2563EB;
+    border-radius: 14px;
+    padding: 1.15rem 1.4rem;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+}
+
+.step-header-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0F172A !important;
+    margin: 0 0 0.25rem 0;
+}
+
+.step-header-subtitle {
+    font-size: 0.92rem;
+    color: #475569 !important;
+    margin: 0;
+}
+
+/* Styled Card Container using st.container(border=True) */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border: 1px solid #BFDBFE !important;
+    border-radius: 16px !important;
+    padding: 1.35rem 1.5rem 1.5rem 1.5rem !important;
+    box-shadow: 0 10px 28px rgba(30, 64, 175, 0.06) !important;
+}
+
+/* Widget Labels & Help Icon */
+div[data-testid="stWidgetLabel"] label,
+div[data-testid="stWidgetLabel"] p {
+    color: #111827 !important;
+    font-weight: 600 !important;
+    font-size: 0.89rem !important;
+    margin-bottom: 0.2rem !important;
+}
+
+div[data-testid="stTooltipIcon"] svg {
+    color: #1D4ED8 !important;
+    fill: #1D4ED8 !important;
+    stroke: #1D4ED8 !important;
+}
+
+/* Select Box Design: Transparent Background, Thin Black Border, Black Text & Arrow */
+div[data-baseweb="select"] > div {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: 1px solid #111827 !important;
+    border-radius: 10px !important;
+    min-height: 44px !important;
+    color: #111827 !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div[data-baseweb="select"] > div:hover {
+    border-color: #1D4ED8 !important;
+}
+
+div[data-baseweb="select"] > div:focus-within {
+    background-color: transparent !important;
+    border-color: #1D4ED8 !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] div,
+div[data-baseweb="select"] input {
+    background-color: transparent !important;
+    color: #111827 !important;
+    font-size: 0.93rem !important;
+}
+
+div[data-baseweb="select"] input::placeholder {
+    color: #374151 !important;
+    opacity: 1 !important;
+}
+
+div[data-baseweb="select"] svg {
+    fill: #111827 !important;
+    color: #111827 !important;
+}
+
+/* Dropdown Popover Menu */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+ul[data-baseweb="menu"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+}
+
+ul[data-baseweb="menu"] li,
+ul[data-baseweb="menu"] li span,
+ul[data-baseweb="menu"] li div {
+    color: #111827 !important;
+    background-color: transparent !important;
+    font-size: 0.92rem !important;
+}
+
+ul[data-baseweb="menu"] li:hover,
+ul[data-baseweb="menu"] li[aria-selected="true"] {
+    background-color: #EFF6FF !important;
+    color: #1D4ED8 !important;
+}
+
+/* Numerical Input Design: Thin Dark Border & Visible +/- Stepper Buttons */
+div[data-testid="stNumberInput"] > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #1E293B !important;
+    border-radius: 10px !important;
+    min-height: 44px !important;
+    overflow: hidden !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+div[data-testid="stNumberInput"] > div:hover {
+    border-color: #1D4ED8 !important;
+}
+
+div[data-testid="stNumberInput"] > div:focus-within {
+    border-color: #1D4ED8 !important;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+div[data-testid="stNumberInput"] div[data-baseweb="base-input"],
+div[data-testid="stNumberInput"] div[data-baseweb="input"] {
+    border: none !important;
+    background-color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+div[data-testid="stNumberInput"] input {
+    background-color: #FFFFFF !important;
+    color: #111827 !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+}
+
+div[data-testid="stNumberInput"] button {
+    background-color: #F8FAFC !important;
+    color: #111827 !important;
+    border-left: 1px solid #CBD5E1 !important;
+    min-width: 36px !important;
+    transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+div[data-testid="stNumberInput"] button:hover:not(:disabled) {
+    background-color: #1D4ED8 !important;
+    color: #FFFFFF !important;
+}
+
+div[data-testid="stNumberInput"] button:disabled {
+    opacity: 0.45 !important;
+    color: #64748B !important;
+}
+
+div[data-testid="stNumberInput"] button svg {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+    color: inherit !important;
+}
+
+/* Primary & Secondary Buttons */
+div.stButton > button[kind="primary"],
+button[data-testid="baseButton-primary"],
+button[data-testid="stBaseButton-primary"] {
+    background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    min-height: 46px !important;
+    padding: 0.65rem 1.4rem !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25) !important;
+    transition: transform 0.15s ease, box-shadow 0.2s ease !important;
+}
+
+div.stButton > button[kind="primary"] *,
+button[data-testid="baseButton-primary"] *,
+button[data-testid="stBaseButton-primary"] * {
+    color: #FFFFFF !important;
+}
+
+div.stButton > button[kind="primary"]:hover,
+button[data-testid="baseButton-primary"]:hover,
+button[data-testid="stBaseButton-primary"]:hover {
+    background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 100%) !important;
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.34) !important;
+    transform: translateY(-1px);
+}
+
+div.stButton > button[kind="secondary"],
+button[data-testid="baseButton-secondary"],
+button[data-testid="stBaseButton-secondary"] {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    border: 1px solid #94A3B8 !important;
+    border-radius: 10px !important;
+    min-height: 46px !important;
+    padding: 0.65rem 1.4rem !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    transition: all 0.15s ease !important;
+}
+
+div.stButton > button[kind="secondary"] *,
+button[data-testid="baseButton-secondary"] *,
+button[data-testid="stBaseButton-secondary"] * {
+    color: #111827 !important;
+}
+
+div.stButton > button[kind="secondary"]:hover,
+button[data-testid="baseButton-secondary"]:hover,
+button[data-testid="stBaseButton-secondary"]:hover {
+    background: #EFF6FF !important;
+    border-color: #1D4ED8 !important;
+    color: #1D4ED8 !important;
+}
+
+div.stButton > button[kind="secondary"]:hover *,
+button[data-testid="baseButton-secondary"]:hover *,
+button[data-testid="stBaseButton-secondary"]:hover * {
+    color: #1D4ED8 !important;
+}
+
+/* Validation Alert Box */
+.validation-box {
+    background: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    border-left: 5px solid #DC2626;
+    border-radius: 12px;
+    padding: 0.95rem 1.2rem;
+    margin-bottom: 1.15rem;
+}
+
+.validation-box-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #991B1B !important;
+    margin: 0 0 0.3rem 0;
+}
+
+.validation-box-text {
+    font-size: 0.87rem;
+    color: #7F1D1D !important;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Results Cards */
+.result-card {
+    background: #FFFFFF;
+    border: 1px solid #BFDBFE;
+    border-radius: 16px;
+    padding: 1.6rem 1.75rem;
+    box-shadow: 0 8px 24px rgba(30, 64, 175, 0.08);
+    height: 100%;
+}
+
+.result-card-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #1E3A8A !important;
+    margin-bottom: 0.5rem;
+}
+
+.result-score-value {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1D4ED8 !important;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+}
+
+.result-score-sub {
+    font-size: 0.9rem;
+    color: #475569 !important;
+    margin-bottom: 0.85rem;
+}
+
+.score-bar-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.score-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 100%);
+    border-radius: 999px;
+}
+
+.status-card-pass {
+    background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+    border: 1px solid #86EFAC;
+    border-left: 6px solid #16A34A;
+    border-radius: 16px;
+    padding: 1.6rem 1.75rem;
+    box-shadow: 0 8px 24px rgba(22, 163, 74, 0.08);
+    height: 100%;
+}
+
+.status-card-fail {
+    background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+    border: 1px solid #FCA5A5;
+    border-left: 6px solid #DC2626;
+    border-radius: 16px;
+    padding: 1.6rem 1.75rem;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.08);
+    height: 100%;
+}
+
+.status-badge-pass {
+    display: inline-block;
+    background: #16A34A;
+    color: #FFFFFF !important;
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 0.45rem 1.15rem;
+    border-radius: 10px;
+    margin: 0.35rem 0 0.75rem 0;
+    letter-spacing: 0.03em;
+}
+
+.status-badge-fail {
+    display: inline-block;
+    background: #DC2626;
+    color: #FFFFFF !important;
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 0.45rem 1.15rem;
+    border-radius: 10px;
+    margin: 0.35rem 0 0.75rem 0;
+    letter-spacing: 0.03em;
+}
+
+.status-desc {
+    font-size: 0.92rem;
+    color: #1F2937 !important;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+    margin-top: 1.25rem;
+}
+
+.summary-mini-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+}
+
+.summary-mini-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #475569 !important;
+    margin-bottom: 0.25rem;
+}
+
+.summary-mini-val {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0F172A !important;
+}
+
+.info-banner {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 12px;
+    padding: 0.95rem 1.2rem;
+    margin-top: 1.25rem;
+    font-size: 0.88rem;
+    color: #1E3A8A !important;
+}
+
+/* Footer */
+.app-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid #DBEAFE;
+    text-align: center;
+    font-size: 0.84rem;
+    color: #475569 !important;
+}
+
+@media (max-width: 768px) {
+    .stepper-grid,
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-card {
+        padding: 1.4rem 1.3rem;
+    }
+}
+</style>
+""",
+    unsafe_allow_html=True,
+)
+
+# --------------------------------
+# 4. Load Saved Models and Data
+# --------------------------------
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+@st.cache_resource
+def load_models():
+    regression_model = joblib.load(
+        os.path.join(BASE_DIR, "regression_model.pkl")
+    )
+    classification_model = joblib.load(
+        os.path.join(BASE_DIR, "classification_model.pkl")
+    )
+    columns = joblib.load(
+        os.path.join(BASE_DIR, "feature_columns.pkl")
+    )
+    return regression_model, classification_model, columns
+
+
+@st.cache_data
+def load_dataset():
+    return pd.read_csv(
+        os.path.join(BASE_DIR, "student-mat.csv"),
+        sep=";",
+    )
+
+
+reg_model, class_model, feature_columns = load_models()
+data = load_dataset()
 input_columns = [col for col in data.columns if col != "G3"]
 
-# Ensure any extra columns present in the dataset are included in Step 3
-mapped_fields = {col for step in STEPS for col in step["fields"]}
-for col in input_columns:
-    if col not in mapped_fields:
-        STEPS[2]["fields"].append(col)
-
 # --------------------------------
-# 6. Session State Initialization
+# 5. Helper & Prediction Functions
 # --------------------------------
 
-if "active_page" not in st.session_state:
-    st.session_state.active_page = "Performance Prediction"
 
-if "current_step" not in st.session_state:
-    st.session_state.current_step = 1
-
-if "form_values" not in st.session_state:
-    initial_values = {}
-    for col in input_columns:
-        if data[col].dtype == "object":
-            initial_values[col] = None
-        else:
-            initial_values[col] = int(data[col].median())
-    st.session_state.form_values = initial_values
-
-if "validation_error" not in st.session_state:
-    st.session_state.validation_error = None
-
-if "prediction_result" not in st.session_state:
-    st.session_state.prediction_result = None
-
-# --------------------------------
-# 7. Helper Functions
-# --------------------------------
-
-def get_field_label(column):
-    return FIELD_LABELS.get(column, column.replace("_", " ").title())
+def format_option(column, value):
+    mapping = OPTION_LABELS.get(column, {})
+    if value in mapping:
+        return mapping[value]
+    return str(value).replace("_", " ").title()
 
 
-def get_step_fields(step_number):
-    step_def = STEPS[step_number - 1]
-    return [col for col in step_def["fields"] if col in input_columns]
+def is_dropdown_column(column):
+    return data[column].dtype == "object" or column in DROPDOWN_NUMERIC_COLUMNS
 
 
-def validate_fields(columns_to_check):
-    missing = []
-    for col in columns_to_check:
-        val = st.session_state.form_values.get(col)
-        if val is None or (isinstance(val, str) and val.strip() == ""):
-            missing.append(get_field_label(col))
-    return missing
-
-
-def render_field(column):
-    label = get_field_label(column)
-
-    if data[column].dtype == "object":
-        options = sorted(data[column].dropna().unique().tolist())
-        saved_val = st.session_state.form_values.get(column)
-        default_index = options.index(saved_val) if saved_val in options else None
-        placeholder = FIELD_PLACEHOLDERS.get(column, f"Select {label}")
-        label_map = OPTION_LABELS.get(column, {})
-
-        selected = st.selectbox(
-            label=label,
-            options=options,
-            index=default_index,
-            placeholder=placeholder,
-            format_func=lambda opt, m=label_map: m.get(opt, str(opt)),
-            key=f"widget_{column}"
-        )
-        st.session_state.form_values[column] = selected
-        return
-
+def get_numeric_bounds(column):
     minimum = int(data[column].min())
     maximum = int(data[column].max())
     default = int(data[column].median())
-    saved_val = st.session_state.form_values.get(column, default)
-    if saved_val is None:
-        saved_val = default
-    saved_val = max(minimum, min(maximum, int(saved_val)))
-
-    if minimum < maximum:
-        entered = st.number_input(
-            label=label,
-            min_value=minimum,
-            max_value=maximum,
-            value=saved_val,
-            step=1,
-            key=f"widget_{column}"
-        )
-    else:
-        entered = st.number_input(
-            label=label,
-            value=saved_val,
-            step=1,
-            key=f"widget_{column}"
-        )
-
-    st.session_state.form_values[column] = int(entered)
+    default = max(minimum, min(maximum, default))
+    return minimum, maximum, default
 
 
-def reset_assessment():
+def init_session_state():
+    if "current_step" not in st.session_state:
+        st.session_state.current_step = 1
+    if "form_data" not in st.session_state:
+        st.session_state.form_data = {}
+    if "show_results" not in st.session_state:
+        st.session_state.show_results = False
+    if "prediction_result" not in st.session_state:
+        st.session_state.prediction_result = None
+    if "validation_errors" not in st.session_state:
+        st.session_state.validation_errors = []
+
+    # Pre-populate numeric defaults so all steps remain valid and editable
     for col in input_columns:
-        if data[col].dtype == "object":
-            st.session_state.form_values[col] = None
-        else:
-            st.session_state.form_values[col] = int(data[col].median())
+        if not is_dropdown_column(col) and col not in st.session_state.form_data:
+            _, _, default = get_numeric_bounds(col)
+            st.session_state.form_data[col] = default
+
+
+def reset_application():
     st.session_state.current_step = 1
-    st.session_state.validation_error = None
+    st.session_state.form_data = {}
+    st.session_state.show_results = False
     st.session_state.prediction_result = None
+    st.session_state.validation_errors = []
+    for key in list(st.session_state.keys()):
+        if key.startswith("widget_"):
+            del st.session_state[key]
+    init_session_state()
+
+
+def validate_columns(columns):
+    missing_fields = []
+    for col in columns:
+        val = st.session_state.form_data.get(col)
+        if val is None or val == "":
+            missing_fields.append(FIELD_LABELS.get(col, col))
+        elif not is_dropdown_column(col):
+            minimum, maximum, _ = get_numeric_bounds(col)
+            if val < minimum or val > maximum:
+                missing_fields.append(
+                    f"{FIELD_LABELS.get(col, col)} (must be between {minimum} and {maximum})"
+                )
+    return missing_fields
+
+
+def predict_student(input_values):
+    input_data = dict(zip(input_columns, input_values))
+
+    student = pd.DataFrame([input_data])
+
+    # Convert categorical data into numerical data
+    student = pd.get_dummies(
+        student,
+        drop_first=True,
+        dtype=int,
+    )
+
+    # Match training columns
+    student = student.reindex(
+        columns=feature_columns,
+        fill_value=0,
+    )
+
+    # Regression prediction
+    marks = reg_model.predict(student)[0]
+
+    # Classification prediction
+    result = class_model.predict(student)[0]
+
+    status = "PASS" if result == 1 else "FAIL"
+
+    return float(marks), status
+
+
+def render_field_input(column):
+    label = FIELD_LABELS.get(column, column)
+    help_text = FIELD_HELP.get(column)
+
+    if is_dropdown_column(column):
+        raw_options = data[column].dropna().unique().tolist()
+        if column in DROPDOWN_NUMERIC_COLUMNS:
+            options = sorted(int(x) for x in raw_options)
+        else:
+            options = sorted(raw_options)
+
+        saved_val = st.session_state.form_data.get(column)
+        default_index = options.index(saved_val) if saved_val in options else None
+
+        value = st.selectbox(
+            label=label,
+            options=options,
+            index=default_index,
+            placeholder=FIELD_PLACEHOLDERS.get(column, f"Select {label}"),
+            format_func=lambda val, col=column: format_option(col, val),
+            help=help_text,
+            key=f"widget_{column}",
+        )
+        st.session_state.form_data[column] = value
+    else:
+        minimum, maximum, default = get_numeric_bounds(column)
+        saved_val = st.session_state.form_data.get(column, default)
+        if saved_val is None:
+            saved_val = default
+        current_val = max(minimum, min(maximum, int(saved_val)))
+
+        if minimum < maximum:
+            value = st.number_input(
+                label=label,
+                min_value=minimum,
+                max_value=maximum,
+                value=current_val,
+                step=1,
+                help=help_text,
+                key=f"widget_{column}",
+            )
+        else:
+            value = st.number_input(
+                label=label,
+                value=current_val,
+                step=1,
+                help=help_text,
+                key=f"widget_{column}",
+            )
+        st.session_state.form_data[column] = int(value)
+
+
+init_session_state()
 
 # --------------------------------
-# 8. Sidebar Navigation
+# 6. Sidebar Navigation & Guide
 # --------------------------------
 
 with st.sidebar:
     st.markdown(
         """
-        <div class="sidebar-brand">
-            <div class="sidebar-logo">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                    <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-                </svg>
-            </div>
-            <div class="sidebar-brand-text">
-                <span class="sidebar-brand-name">EduMetric</span>
-                <span class="sidebar-brand-sub">Performance Portal</span>
-            </div>
-        </div>
-        <div class="sidebar-section-label">Menu</div>
-        """,
-        unsafe_allow_html=True
+<div class="sidebar-brand">
+    <div class="sidebar-logo-icon">🎓</div>
+    <div class="sidebar-brand-text">
+        <h2>EduMetric</h2>
+        <span>Academic Analytics</span>
+    </div>
+</div>
+""",
+        unsafe_allow_html=True,
     )
 
-    nav_options = [
-        ("Performance Prediction", "📋  Performance Prediction"),
-        ("Assessment Guide", "📘  Assessment Guide"),
-    ]
+    st.markdown(
+        '<div class="sidebar-section-title">Assessment Progress</div>',
+        unsafe_allow_html=True,
+    )
 
-    for nav_key, nav_label in nav_options:
-        btn_type = "primary" if st.session_state.active_page == nav_key else "secondary"
-        if st.button(nav_label, key=f"sidebar_nav_{nav_key}", type=btn_type, use_container_width=True):
-            st.session_state.active_page = nav_key
-            st.rerun()
-
-    # Step Progress Summary in Sidebar
-    tracker_rows = []
-    for step_info in STEPS:
-        s_num = step_info["number"]
-        s_name = step_info["short_title"]
-        if s_num < st.session_state.current_step:
-            cls = "tracker-item done"
-            symbol = "✓"
-        elif s_num == st.session_state.current_step:
-            cls = "tracker-item active"
-            symbol = str(s_num)
+    for step in STEPS:
+        step_num = step["number"]
+        if st.session_state.show_results or step_num < st.session_state.current_step:
+            state_class = "completed"
+            badge_text = "✓"
+            sub_text = "Completed"
+        elif step_num == st.session_state.current_step:
+            state_class = "active"
+            badge_text = str(step_num)
+            sub_text = "In Progress"
         else:
-            cls = "tracker-item"
-            symbol = str(s_num)
-        tracker_rows.append(
-            f'<div class="{cls}"><span class="tracker-dot">{symbol}</span><span>{s_name}</span></div>'
-        )
+            state_class = ""
+            badge_text = str(step_num)
+            sub_text = "Upcoming"
 
-    st.markdown(
-        f"""
-        <div class="sidebar-step-tracker">
-            <div class="sidebar-tracker-title">Assessment Progress</div>
-            {"".join(tracker_rows)}
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-# --------------------------------
-# 9. Main Content Views
-# --------------------------------
-
-if st.session_state.active_page == "Performance Prediction":
-
-    st.markdown(
-        """
-        <div class="hero-header">
-            <span class="hero-badge">EduMetric Platform</span>
-            <h1 class="hero-title">Student Performance Prediction System</h1>
-            <p class="hero-subtitle">
-                Complete the three-step student assessment below to estimate final examination marks and overall pass status.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    current_step = st.session_state.current_step
-    active_step_info = STEPS[current_step - 1]
-    progress_percent = int((current_step / 3) * 100)
-
-    # Progress Bar & Step Pills
-    pills_html = []
-    for step_info in STEPS:
-        s_num = step_info["number"]
-        if s_num < current_step:
-            pill_cls = "step-pill completed"
-            pill_num = "✓"
-        elif s_num == current_step:
-            pill_cls = "step-pill active"
-            pill_num = str(s_num)
-        else:
-            pill_cls = "step-pill"
-            pill_num = str(s_num)
-        pills_html.append(
-            f'<div class="{pill_cls}"><span class="step-pill-num">{pill_num}</span><span>{step_info["short_title"]}</span></div>'
-        )
-
-    st.markdown(
-        f"""
-        <div class="progress-card">
-            <div class="progress-top">
-                <span class="progress-step-label">Step {current_step} of 3</span>
-                <span class="progress-step-name">{active_step_info["title"]}</span>
-            </div>
-            <div class="progress-track">
-                <div class="progress-fill" style="width: {progress_percent}%;"></div>
-            </div>
-            <div class="step-pills">
-                {"".join(pills_html)}
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    # Current Step Form Card (Only Current Step Is Rendered)
-    with st.container(border=True):
         st.markdown(
             f"""
-            <div class="step-heading-block">
-                <h2 class="step-heading-title">{active_step_info["title"]}</h2>
-                <p class="step-heading-desc">{active_step_info["description"]}</p>
-            </div>
-            """,
-            unsafe_allow_html=True
+<div class="sidebar-step-item {state_class}">
+    <div class="sidebar-step-badge">{badge_text}</div>
+    <div>
+        <div class="sidebar-step-label">Step {step_num}: {step['short_title']}</div>
+        <div class="sidebar-step-sub">{sub_text}</div>
+    </div>
+</div>
+""",
+            unsafe_allow_html=True,
         )
-
-        step_fields = get_step_fields(current_step)
-        cols = st.columns(3)
-
-        for idx, col_name in enumerate(step_fields):
-            with cols[idx % 3]:
-                render_field(col_name)
-
-        if st.session_state.validation_error:
-            st.error(st.session_state.validation_error)
-
-        st.markdown('<div class="main-area-divider"></div>', unsafe_allow_html=True)
-
-        # Navigation Buttons per Step
-        if current_step == 1:
-            nav_spacer, nav_next = st.columns([4, 1])
-            with nav_next:
-                if st.button("Next →", key="btn_next_step1", type="primary", use_container_width=True):
-                    missing_fields = validate_fields(step_fields)
-                    if missing_fields:
-                        st.session_state.validation_error = (
-                            "Please complete all required fields before proceeding: "
-                            + ", ".join(missing_fields)
-                            + "."
-                        )
-                        st.rerun()
-                    else:
-                        st.session_state.validation_error = None
-                        st.session_state.current_step = 2
-                        st.rerun()
-
-        elif current_step == 2:
-            nav_prev, nav_spacer, nav_next = st.columns([1, 3, 1])
-            with nav_prev:
-                if st.button("← Previous", key="btn_prev_step2", type="secondary", use_container_width=True):
-                    st.session_state.validation_error = None
-                    st.session_state.current_step = 1
-                    st.rerun()
-            with nav_next:
-                if st.button("Next →", key="btn_next_step2", type="primary", use_container_width=True):
-                    missing_fields = validate_fields(step_fields)
-                    if missing_fields:
-                        st.session_state.validation_error = (
-                            "Please complete all required fields before proceeding: "
-                            + ", ".join(missing_fields)
-                            + "."
-                        )
-                        st.rerun()
-                    else:
-                        st.session_state.validation_error = None
-                        st.session_state.current_step = 3
-                        st.rerun()
-
-        elif current_step == 3:
-            nav_prev, nav_spacer, nav_predict = st.columns([1, 2.5, 1.5])
-            with nav_prev:
-                if st.button("← Previous", key="btn_prev_step3", type="secondary", use_container_width=True):
-                    st.session_state.validation_error = None
-                    st.session_state.current_step = 2
-                    st.rerun()
-            with nav_predict:
-                if st.button("Predict Performance", key="btn_predict_final", type="primary", use_container_width=True):
-                    missing_all = validate_fields(input_columns)
-                    if missing_all:
-                        st.session_state.validation_error = (
-                            "Please complete all required fields before predicting: "
-                            + ", ".join(missing_all)
-                            + "."
-                        )
-                        st.rerun()
-                    else:
-                        try:
-                            ordered_inputs = [st.session_state.form_values[col] for col in input_columns]
-                            marks, status = predict_student(ordered_inputs)
-                            st.session_state.validation_error = None
-                            st.session_state.prediction_result = {
-                                "marks": marks,
-                                "status": status,
-                            }
-                        except Exception as e:
-                            st.session_state.validation_error = f"Unable to generate prediction: {e}"
-                        st.rerun()
-
-    # Separate Professional Results Section
-    if st.session_state.prediction_result is not None:
-        marks = st.session_state.prediction_result["marks"]
-        status = st.session_state.prediction_result["status"]
-        is_pass = status == "PASS"
-
-        st.markdown(
-            '<div class="results-wrapper"><h2 class="results-title">Prediction Results</h2></div>',
-            unsafe_allow_html=True
-        )
-
-        res_col1, res_col2 = st.columns(2)
-
-        with res_col1:
-            st.markdown(
-                f"""
-                <div class="result-card result-card-marks">
-                    <div class="result-label">Predicted Final Marks</div>
-                    <div class="result-score">{marks:.2f} <span>/ 20</span></div>
-                    <div class="result-subtext">
-                        Estimated final examination score on the standard 0 to 20 academic scale.
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
-
-        with res_col2:
-            card_cls = "result-card-pass" if is_pass else "result-card-fail"
-            badge_cls = "status-badge-pass" if is_pass else "status-badge-fail"
-            badge_icon = (
-                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
-                if is_pass
-                else '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
-            )
-            outcome_msg = (
-                "The student is projected to meet the passing standard."
-                if is_pass
-                else "The student may require additional academic support to reach the passing standard."
-            )
-
-            st.markdown(
-                f"""
-                <div class="result-card {card_cls}">
-                    <div class="result-label">Student Result</div>
-                    <div>
-                        <span class="{badge_cls}">{badge_icon} {status}</span>
-                    </div>
-                    <div class="result-subtext">{outcome_msg}</div>
-                </div>
-                """,
-                unsafe_allow_html=True
-            )
-
-        st.markdown(
-            """
-            <div class="result-note">
-                <strong>Advisory Note:</strong> Predicted marks and Pass or Fail outcomes are estimates intended to support academic advising and timely student guidance.
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-        reset_spacer, reset_col = st.columns([4, 1.3])
-        with reset_col:
-            if st.button("Start New Assessment", key="btn_reset_assessment", type="secondary", use_container_width=True):
-                reset_assessment()
-                st.rerun()
-
-elif st.session_state.active_page == "Assessment Guide":
 
     st.markdown(
         """
-        <div class="hero-header">
-            <span class="hero-badge">User Guide</span>
-            <h1 class="hero-title">Assessment Guide</h1>
-            <p class="hero-subtitle">
-                Overview of the three-step student assessment process and how to interpret your results.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
+<div class="sidebar-info-card">
+    <p><strong>How EduMetric Works</strong><br>
+    Complete all three steps with student background, academic records, and lifestyle details to receive an estimated final examination score and pass/fail status.</p>
+</div>
+""",
+        unsafe_allow_html=True,
     )
 
-    st.markdown(
-        """
-        <div class="guide-card">
-            <h3>1. Step-by-Step Information Collection</h3>
-            <ul>
-                <li><strong>Step 1 – Student and Family Information:</strong> Captures school selection, gender, age, home address type, family size, parent details, and guardian information.</li>
-                <li><strong>Step 2 – Academic Information:</strong> Records travel time, weekly study time, previous class failures, educational support, and first and second period examination marks.</li>
-                <li><strong>Step 3 – Lifestyle and Personal Information:</strong> Collects extracurricular activities, internet access, family relationship quality, free time, health status, and school absences.</li>
-            </ul>
-        </div>
-        <div class="guide-card">
-            <h3>2. Interpreting Numerical Scales</h3>
-            <p>
-                Several fields—such as Parent Education Level, Travel Time to School, Family Relationship Quality, Free Time After School, Going Out with Friends, Alcohol Consumption, and Current Health Status—use structured numerical rating scales bounded automatically to valid values. Use the <strong>+</strong> and <strong>−</strong> buttons to adjust each value accurately.
-            </p>
-        </div>
-        <div class="guide-card">
-            <h3>3. Understanding Prediction Results</h3>
-            <p>
-                After submitting Step 3, EduMetric provides two clear indicators: <strong>Predicted Final Marks</strong> (scored out of 20) and <strong>Student Result</strong> (<strong>PASS</strong> or <strong>FAIL</strong>) to help educators and families plan timely academic support.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+    st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
+
+    if st.button("Reset Assessment", type="secondary", use_container_width=True):
+        reset_application()
+        st.rerun()
 
 # --------------------------------
-# 10. Clean Footer
+# 7. Top Hero Header
 # --------------------------------
 
 st.markdown(
     """
-    <div class="app-footer">
-        <span><strong>EduMetric</strong> &middot; Student Performance Prediction System</span>
-        <span>Built for clarity, accuracy, and educational support</span>
+<div class="hero-card">
+    <div>
+        <div class="hero-brand-pill">🎓 EduMetric • Academic Performance Platform</div>
+        <h1>Student Performance Prediction System</h1>
+        <p>A structured three-step assessment to estimate final examination marks and overall academic standing from student, family, academic, and lifestyle profiles.</p>
     </div>
-    """,
-    unsafe_allow_html=True
+</div>
+""",
+    unsafe_allow_html=True,
+)
+
+# --------------------------------
+# 8. Results View or Multi-Step Form
+# --------------------------------
+
+if st.session_state.show_results and st.session_state.prediction_result is not None:
+    res = st.session_state.prediction_result
+    marks = res["marks"]
+    status = res["status"]
+    score_pct = max(0.0, min(100.0, (marks / 20.0) * 100.0))
+
+    st.markdown(
+        """
+<div class="step-header-box">
+    <div class="step-header-title">📊 Student Performance Results</div>
+    <p class="step-header-subtitle">Estimated academic outcome based on the complete three-step student assessment.</p>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    res_col1, res_col2 = st.columns(2, gap="large")
+
+    with res_col1:
+        st.markdown(
+            f"""
+<div class="result-card">
+    <div class="result-card-label">Predicted Final Marks</div>
+    <div class="result-score-value">{marks:.2f} / 20</div>
+    <div class="result-score-sub">Estimated Final Examination Score ({score_pct:.1f}%)</div>
+    <div class="score-bar-track">
+        <div class="score-bar-fill" style="width: {score_pct:.1f}%;"></div>
+    </div>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+
+    with res_col2:
+        if status == "PASS":
+            st.markdown(
+                """
+<div class="status-card-pass">
+    <div class="result-card-label">Student Result</div>
+    <div class="status-badge-pass">PASS</div>
+    <p class="status-desc">The student is projected to meet the passing academic standard for the final examination.</p>
+</div>
+""",
+                unsafe_allow_html=True,
+            )
+        else:
+            st.markdown(
+                """
+<div class="status-card-fail">
+    <div class="result-card-label">Student Result</div>
+    <div class="status-badge-fail">FAIL</div>
+    <p class="status-desc">The student may require additional academic support to achieve the passing standard.</p>
+</div>
+""",
+                unsafe_allow_html=True,
+            )
+
+    g1_val = st.session_state.form_data.get("G1", 0)
+    g2_val = st.session_state.form_data.get("G2", 0)
+    absences_val = st.session_state.form_data.get("absences", 0)
+    failures_val = st.session_state.form_data.get("failures", 0)
+
+    st.markdown(
+        f"""
+<div class="summary-grid">
+    <div class="summary-mini-card">
+        <div class="summary-mini-label">First Period Examination Marks</div>
+        <div class="summary-mini-val">{g1_val} / 20</div>
+    </div>
+    <div class="summary-mini-card">
+        <div class="summary-mini-label">Second Period Examination Marks</div>
+        <div class="summary-mini-val">{g2_val} / 20</div>
+    </div>
+    <div class="summary-mini-card">
+        <div class="summary-mini-label">School Absences</div>
+        <div class="summary-mini-val">{absences_val}</div>
+    </div>
+    <div class="summary-mini-card">
+        <div class="summary-mini-label">Previous Class Failures</div>
+        <div class="summary-mini-val">{failures_val}</div>
+    </div>
+</div>
+<div class="info-banner">
+    <strong>Note:</strong> These results provide an estimated academic outlook based on the student information submitted across all three steps.
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("<div style='height: 1.25rem;'></div>", unsafe_allow_html=True)
+
+    action_col1, action_col2, _ = st.columns([1.2, 1.2, 2])
+    with action_col1:
+        if st.button("← Edit Student Details", type="secondary", use_container_width=True):
+            st.session_state.show_results = False
+            st.rerun()
+    with action_col2:
+        if st.button("Start New Prediction", type="primary", use_container_width=True):
+            reset_application()
+            st.rerun()
+
+else:
+    current_step = st.session_state.current_step
+    active_step_meta = STEPS[current_step - 1]
+    progress_pct = int((current_step / 3) * 100)
+
+    # Progress Indicator Banner
+    pills_html = []
+    for step in STEPS:
+        s_num = step["number"]
+        if s_num < current_step:
+            cls = "completed"
+            icon_txt = "✓"
+        elif s_num == current_step:
+            cls = "active"
+            icon_txt = str(s_num)
+        else:
+            cls = ""
+            icon_txt = str(s_num)
+        pills_html.append(
+            f'<div class="step-pill {cls}">'
+            f'<div class="step-pill-num">{icon_txt}</div>'
+            f'<div class="step-pill-title">{step["short_title"]}</div>'
+            f'</div>'
+        )
+
+    st.markdown(
+        f"""
+<div class="stepper-wrapper">
+    <div class="stepper-top-row">
+        <span class="stepper-count">Step {current_step} of 3</span>
+        <span class="stepper-percent">{progress_pct}% Complete</span>
+    </div>
+    <div class="progress-track">
+        <div class="progress-fill" style="width: {progress_pct}%;"></div>
+    </div>
+    <div class="stepper-grid">
+        {"".join(pills_html)}
+    </div>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    # Active Step Header
+    st.markdown(
+        f"""
+<div class="step-header-box">
+    <div class="step-header-title">{active_step_meta['icon']} Step {current_step}: {active_step_meta['title']}</div>
+    <p class="step-header-subtitle">{active_step_meta['subtitle']}</p>
+</div>
+""",
+        unsafe_allow_html=True,
+    )
+
+    # Validation Messages (if any)
+    if st.session_state.validation_errors:
+        missing_str = ", ".join(st.session_state.validation_errors)
+        st.markdown(
+            f"""
+<div class="validation-box">
+    <div class="validation-box-title">Please complete all required fields before continuing</div>
+    <p class="validation-box-text">Missing or invalid fields: {missing_str}</p>
+</div>
+""",
+            unsafe_allow_html=True,
+        )
+
+    # Active Step Form Card (Only current step is rendered)
+    with st.container(border=True):
+        step_columns = active_step_meta["columns"]
+        grid_cols = st.columns(3, gap="medium")
+
+        for idx, column in enumerate(step_columns):
+            with grid_cols[idx % 3]:
+                render_field_input(column)
+
+        st.markdown("<div style='height: 1rem;'></div>", unsafe_allow_html=True)
+
+        # Navigation Controls
+        if current_step == 1:
+            _, spacer_mid, nav_right = st.columns([1, 2, 1])
+            with nav_right:
+                if st.button("Next →", type="primary", use_container_width=True):
+                    errors = validate_columns(step_columns)
+                    if errors:
+                        st.session_state.validation_errors = errors
+                    else:
+                        st.session_state.validation_errors = []
+                        st.session_state.current_step = 2
+                    st.rerun()
+
+        elif current_step == 2:
+            nav_left, spacer_mid, nav_right = st.columns([1, 2, 1])
+            with nav_left:
+                if st.button("← Previous", type="secondary", use_container_width=True):
+                    st.session_state.validation_errors = []
+                    st.session_state.current_step = 1
+                    st.rerun()
+            with nav_right:
+                if st.button("Next →", type="primary", use_container_width=True):
+                    errors = validate_columns(step_columns)
+                    if errors:
+                        st.session_state.validation_errors = errors
+                    else:
+                        st.session_state.validation_errors = []
+                        st.session_state.current_step = 3
+                    st.rerun()
+
+        elif current_step == 3:
+            nav_left, spacer_mid, nav_right = st.columns([1, 1.6, 1.4])
+            with nav_left:
+                if st.button("← Previous", type="secondary", use_container_width=True):
+                    st.session_state.validation_errors = []
+                    st.session_state.current_step = 2
+                    st.rerun()
+            with nav_right:
+                if st.button("Predict Performance", type="primary", use_container_width=True):
+                    all_errors = validate_columns(input_columns)
+                    if all_errors:
+                        st.session_state.validation_errors = all_errors
+                        st.rerun()
+                    else:
+                        try:
+                            ordered_values = [
+                                st.session_state.form_data[col]
+                                for col in input_columns
+                            ]
+                            marks, status = predict_student(ordered_values)
+                            st.session_state.validation_errors = []
+                            st.session_state.prediction_result = {
+                                "marks": marks,
+                                "status": status,
+                            }
+                            st.session_state.show_results = True
+                            st.rerun()
+                        except Exception as exc:
+                            st.error(f"Unable to generate prediction: {exc}")
+
+# --------------------------------
+# 9. Clean Footer
+# --------------------------------
+
+st.markdown(
+    """
+<div class="app-footer">
+    EduMetric • Student Academic Performance Prediction System
+</div>
+""",
+    unsafe_allow_html=True,
 )
