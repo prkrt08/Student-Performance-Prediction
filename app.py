@@ -164,10 +164,7 @@ if submit:
 
             st.error("Student Result: FAIL")
 
-        st.info(
-            "Note: Predictions are estimates based on "
-            "the trained machine learning models."
-        )
+   
 
     except Exception as e:
 
