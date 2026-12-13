@@ -217,70 +217,102 @@ st.markdown("""
 }
 
 
-/* TRANSPARENT DROPDOWN FIELD */
+/* =========================================================
+   COMPLETELY TRANSPARENT SELECT BOXES
+   ========================================================= */
 
-.stSelectbox div[data-baseweb="select"] > div {
+/* Main select box */
+
+.stSelectbox div[data-baseweb="select"] > div,
+.stSelectbox div[data-baseweb="select"] > div:hover,
+.stSelectbox div[data-baseweb="select"] > div:focus,
+.stSelectbox div[data-baseweb="select"] > div:focus-within {
+
     background: transparent !important;
     background-color: transparent !important;
+
     border: 1px solid #cbd5e1 !important;
-    border-radius: 8px !important;
+
     box-shadow: none !important;
 }
 
-/* DROPDOWN SELECTED TEXT */
+/* Selected value and placeholder */
 
 .stSelectbox div[data-baseweb="select"] *,
 .stSelectbox div[data-baseweb="select"] input {
+
+    background: transparent !important;
+    background-color: transparent !important;
+
     color: #111827 !important;
     -webkit-text-fill-color: #111827 !important;
+
+    box-shadow: none !important;
 }
 
-/* TRANSPARENT DROPDOWN MENU */
+/* Dropdown popup */
 
 [data-baseweb="popover"],
+[data-baseweb="popover"] > div,
+[data-baseweb="popover"] > div > div,
 [data-baseweb="menu"],
 ul[role="listbox"] {
+
     background: transparent !important;
     background-color: transparent !important;
-    border: 1px solid #d5deea !important;
+
+    box-shadow: none !important;
 }
 
-/* EVERY DROPDOWN OPTION */
+/* Every dropdown option */
 
-[role="option"] {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: #111827 !important;
-    font-size: 14px !important;
-}
-
-/* REMOVE COLOURED HOVER AND SELECTION BACKGROUNDS */
-
+[role="option"],
 [role="option"]:hover,
-[role="option"][aria-selected="true"],
-[aria-selected="true"] {
+[role="option"]:focus,
+[role="option"][aria-selected="true"] {
+
     background: transparent !important;
     background-color: transparent !important;
+
     color: #111827 !important;
+
+    box-shadow: none !important;
 }
 
-/* DROPDOWN ARROW */
+/* Dropdown arrow */
 
 .stSelectbox svg {
+
+    background: transparent !important;
+
     color: #111827 !important;
     fill: #111827 !important;
 }
 
+/* Remove focus highlight */
 
-/* NUMERICAL INPUTS */
+.stSelectbox [data-baseweb="select"]:focus-within {
+
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   NUMERICAL INPUTS
+   ========================================================= */
 
 .stNumberInput input {
+
     background: #ffffff !important;
+
     color: #111827 !important;
     -webkit-text-fill-color: #111827 !important;
+
     border: 1px solid #cbd5e1 !important;
     border-radius: 8px !important;
+
     min-height: 43px;
+
     user-select: text !important;
     pointer-events: auto !important;
     caret-color: auto !important;
@@ -289,9 +321,13 @@ ul[role="listbox"] {
 /* PLUS AND MINUS BUTTONS */
 
 .stNumberInput button {
+
     background: #ffffff !important;
+
     color: #111827 !important;
+
     border: 1px solid #cbd5e1 !important;
+
     pointer-events: auto !important;
     cursor: pointer !important;
 }
@@ -301,6 +337,7 @@ ul[role="listbox"] {
 }
 
 .stNumberInput button svg {
+
     color: #111827 !important;
     fill: #111827 !important;
 }
@@ -310,6 +347,7 @@ ul[role="listbox"] {
 
 [data-testid="stCaptionContainer"],
 .stCaption {
+
     color: #40536f !important;
     font-size: 12px !important;
 }
@@ -318,12 +356,18 @@ ul[role="listbox"] {
 /* OVERVIEW CARDS */
 
 .info-card {
+
     background: #ffffff;
+
     border: 1px solid #dce5f1;
     border-radius: 14px;
+
     padding: 23px 14px;
+
     text-align: center;
+
     min-height: 115px;
+
     box-shadow: 0 4px 15px rgba(25, 50, 90, 0.045);
 }
 
@@ -333,7 +377,9 @@ ul[role="listbox"] {
 }
 
 .info-text {
+
     color: #344966 !important;
+
     font-size: 13px;
     font-weight: 700;
 }
@@ -342,17 +388,24 @@ ul[role="listbox"] {
 /* SUBMIT BUTTON */
 
 .stFormSubmitButton button {
+
     background: #1769d2 !important;
+
     color: #ffffff !important;
+
     border: none !important;
     border-radius: 10px !important;
+
     min-height: 49px;
+
     font-size: 15px;
     font-weight: 750;
 }
 
 .stFormSubmitButton button:hover {
+
     background: #1054ad !important;
+
     color: #ffffff !important;
 }
 
@@ -360,39 +413,56 @@ ul[role="listbox"] {
 /* RESULT CARDS */
 
 .result-card {
+
     background: #ffffff;
+
     border: 1px solid #dce5f1;
     border-radius: 15px;
+
     padding: 27px;
+
     min-height: 145px;
+
     box-shadow: 0 4px 15px rgba(25, 50, 90, 0.045);
 }
 
 .result-heading {
+
     color: #40536f !important;
+
     font-size: 12px;
     font-weight: 750;
+
     letter-spacing: 0.7px;
 }
 
 .result-number {
+
     color: #1769d2 !important;
+
     font-size: 34px;
     font-weight: 800;
+
     margin-top: 18px;
 }
 
 .pass-result {
+
     color: #087a49 !important;
+
     font-size: 32px;
     font-weight: 800;
+
     margin-top: 18px;
 }
 
 .fail-result {
+
     color: #c62828 !important;
+
     font-size: 32px;
     font-weight: 800;
+
     margin-top: 18px;
 }
 
@@ -400,19 +470,28 @@ ul[role="listbox"] {
 /* FOOTER */
 
 .footer {
+
     background: #ffffff !important;
+
     border: 1px solid #dce5f1;
     border-radius: 13px;
+
     text-align: center;
+
     padding: 22px;
+
     margin-top: 25px;
+
     color: #40536f !important;
+
     font-size: 13px;
     line-height: 1.9;
 }
 
 .footer strong {
+
     color: #173f70 !important;
+
     font-size: 14px;
 }
 
