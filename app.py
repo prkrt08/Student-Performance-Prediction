@@ -4,16 +4,22 @@ import pandas as pd
 import joblib
 import os
 
-# Page configuration
+# --------------------------------
+# 1. Page Configuration
+# --------------------------------
+
 st.set_page_config(
     page_title="Student Performance Prediction",
-    page_icon="🎓"
+    page_icon="🎓",
+    layout="wide"
 )
 
-# Get current directory
+# --------------------------------
+# 2. Load Saved Models and Files
+# --------------------------------
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# Load saved models and files
 reg_model = joblib.load(
     os.path.join(BASE_DIR, "regression_model.pkl")
 )
@@ -31,52 +37,68 @@ data = pd.read_csv(
     sep=";"
 )
 
-# Prediction function
-def predict(values):
+# --------------------------------
+# 3. Prediction Function
+# --------------------------------
+
+def predict_student(input_values):
 
     input_columns = [
         col for col in data.columns if col != "G3"
     ]
 
-    input_data = dict(zip(input_columns, values))
+    input_data = dict(zip(input_columns, input_values))
 
     student = pd.DataFrame([input_data])
 
+    # Convert categorical data into numerical data
     student = pd.get_dummies(
         student,
         drop_first=True,
         dtype=int
     )
 
+    # Match training columns
     student = student.reindex(
         columns=feature_columns,
         fill_value=0
     )
 
+    # Regression prediction
     marks = reg_model.predict(student)[0]
 
+    # Classification prediction
     result = class_model.predict(student)[0]
 
     status = "PASS" if result == 1 else "FAIL"
 
-    return round(float(marks), 2), status
+    return float(marks), status
 
 
-# Application title
+# --------------------------------
+# 4. Application Interface
+# --------------------------------
+
 st.title("🎓 Student Performance Prediction System")
 
 st.write(
-    "Enter student details to predict final marks and Pass/Fail status."
+    "Enter student details to predict final marks "
+    "and Pass/Fail status."
 )
 
-# Create input form
+st.divider()
+
+# --------------------------------
+# 5. Student Input Form
+# --------------------------------
+
+input_columns = [
+    col for col in data.columns if col != "G3"
+]
+
 with st.form("student_form"):
 
     st.subheader("Enter Student Details")
-
-    input_columns = [
-        col for col in data.columns if col != "G3"
-    ]
 
     inputs = []
 
@@ -110,30 +132,43 @@ with st.form("student_form"):
         inputs.append(value)
 
     submit = st.form_submit_button(
-        "Predict Performance"
+        "Predict Performance",
+        use_container_width=True
     )
 
 
-# Display predictions
+# --------------------------------
+# 6. Display Prediction Results
+# --------------------------------
+
 if submit:
 
-    marks, result = predict(inputs)
+    try:
 
-    st.subheader("Prediction Results")
+        marks, result = predict_student(inputs)
 
-    st.success(
-        f"Predicted Final Marks: {marks:.2f} / 20"
-    )
+        st.divider()
 
-    if result == "PASS":
+        st.subheader("Prediction Results")
 
-        st.success("Student Result: PASS")
+        st.metric(
+            label="Predicted Final Marks",
+            value=f"{marks:.2f} / 20"
+        )
 
-    else:
+        if result == "PASS":
 
-        st.error("Student Result: FAIL")
+            st.success("Student Result: PASS 🎉")
 
-demo.launch(
-    server_name="0.0.0.0",
-    server_port=int(os.environ.get("PORT", 7860))
-)
+        else:
+
+            st.error("Student Result: FAIL")
+
+        st.info(
+            "Note: Predictions are estimates based on "
+            "the trained machine learning models."
+        )
+
+    except Exception as e:
+
+        st.error(f"Prediction Error: {e}")
