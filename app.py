@@ -20,15 +20,15 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Disable manual typing in numerical inputs */
+/* Numerical input */
 
 .stNumberInput input {
-    pointer-events: none !important;
+    pointer-events: auto !important;
     user-select: none !important;
     caret-color: transparent !important;
 }
 
-/* Keep plus and minus buttons clickable */
+/* Plus and minus buttons */
 
 .stNumberInput button {
     pointer-events: auto !important;
@@ -150,7 +150,7 @@ with st.form("student_form"):
                 min_value=minimum,
                 max_value=maximum,
                 value=None,
-                placeholder=f"Use + and - buttons",
+                placeholder="Enter using + and - buttons",
                 step=1,
                 help=f"Valid range: {minimum} to {maximum}"
             )
