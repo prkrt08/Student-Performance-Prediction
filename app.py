@@ -255,8 +255,12 @@ footer { visibility: hidden; }
 [data-testid="stHeader"] *:hover,
 [data-testid="stHeader"] *:focus,
 [data-testid="stHeader"] *:active,
+[data-testid="stHeader"] *[aria-selected="true"],
 [data-testid="stHeaderActionElements"],
 [data-testid="stHeaderActionElements"] *,
+[data-testid="stHeaderActionElements"] *:hover,
+[data-testid="stHeaderActionElements"] *:focus,
+[data-testid="stHeaderActionElements"] *:active,
 [data-testid="stToolbar"],
 [data-testid="stToolbar"] *,
 [data-testid="stToolbar"] *:hover,
@@ -274,8 +278,14 @@ footer { visibility: hidden; }
 [data-testid="stToolbarActionButton"] *:active,
 [data-testid="stActionButton"],
 [data-testid="stActionButton"] *,
+[data-testid="stActionButton"] *:hover,
+[data-testid="stActionButton"] *:focus,
+[data-testid="stActionButton"] *:active,
 [data-testid="stToolbarActionButtonIcon"],
 [data-testid="stToolbarActionButtonIcon"] *,
+[data-testid="stToolbarActionButtonIcon"] *:hover,
+[data-testid="stToolbarActionButtonIcon"] *:focus,
+[data-testid="stToolbarActionButtonIcon"] *:active,
 [data-testid="stAppDeployButton"],
 [data-testid="stAppDeployButton"] *,
 [data-testid="stAppDeployButton"] *:hover,
@@ -750,8 +760,8 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] > div *:active {
 }
 
 div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
-    color: #808080 !important;
-    -webkit-text-fill-color: #808080 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     opacity: 1 !important;
 }
 
@@ -847,8 +857,8 @@ div[data-testid="stNumberInput"] input {
 }
 
 div[data-testid="stNumberInput"] input::placeholder {
-    color: #808080 !important;
-    -webkit-text-fill-color: #808080 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     opacity: 1 !important;
 }
 
