@@ -241,84 +241,84 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
-/* Top Header & Toolbar Icons: Ensure Favorite, Edit, GitHub, and Share are black and visible */
+/* Top Header & Toolbar Icons: Ensure Favorite, Edit, GitHub, and Share are pure black (#000000) */
 #MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
 
-header[data-testid="stHeader"] {
+[data-testid="stHeader"] {
     background: rgba(239, 246, 255, 0.88) !important;
     backdrop-filter: blur(6px);
 }
 
-header[data-testid="stHeader"],
-header[data-testid="stHeader"] *,
-header[data-testid="stHeader"] *:hover,
-header[data-testid="stHeader"] *:focus,
-header[data-testid="stHeader"] *:active,
-div[data-testid="stToolbar"],
-div[data-testid="stToolbar"] *,
-div[data-testid="stToolbar"] *:hover,
-div[data-testid="stToolbar"] *:focus,
-div[data-testid="stToolbar"] *:active,
-div[data-testid="stToolbarActions"],
-div[data-testid="stToolbarActions"] *,
-div[data-testid="stToolbarActions"] *:hover,
-div[data-testid="stToolbarActions"] *:focus,
-div[data-testid="stToolbarActions"] *:active,
-div[data-testid="stToolbarActionButton"],
-div[data-testid="stToolbarActionButton"] *,
-span[data-testid="stToolbarActionButtonIcon"],
-span[data-testid="stToolbarActionButtonIcon"] *,
-div[data-testid="stAppDeployButton"],
-div[data-testid="stAppDeployButton"] *,
-div[data-testid="stSidebarCollapsedControl"],
-div[data-testid="stSidebarCollapsedControl"] *,
-div[data-testid="stSidebarHeader"],
-div[data-testid="stSidebarHeader"] *,
-button[data-testid="stSidebarCollapseButton"],
-button[data-testid="stSidebarCollapseButton"] * {
+[data-testid="stHeader"],
+[data-testid="stHeader"] *,
+[data-testid="stHeader"] *:hover,
+[data-testid="stHeader"] *:focus,
+[data-testid="stHeader"] *:active,
+[data-testid="stToolbar"],
+[data-testid="stToolbar"] *,
+[data-testid="stToolbar"] *:hover,
+[data-testid="stToolbar"] *:focus,
+[data-testid="stToolbar"] *:active,
+[data-testid="stToolbarActions"],
+[data-testid="stToolbarActions"] *,
+[data-testid="stToolbarActions"] *:hover,
+[data-testid="stToolbarActions"] *:focus,
+[data-testid="stToolbarActions"] *:active,
+[data-testid="stToolbarActionButton"],
+[data-testid="stToolbarActionButton"] *,
+[data-testid="stToolbarActionButton"] *:hover,
+[data-testid="stToolbarActionButton"] *:focus,
+[data-testid="stToolbarActionButton"] *:active,
+[data-testid="stToolbarActionButtonIcon"],
+[data-testid="stToolbarActionButtonIcon"] *,
+[data-testid="stAppDeployButton"],
+[data-testid="stAppDeployButton"] *,
+[data-testid="stAppDeployButton"] *:hover,
+[data-testid="stAppDeployButton"] *:focus,
+[data-testid="stAppDeployButton"] *:active,
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapsedControl"] *,
+[data-testid="stSidebarHeader"],
+[data-testid="stSidebarHeader"] *,
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapseButton"] * {
     color: #000000 !important;
     opacity: 1 !important;
 }
 
-header[data-testid="stHeader"] svg:not([fill="none"]),
-header[data-testid="stHeader"] [fill]:not([fill="none"]),
-div[data-testid="stToolbar"] svg:not([fill="none"]),
-div[data-testid="stToolbar"] [fill]:not([fill="none"]),
-div[data-testid="stToolbarActions"] svg:not([fill="none"]),
-div[data-testid="stToolbarActions"] [fill]:not([fill="none"]),
-div[data-testid="stToolbarActionButton"] svg:not([fill="none"]),
-div[data-testid="stToolbarActionButton"] [fill]:not([fill="none"]),
-span[data-testid="stToolbarActionButtonIcon"] svg:not([fill="none"]),
-span[data-testid="stToolbarActionButtonIcon"] [fill]:not([fill="none"]),
-div[data-testid="stAppDeployButton"] svg:not([fill="none"]),
-div[data-testid="stAppDeployButton"] [fill]:not([fill="none"]),
-div[data-testid="stSidebarHeader"] svg:not([fill="none"]),
-div[data-testid="stSidebarHeader"] [fill]:not([fill="none"]) {
+[data-testid="stHeader"] svg:not([fill="none"]),
+[data-testid="stHeader"] [fill]:not([fill="none"]),
+[data-testid="stToolbar"] svg:not([fill="none"]),
+[data-testid="stToolbar"] [fill]:not([fill="none"]),
+[data-testid="stToolbarActions"] svg:not([fill="none"]),
+[data-testid="stToolbarActions"] [fill]:not([fill="none"]),
+[data-testid="stToolbarActionButton"] svg:not([fill="none"]),
+[data-testid="stToolbarActionButton"] [fill]:not([fill="none"]),
+[data-testid="stToolbarActionButtonIcon"] svg:not([fill="none"]),
+[data-testid="stToolbarActionButtonIcon"] [fill]:not([fill="none"]),
+[data-testid="stAppDeployButton"] svg:not([fill="none"]),
+[data-testid="stAppDeployButton"] [fill]:not([fill="none"]),
+[data-testid="stSidebarHeader"] svg:not([fill="none"]),
+[data-testid="stSidebarHeader"] [fill]:not([fill="none"]) {
     fill: #000000 !important;
 }
 
-header[data-testid="stHeader"] svg[fill="none"],
-header[data-testid="stHeader"] [stroke]:not([stroke="none"]),
-div[data-testid="stToolbar"] svg[fill="none"],
-div[data-testid="stToolbar"] [stroke]:not([stroke="none"]),
-div[data-testid="stToolbarActions"] svg[fill="none"],
-div[data-testid="stToolbarActions"] [stroke]:not([stroke="none"]),
-div[data-testid="stToolbarActionButton"] svg[fill="none"],
-div[data-testid="stToolbarActionButton"] [stroke]:not([stroke="none"]),
-span[data-testid="stToolbarActionButtonIcon"] svg[fill="none"],
-span[data-testid="stToolbarActionButtonIcon"] [stroke]:not([stroke="none"]),
-div[data-testid="stAppDeployButton"] svg[fill="none"],
-div[data-testid="stAppDeployButton"] [stroke]:not([stroke="none"]),
-div[data-testid="stSidebarHeader"] svg[fill="none"],
-div[data-testid="stSidebarHeader"] [stroke]:not([stroke="none"]) {
+[data-testid="stHeader"] svg[fill="none"],
+[data-testid="stHeader"] [stroke]:not([stroke="none"]),
+[data-testid="stToolbar"] svg[fill="none"],
+[data-testid="stToolbar"] [stroke]:not([stroke="none"]),
+[data-testid="stToolbarActions"] svg[fill="none"],
+[data-testid="stToolbarActions"] [stroke]:not([stroke="none"]),
+[data-testid="stToolbarActionButton"] svg[fill="none"],
+[data-testid="stToolbarActionButton"] [stroke]:not([stroke="none"]),
+[data-testid="stToolbarActionButtonIcon"] svg[fill="none"],
+[data-testid="stToolbarActionButtonIcon"] [stroke]:not([stroke="none"]),
+[data-testid="stAppDeployButton"] svg[fill="none"],
+[data-testid="stAppDeployButton"] [stroke]:not([stroke="none"]),
+[data-testid="stSidebarHeader"] svg[fill="none"],
+[data-testid="stSidebarHeader"] [stroke]:not([stroke="none"]) {
     stroke: #000000 !important;
-}
-
-header[data-testid="stHeader"] button:hover,
-header[data-testid="stHeader"] a:hover {
-    background-color: #DBEAFE !important;
-    border-radius: 8px !important;
 }
 
 .block-container {
@@ -682,10 +682,10 @@ div[data-testid="stWidgetLabel"] p {
 }
 
 div[data-testid="stTooltipIcon"],
-div[data-testid="stTooltipIcon"] button,
-div[data-testid="stTooltipIcon"] button:hover,
-div[data-testid="stTooltipIcon"] button:focus,
-div[data-testid="stTooltipIcon"] button:active {
+div[data-testid="stTooltipIcon"] *,
+div[data-testid="stTooltipIcon"] *:hover,
+div[data-testid="stTooltipIcon"] *:focus,
+div[data-testid="stTooltipIcon"] *:active {
     background-color: transparent !important;
     background: transparent !important;
     border: none !important;
@@ -702,6 +702,7 @@ div[data-testid="stTooltipIcon"] svg * {
 /* Select Box Design: Completely Transparent Background, 1px Black Border, Black Text & Icons */
 div[data-testid="stSelectbox"],
 div[data-testid="stSelectbox"] > div,
+div[data-testid="stSelectbox"] > div > div,
 div[data-testid="stSelectbox"] div[data-baseweb="select"],
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
