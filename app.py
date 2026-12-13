@@ -15,25 +15,24 @@ st.set_page_config(
 )
 
 # --------------------------------
-# 2. Custom CSS (Removes Dark Fill & Makes All Boxes Transparent with Blue Border)
+# 2. Custom CSS (Black Text, Transparent Boxes with Blue Border)
 # --------------------------------
 
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-    /* Override Streamlit Root Theme Variables */
     :root {
         --background-color: #F4F7FB !important;
         --secondary-background-color: transparent !important;
-        --text-color: #0F172A !important;
+        --text-color: #000000 !important;
         --primary-color: #2563EB !important;
     }
 
     html, body, [class*="css"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
         background-color: #F4F7FB !important;
-        color: #0F172A !important;
+        color: #000000 !important;
     }
 
     header[data-testid="stHeader"] {
@@ -108,25 +107,41 @@ st.markdown("""
     }
 
     h2, h3 {
-        color: #0A2540 !important;
+        color: #000000 !important;
         font-weight: 700 !important;
     }
 
-    /* Field Labels */
-    label[data-testid="stWidgetLabel"] p {
-        color: #1E3A8A !important;
+    /* ============================================================
+       ALL FIELD LABELS IN PURE BLACK (#000000)
+       ============================================================ */
+    label[data-testid="stWidgetLabel"],
+    label[data-testid="stWidgetLabel"] p,
+    label[data-testid="stWidgetLabel"] span,
+    div[data-testid="stMarkdownContainer"] p {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
         font-weight: 600 !important;
-        font-size: 0.88rem !important;
+        font-size: 0.92rem !important;
+        opacity: 1 !important;
+    }
+
+    /* Keep hero banner paragraph white */
+    .hero-banner p {
+        color: #DBEAFE !important;
+        -webkit-text-fill-color: #DBEAFE !important;
     }
 
     /* ============================================================
-       1. MAKE ALL SELECT BOXES 100% TRANSPARENT (BORDER ONLY)
+       1. TRANSPARENT SELECT BOXES WITH BLUE BORDER & BLACK TEXT
        ============================================================ */
     div[data-testid="stSelectbox"] div,
     div[data-baseweb="select"],
     div[data-baseweb="select"] * {
         background-color: transparent !important;
         background: transparent !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
+        opacity: 1 !important;
     }
 
     div[data-baseweb="select"] > div:first-child {
@@ -142,18 +157,21 @@ st.markdown("""
         box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
     }
 
-    /* Selectbox Text & Arrow Color */
     div[data-baseweb="select"] span,
-    div[data-baseweb="select"] div {
-        color: #0F172A !important;
+    div[data-baseweb="select"] div,
+    div[data-baseweb="select"] input {
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
         font-weight: 600 !important;
+        opacity: 1 !important;
     }
+
     div[data-baseweb="select"] svg {
         fill: #2563EB !important;
         color: #2563EB !important;
     }
 
-    /* Dropdown Menu Popup List (Clean White & Blue) */
+    /* Dropdown Menu Popup List (White Background, Black Text) */
     div[data-baseweb="popover"],
     div[data-baseweb="popover"] > div,
     ul[role="listbox"] {
@@ -162,20 +180,22 @@ st.markdown("""
         border-radius: 10px !important;
         box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1) !important;
     }
-    ul[role="listbox"] li {
+    ul[role="listbox"] li,
+    ul[role="listbox"] li * {
         background-color: #FFFFFF !important;
-        color: #0F172A !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
         font-weight: 500 !important;
     }
     ul[role="listbox"] li:hover,
     ul[role="listbox"] li[aria-selected="true"] {
         background-color: #EFF6FF !important;
-        color: #1D4ED8 !important;
-        font-weight: 600 !important;
+        color: #000000 !important;
+        font-weight: 700 !important;
     }
 
     /* ============================================================
-       2. MAKE ALL NUMBER INPUT BOXES 100% TRANSPARENT (BORDER ONLY)
+       2. TRANSPARENT NUMBER INPUT BOXES WITH BLUE BORDER & BLACK TEXT
        ============================================================ */
     div[data-testid="stNumberInput"] div,
     div[data-baseweb="base-input"],
@@ -183,12 +203,12 @@ st.markdown("""
     div[data-testid="stNumberInput"] input {
         background-color: transparent !important;
         background: transparent !important;
-        color: #0F172A !important;
-        -webkit-text-fill-color: #0F172A !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
         font-weight: 600 !important;
+        opacity: 1 !important;
     }
 
-    /* Outer border of Number Input */
     div[data-testid="stNumberInput"] > div {
         border: 1.5px solid #2563EB !important;
         border-radius: 8px !important;
@@ -201,7 +221,6 @@ st.markdown("""
         box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
     }
 
-    /* Remove inner double border around base-input */
     div[data-baseweb="base-input"],
     div[data-baseweb="input"] {
         border: none !important;
@@ -230,6 +249,7 @@ st.markdown("""
     div[data-testid="stFormSubmitButton"] button {
         background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
         color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
         border: none !important;
         border-radius: 10px !important;
         padding: 0.85rem 2rem !important;
@@ -238,6 +258,10 @@ st.markdown("""
         box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28) !important;
         transition: all 0.2s ease !important;
         margin-top: 1rem;
+    }
+    div[data-testid="stFormSubmitButton"] button p {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
     }
     div[data-testid="stFormSubmitButton"] button:hover {
         background: linear-gradient(135deg, #0D47A1 0%, #1D4ED8 100%) !important;
@@ -253,12 +277,10 @@ st.markdown("""
         padding: 1.3rem 1.5rem !important;
         box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
     }
-    div[data-testid="stMetricLabel"] p {
-        color: #475569 !important;
-        font-weight: 600 !important;
-    }
+    div[data-testid="stMetricLabel"] p,
     div[data-testid="stMetricValue"] div {
-        color: #0D47A1 !important;
+        color: #000000 !important;
+        -webkit-text-fill-color: #000000 !important;
         font-weight: 800 !important;
     }
 </style>
@@ -283,6 +305,11 @@ def load_data():
 
 reg_model, class_model, feature_columns = load_models()
 data = load_data()
+
+# Helper to capitalize the first letter without altering uppercase acronyms
+def capitalize_first(text):
+    text = str(text)
+    return text[0].upper() + text[1:] if text else text
 
 # --------------------------------
 # 4. Prediction Function
@@ -350,6 +377,9 @@ with st.form("student_form"):
     cols = st.columns(3, gap="large")
 
     for idx, column in enumerate(input_columns):
+        # Capitalize first letter of label for display
+        display_label = capitalize_first(column)
+
         with cols[idx % 3]:
             if data[column].dtype == "object":
 
@@ -357,9 +387,11 @@ with st.form("student_form"):
                     data[column].dropna().unique().tolist()
                 )
 
+                # format_func displays capitalized options while returning exact raw values
                 value = st.selectbox(
-                    label=column,
+                    label=display_label,
                     options=options,
+                    format_func=capitalize_first,
                     key=f"input_{column}"
                 )
 
@@ -370,7 +402,7 @@ with st.form("student_form"):
                 default = int(data[column].median())
 
                 value = st.number_input(
-                    label=column,
+                    label=display_label,
                     min_value=minimum,
                     max_value=maximum,
                     value=default,
