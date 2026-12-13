@@ -620,43 +620,48 @@ div[data-testid="stTooltipIcon"] svg {
     stroke: #1D4ED8 !important;
 }
 
-/* Select Box Design: Transparent Background, Thin Black Border, Black Text & Arrow */
-div[data-baseweb="select"] > div {
-    background-color: transparent !important;
-    background: transparent !important;
-    border: 1px solid #111827 !important;
+/* Select Box Design: Solid White Background, Black Border, Black Text & Arrow */
+div[data-testid="stSelectbox"] div[data-baseweb="select"],
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div {
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    border: 1px solid #000000 !important;
     border-radius: 10px !important;
     min-height: 44px !important;
-    color: #111827 !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-div[data-baseweb="select"] > div:hover {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
     border-color: #1D4ED8 !important;
 }
 
-div[data-baseweb="select"] > div:focus-within {
-    background-color: transparent !important;
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+    background-color: #FFFFFF !important;
     border-color: #1D4ED8 !important;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
 }
 
-div[data-baseweb="select"] span,
-div[data-baseweb="select"] div,
-div[data-baseweb="select"] input {
-    background-color: transparent !important;
-    color: #111827 !important;
+div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] div,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
     font-size: 0.93rem !important;
 }
 
-div[data-baseweb="select"] input::placeholder {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
     color: #374151 !important;
     opacity: 1 !important;
 }
 
-div[data-baseweb="select"] svg {
-    fill: #111827 !important;
-    color: #111827 !important;
+div[data-testid="stSelectbox"] div[data-baseweb="select"] svg {
+    fill: #000000 !important;
+    color: #000000 !important;
 }
 
 /* Dropdown Popover Menu */
@@ -664,7 +669,7 @@ div[data-baseweb="popover"],
 div[data-baseweb="popover"] > div,
 ul[data-baseweb="menu"] {
     background-color: #FFFFFF !important;
-    border: 1px solid #CBD5E1 !important;
+    border: 1px solid #000000 !important;
     border-radius: 10px !important;
     box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
 }
@@ -672,8 +677,8 @@ ul[data-baseweb="menu"] {
 ul[data-baseweb="menu"] li,
 ul[data-baseweb="menu"] li span,
 ul[data-baseweb="menu"] li div {
-    color: #111827 !important;
-    background-color: transparent !important;
+    color: #000000 !important;
+    background-color: #FFFFFF !important;
     font-size: 0.92rem !important;
 }
 
@@ -683,10 +688,10 @@ ul[data-baseweb="menu"] li[aria-selected="true"] {
     color: #1D4ED8 !important;
 }
 
-/* Numerical Input Design: Thin Dark Border & Visible +/- Stepper Buttons */
+/* Numerical Input Design: Solid White Background, Black Border & Visible +/- Stepper Buttons */
 div[data-testid="stNumberInput"] > div {
     background-color: #FFFFFF !important;
-    border: 1px solid #1E293B !important;
+    border: 1px solid #000000 !important;
     border-radius: 10px !important;
     min-height: 44px !important;
     overflow: hidden !important;
@@ -711,15 +716,15 @@ div[data-testid="stNumberInput"] div[data-baseweb="input"] {
 
 div[data-testid="stNumberInput"] input {
     background-color: #FFFFFF !important;
-    color: #111827 !important;
+    color: #000000 !important;
     font-weight: 600 !important;
     font-size: 0.95rem !important;
 }
 
 div[data-testid="stNumberInput"] button {
-    background-color: #F8FAFC !important;
-    color: #111827 !important;
-    border-left: 1px solid #CBD5E1 !important;
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border-left: 1px solid #000000 !important;
     min-width: 36px !important;
     transition: background-color 0.15s ease, color 0.15s ease !important;
 }
@@ -1512,3 +1517,9 @@ st.markdown(
 """,
     unsafe_allow_html=True,
 )
+
+div[data-testid="stNumberInput"] button svg {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+    color: inherit !important;
+}
