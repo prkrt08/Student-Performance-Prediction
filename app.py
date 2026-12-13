@@ -14,7 +14,39 @@ st.set_page_config(
 )
 
 # -------------------------------
-# 2. Load Saved Files
+# 2. Custom Styling
+# -------------------------------
+
+st.markdown("""
+<style>
+
+/* Disable manual typing in numerical inputs */
+
+.stNumberInput input {
+    pointer-events: none !important;
+    user-select: none !important;
+    caret-color: transparent !important;
+}
+
+/* Keep plus and minus buttons clickable */
+
+.stNumberInput button {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* Numerical input button icons */
+
+.stNumberInput button svg {
+    color: #111827 !important;
+    fill: #111827 !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+# -------------------------------
+# 3. Load Saved Files
 # -------------------------------
 
 regression_model = joblib.load("regression_model.pkl")
@@ -24,7 +56,7 @@ feature_columns = joblib.load("feature_columns.pkl")
 data = pd.read_csv("student-mat.csv", sep=";")
 
 # -------------------------------
-# 3. Website Heading
+# 4. Website Heading
 # -------------------------------
 
 st.title("🎓 Student Performance Prediction System")
@@ -35,7 +67,7 @@ st.write(
 )
 
 # -------------------------------
-# 4. Full Field Names
+# 5. Full Field Names
 # -------------------------------
 
 field_names = {
@@ -74,7 +106,7 @@ field_names = {
 }
 
 # -------------------------------
-# 5. Create Input Form
+# 6. Create Input Form
 # -------------------------------
 
 input_data = {}
@@ -118,7 +150,7 @@ with st.form("student_form"):
                 min_value=minimum,
                 max_value=maximum,
                 value=None,
-                placeholder=f"Enter {field_label}",
+                placeholder=f"Use + and - buttons",
                 step=1,
                 help=f"Valid range: {minimum} to {maximum}"
             )
@@ -133,7 +165,7 @@ with st.form("student_form"):
     )
 
 # -------------------------------
-# 6. Prediction
+# 7. Prediction
 # -------------------------------
 
 if submit:
@@ -191,19 +223,21 @@ if submit:
         )
 
         # -------------------------------
-        # 7. Make Predictions
+        # 8. Make Predictions
         # -------------------------------
 
         try:
+
             marks = regression_model.predict(student)[0]
             result = classification_model.predict(student)[0]
 
         except Exception as error:
+
             st.error(f"Prediction error: {error}")
             st.stop()
 
         # -------------------------------
-        # 8. Display Results
+        # 9. Display Results
         # -------------------------------
 
         st.subheader("Prediction Results")
