@@ -628,6 +628,64 @@ div[data-testid="stTooltipIcon"] svg {
 }
 
 /* Select Box Design: Solid White Background, Black Border, Black Text & Arrow */
+
+/* Select Box Design: Transparent Background, Thin Black Border */
+div[data-testid="stSelectbox"] div[data-baseweb="select"] {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 1px solid #000000 !important;
+    border-radius: 10px !important;
+    min-height: 44px !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+    background: transparent !important;
+    border: 1px solid #000000 !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] *,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input {
+    background: transparent !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] svg,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] svg path {
+    fill: #000000 !important;
+    color: #000000 !important;
+    stroke: #000000 !important;
+}
+
+/* Dropdown Options */
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="popover"] ul,
+ul[data-baseweb="menu"] {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+ul[data-baseweb="menu"] li {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+ul[data-baseweb="menu"] li:hover,
+ul[data-baseweb="menu"] li[aria-selected="true"] {
+    background-color: #DBEAFE !important;
+    color: #1E3A8A !important;
+}
+
 div[data-testid="stSelectbox"] div[data-baseweb="select"],
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
