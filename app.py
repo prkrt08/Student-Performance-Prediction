@@ -8,14 +8,14 @@ import joblib
 # ==================================================
 
 st.set_page_config(
-    page_title="Student Performance Predictor",
+    page_title="Student Performance Prediction",
     page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 # ==================================================
-# 2. CUSTOM DESIGN
+# 2. CUSTOM CSS
 # ==================================================
 
 st.markdown("""
@@ -23,53 +23,104 @@ st.markdown("""
 
 /* Main background */
 .stApp {
-    background: #f5f8fd;
+    background-color: #f4f7fc;
 }
 
-/* Main content spacing */
+/* Main content width and spacing */
 .block-container {
-    max-width: 1250px;
+    max-width: 1300px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background-color: #eaf2ff;
-    border-right: 1px solid #dbe7f7;
+    background-color: #e8f1ff;
+    border-right: 1px solid #d2e1f5;
 }
 
-/* Header */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stMarkdown {
+    color: #17365d !important;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #c5d7ee;
+}
+
+/* Main header */
 .header-box {
-    background: linear-gradient(120deg, #123d78, #2476d2);
-    padding: 30px;
+    background: linear-gradient(120deg, #123b70, #2878d0);
+    padding: 35px;
     border-radius: 18px;
-    color: white;
     margin-bottom: 25px;
 }
 
 .header-box h1 {
-    color: white;
-    font-size: 32px;
-    margin-bottom: 8px;
+    color: #ffffff !important;
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0 0 12px 0;
 }
 
 .header-box p {
-    color: #e4efff;
-    font-size: 15px;
-    margin-bottom: 0;
+    color: #e6f0ff !important;
+    font-size: 16px;
+    margin: 0;
 }
 
-/* Section heading */
+/* Page headings */
+.page-heading {
+    color: #173f70;
+    font-size: 27px;
+    font-weight: 750;
+    margin-top: 25px;
+    margin-bottom: 5px;
+}
+
+.page-description {
+    color: #65758b;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Information cards */
+.info-card {
+    background-color: #ffffff;
+    border: 1px solid #dce7f5;
+    border-radius: 14px;
+    padding: 22px 12px;
+    text-align: center;
+    min-height: 120px;
+    box-shadow: 0 3px 12px rgba(30, 65, 110, 0.05);
+}
+
+.info-icon {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.info-text {
+    color: #425570;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Section headings */
 .section-heading {
-    color: #174477;
+    color: #174477 !important;
     font-size: 21px;
     font-weight: 750;
     margin-bottom: 5px;
 }
 
 .section-description {
-    color: #718096;
+    color: #718096 !important;
     font-size: 13px;
     margin-bottom: 20px;
 }
@@ -81,92 +132,86 @@ st.markdown("""
     font-weight: 600 !important;
 }
 
-/* Input boxes */
+/* Input fields */
 .stSelectbox div[data-baseweb="select"] > div,
 .stNumberInput input {
     border-radius: 8px;
 }
 
-/* Submit button */
+/* Form submit button */
 .stFormSubmitButton button {
-    background-color: #1769d2;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    height: 48px;
+    background-color: #1769d2 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    min-height: 48px;
     font-size: 16px;
     font-weight: 700;
 }
 
 .stFormSubmitButton button:hover {
-    background-color: #1054ad;
-    color: white;
+    background-color: #1054ad !important;
+    color: white !important;
 }
 
-/* Result cards */
+/* Prediction cards */
 .result-card {
-    background: white;
-    padding: 25px;
-    border: 1px solid #dce8f8;
-    border-radius: 15px;
-    box-shadow: 0 4px 14px rgba(30, 70, 130, 0.06);
-    min-height: 150px;
+    background-color: #ffffff;
+    border: 1px solid #dce7f5;
+    border-radius: 16px;
+    padding: 28px;
+    min-height: 155px;
+    box-shadow: 0 4px 15px rgba(30, 65, 110, 0.06);
 }
 
 .result-heading {
     color: #64748b;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 650;
 }
 
 .result-number {
     color: #1769d2;
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 800;
-    margin-top: 15px;
+    margin-top: 18px;
 }
 
 .pass-result {
     color: #15945b;
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 800;
-    margin-top: 15px;
+    margin-top: 18px;
 }
 
 .fail-result {
     color: #dc4545;
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 800;
-    margin-top: 15px;
-}
-
-/* Small information cards */
-.info-card {
-    background: white;
-    border: 1px solid #e0eaf7;
-    border-radius: 12px;
-    padding: 16px;
-    text-align: center;
-}
-
-.info-card h3 {
-    color: #1769d2;
-    font-size: 23px;
-    margin-bottom: 3px;
-}
-
-.info-card p {
-    color: #718096;
-    font-size: 12px;
-    margin: 0;
+    margin-top: 18px;
 }
 
 /* Footer */
 .footer {
     text-align: center;
-    color: #8492a6;
-    font-size: 12px;
+    color: #8290a5;
+    font-size: 13px;
     padding: 20px;
+}
+
+/* Small screen adjustments */
+@media (max-width: 768px) {
+    .header-box {
+        padding: 22px;
+    }
+
+    .header-box h1 {
+        font-size: 25px;
+    }
+
+    .result-card {
+        padding: 18px;
+    }
 }
 
 </style>
@@ -219,13 +264,13 @@ with st.sidebar:
     st.markdown("### Project Overview")
 
     st.write(
-        "Predict student academic performance using "
-        "student information, study habits and previous grades."
+        "This application predicts student final marks "
+        "and academic results using machine learning."
     )
 
     st.divider()
 
-    st.markdown("### Prediction Algorithms")
+    st.markdown("### Prediction Models")
 
     st.write("📊 Linear Regression")
     st.write("🎯 Random Forest Classifier")
@@ -235,10 +280,17 @@ with st.sidebar:
     st.markdown("### Dataset Information")
 
     st.write("Subject: Mathematics")
-
     st.write(f"Total records: {len(data)}")
-
     st.write(f"Input variables: {len(feature_columns)}")
+
+    st.divider()
+
+    st.markdown("### Project Technology")
+
+    st.write("🐍 Python")
+    st.write("📊 Pandas")
+    st.write("🤖 Scikit-learn")
+    st.write("🌐 Streamlit")
 
     st.divider()
 
@@ -251,53 +303,44 @@ with st.sidebar:
 
 st.markdown("""
 <div class="header-box">
-
-    <h1>🎓 Student Performance Prediction</h1>
-
-    <p>
-        A machine learning application to estimate
-        student final marks and academic results.
-    </p>
-
+<h1>🎓 Student Performance Prediction</h1>
+<p>A machine learning application to estimate student final marks and academic results.</p>
 </div>
 """, unsafe_allow_html=True)
 
 
 # ==================================================
-# 6. PROJECT OVERVIEW
+# 6. OVERVIEW CARDS
 # ==================================================
 
-col1, col2, col3 = st.columns(3)
+card1, card2, card3 = st.columns(3)
 
-with col1:
-
-    st.markdown("""
-    <div class="info-card">
-        <h3>📊</h3>
-        <p>Final Marks Prediction</p>
-    </div>
-    """, unsafe_allow_html=True)
-
-with col2:
+with card1:
 
     st.markdown("""
     <div class="info-card">
-        <h3>🎯</h3>
-        <p>Pass / Fail Classification</p>
+    <div class="info-icon">📊</div>
+    <div class="info-text">Final Marks Prediction</div>
     </div>
     """, unsafe_allow_html=True)
 
-with col3:
+with card2:
 
     st.markdown("""
     <div class="info-card">
-        <h3>🤖</h3>
-        <p>Machine Learning Models</p>
+    <div class="info-icon">🎯</div>
+    <div class="info-text">Pass / Fail Classification</div>
     </div>
     """, unsafe_allow_html=True)
 
+with card3:
 
-st.write("")
+    st.markdown("""
+    <div class="info-card">
+    <div class="info-icon">🤖</div>
+    <div class="info-text">Machine Learning Models</div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ==================================================
@@ -306,7 +349,7 @@ st.write("")
 
 sections = {
 
-    "Student & Family Information": {
+    "Student and Family Information": {
         "icon": "👤",
         "description": "Enter personal and family background details.",
         "columns": [
@@ -318,7 +361,7 @@ sections = {
 
     "Study Information": {
         "icon": "📚",
-        "description": "Enter the student's educational and study details.",
+        "description": "Enter educational and study-related details.",
         "columns": [
             "traveltime", "studytime", "failures",
             "schoolsup", "famsup", "paid",
@@ -327,9 +370,9 @@ sections = {
         ]
     },
 
-    "Lifestyle & Health Information": {
+    "Lifestyle and Health Information": {
         "icon": "❤️",
-        "description": "Enter lifestyle, family relationship and health details.",
+        "description": "Enter lifestyle, family and health details.",
         "columns": [
             "famrel", "freetime", "goout",
             "Dalc", "Walc", "health", "absences"
@@ -338,7 +381,7 @@ sections = {
 
     "Previous Examination Marks": {
         "icon": "📝",
-        "description": "Enter the student's previous examination grades.",
+        "description": "Enter previous examination grades.",
         "columns": ["G1", "G2"]
     }
 
@@ -382,11 +425,12 @@ labels = {
 # 9. STUDENT INPUT FORM
 # ==================================================
 
-st.markdown("## Student Information")
-
-st.caption(
-    "Complete all four sections to generate the prediction."
-)
+st.markdown("""
+<div class="page-heading">Student Information</div>
+<div class="page-description">
+Complete all four sections to predict student academic performance.
+</div>
+""", unsafe_allow_html=True)
 
 input_data = {}
 
@@ -414,13 +458,9 @@ with st.form("student_prediction_form"):
 
             left, right = st.columns(2)
 
-            for index, column in enumerate(
-                section_info["columns"]
-            ):
+            for index, column in enumerate(section_info["columns"]):
 
-                current_column = (
-                    left if index % 2 == 0 else right
-                )
+                current_column = left if index % 2 == 0 else right
 
                 with current_column:
 
@@ -429,15 +469,12 @@ with st.form("student_prediction_form"):
                         column.replace("_", " ").title()
                     )
 
-                    # Categorical fields
+                    # Categorical input fields
 
                     if data[column].dtype == "object":
 
                         options = sorted(
-                            data[column]
-                            .dropna()
-                            .unique()
-                            .tolist()
+                            data[column].dropna().unique().tolist()
                         )
 
                         input_data[column] = st.selectbox(
@@ -447,7 +484,7 @@ with st.form("student_prediction_form"):
                             key=f"field_{column}"
                         )
 
-                    # Numerical fields
+                    # Numerical input fields
 
                     else:
 
@@ -461,10 +498,7 @@ with st.form("student_prediction_form"):
                             value=None,
                             placeholder=f"Enter {field_label}",
                             step=1,
-                            help=(
-                                f"Enter a value between "
-                                f"{minimum} and {maximum}."
-                            ),
+                            help=f"Valid range: {minimum} to {maximum}",
                             key=f"field_{column}"
                         )
 
@@ -475,28 +509,21 @@ with st.form("student_prediction_form"):
     st.write("")
 
     submit = st.form_submit_button(
-        "🔍  Predict Student Performance",
+        "🔍 Predict Student Performance",
         use_container_width=True
     )
 
 
 # ==================================================
-# 10. VALIDATE INPUT
+# 10. VALIDATE INPUTS
 # ==================================================
 
 if submit:
 
     missing_fields = [
-
         column
-
         for column, value in input_data.items()
-
-        if (
-            value is None
-            or value == "Select an option"
-        )
-
+        if value is None or value == "Select an option"
     ]
 
     if missing_fields:
@@ -509,9 +536,7 @@ if submit:
 
         for column in missing_fields:
 
-            st.write(
-                f"• {labels.get(column, column)}"
-            )
+            st.write(f"• {labels.get(column, column)}")
 
     else:
 
@@ -527,15 +552,12 @@ if submit:
             include="object"
         ).columns
 
-        # Maintain the training category order
+        # Keep categories consistent with training
 
         for column in categorical_columns:
 
             categories = sorted(
-                data[column]
-                .dropna()
-                .unique()
-                .tolist()
+                data[column].dropna().unique().tolist()
             )
 
             student[column] = pd.Categorical(
@@ -543,7 +565,7 @@ if submit:
                 categories=categories
             )
 
-        # Convert categorical values
+        # Convert categorical data into numerical data
 
         student = pd.get_dummies(
             student,
@@ -551,7 +573,7 @@ if submit:
             dtype=int
         )
 
-        # Match model training columns
+        # Match training features
 
         student = student.reindex(
             columns=feature_columns,
@@ -559,26 +581,24 @@ if submit:
         )
 
         # ==========================================
-        # 12. GENERATE PREDICTIONS
+        # 12. MAKE PREDICTIONS
         # ==========================================
 
         marks = reg_model.predict(student)[0]
-
         result = class_model.predict(student)[0]
 
         # ==========================================
         # 13. DISPLAY RESULTS
         # ==========================================
 
-        st.write("")
-
         st.divider()
 
-        st.markdown("## 📊 Prediction Results")
-
-        st.caption(
-            "Your student's predicted academic performance."
-        )
+        st.markdown("""
+        <div class="page-heading">📊 Prediction Results</div>
+        <div class="page-description">
+        Estimated academic performance based on the submitted details.
+        </div>
+        """, unsafe_allow_html=True)
 
         result_col1, result_col2 = st.columns(2)
 
@@ -586,15 +606,8 @@ if submit:
 
             st.markdown(f"""
             <div class="result-card">
-
-                <div class="result-heading">
-                    PREDICTED FINAL MARKS
-                </div>
-
-                <div class="result-number">
-                    {marks:.2f} / 20
-                </div>
-
+            <div class="result-heading">PREDICTED FINAL MARKS</div>
+            <div class="result-number">{marks:.2f} / 20</div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -604,15 +617,8 @@ if submit:
 
                 st.markdown("""
                 <div class="result-card">
-
-                    <div class="result-heading">
-                        PREDICTED STUDENT RESULT
-                    </div>
-
-                    <div class="pass-result">
-                        ✓ PASS
-                    </div>
-
+                <div class="result-heading">PREDICTED STUDENT RESULT</div>
+                <div class="pass-result">✓ PASS</div>
                 </div>
                 """, unsafe_allow_html=True)
 
@@ -620,23 +626,16 @@ if submit:
 
                 st.markdown("""
                 <div class="result-card">
-
-                    <div class="result-heading">
-                        PREDICTED STUDENT RESULT
-                    </div>
-
-                    <div class="fail-result">
-                        ✕ FAIL
-                    </div>
-
+                <div class="result-heading">PREDICTED STUDENT RESULT</div>
+                <div class="fail-result">✕ FAIL</div>
                 </div>
                 """, unsafe_allow_html=True)
 
         st.write("")
 
         st.info(
-            "Note: Predictions are estimates based on "
-            "the trained machine learning models."
+            "Note: Predictions are estimates based on the trained "
+            "machine learning models."
         )
 
 
@@ -644,18 +643,13 @@ if submit:
 # 14. FOOTER
 # ==================================================
 
-st.write("")
-
 st.divider()
 
 st.markdown("""
 <div class="footer">
-
-    Student Performance Prediction System
-
-    <br>
-
-    Developed using Python, Streamlit and Machine Learning
-
+Student Performance Prediction System
+<br>
+Developed using Python, Pandas, Scikit-learn and Streamlit
 </div>
 """, unsafe_allow_html=True)
+
