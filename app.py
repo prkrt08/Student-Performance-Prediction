@@ -255,6 +255,8 @@ footer { visibility: hidden; }
 [data-testid="stHeader"] *:hover,
 [data-testid="stHeader"] *:focus,
 [data-testid="stHeader"] *:active,
+[data-testid="stHeaderActionElements"],
+[data-testid="stHeaderActionElements"] *,
 [data-testid="stToolbar"],
 [data-testid="stToolbar"] *,
 [data-testid="stToolbar"] *:hover,
@@ -270,6 +272,8 @@ footer { visibility: hidden; }
 [data-testid="stToolbarActionButton"] *:hover,
 [data-testid="stToolbarActionButton"] *:focus,
 [data-testid="stToolbarActionButton"] *:active,
+[data-testid="stActionButton"],
+[data-testid="stActionButton"] *,
 [data-testid="stToolbarActionButtonIcon"],
 [data-testid="stToolbarActionButtonIcon"] *,
 [data-testid="stAppDeployButton"],
@@ -289,12 +293,16 @@ footer { visibility: hidden; }
 
 [data-testid="stHeader"] svg:not([fill="none"]),
 [data-testid="stHeader"] [fill]:not([fill="none"]),
+[data-testid="stHeaderActionElements"] svg:not([fill="none"]),
+[data-testid="stHeaderActionElements"] [fill]:not([fill="none"]),
 [data-testid="stToolbar"] svg:not([fill="none"]),
 [data-testid="stToolbar"] [fill]:not([fill="none"]),
 [data-testid="stToolbarActions"] svg:not([fill="none"]),
 [data-testid="stToolbarActions"] [fill]:not([fill="none"]),
 [data-testid="stToolbarActionButton"] svg:not([fill="none"]),
 [data-testid="stToolbarActionButton"] [fill]:not([fill="none"]),
+[data-testid="stActionButton"] svg:not([fill="none"]),
+[data-testid="stActionButton"] [fill]:not([fill="none"]),
 [data-testid="stToolbarActionButtonIcon"] svg:not([fill="none"]),
 [data-testid="stToolbarActionButtonIcon"] [fill]:not([fill="none"]),
 [data-testid="stAppDeployButton"] svg:not([fill="none"]),
@@ -306,12 +314,16 @@ footer { visibility: hidden; }
 
 [data-testid="stHeader"] svg[fill="none"],
 [data-testid="stHeader"] [stroke]:not([stroke="none"]),
+[data-testid="stHeaderActionElements"] svg[fill="none"],
+[data-testid="stHeaderActionElements"] [stroke]:not([stroke="none"]),
 [data-testid="stToolbar"] svg[fill="none"],
 [data-testid="stToolbar"] [stroke]:not([stroke="none"]),
 [data-testid="stToolbarActions"] svg[fill="none"],
 [data-testid="stToolbarActions"] [stroke]:not([stroke="none"]),
 [data-testid="stToolbarActionButton"] svg[fill="none"],
 [data-testid="stToolbarActionButton"] [stroke]:not([stroke="none"]),
+[data-testid="stActionButton"] svg[fill="none"],
+[data-testid="stActionButton"] [stroke]:not([stroke="none"]),
 [data-testid="stToolbarActionButtonIcon"] svg[fill="none"],
 [data-testid="stToolbarActionButtonIcon"] [stroke]:not([stroke="none"]),
 [data-testid="stAppDeployButton"] svg[fill="none"],
@@ -430,16 +442,21 @@ section[data-testid="stSidebar"] label {
     font-size: 0.78rem;
     font-weight: 700;
     flex-shrink: 0;
-    background: transparent !important;
-    border: 1px solid #000000 !important;
-    color: #000000 !important;
+    background: #EFF6FF;
+    border: 1px solid #93C5FD;
+    color: #1E3A8A !important;
 }
 
-.sidebar-step-item.active .sidebar-step-badge,
+.sidebar-step-item.active .sidebar-step-badge {
+    background: #60A5FA;
+    border-color: #3B82F6;
+    color: #0F172A !important;
+}
+
 .sidebar-step-item.completed .sidebar-step-badge {
-    background: transparent !important;
-    border: 1px solid #000000 !important;
-    color: #000000 !important;
+    background: #16A34A;
+    border-color: #16A34A;
+    color: #FFFFFF !important;
 }
 
 .sidebar-step-label {
@@ -604,17 +621,22 @@ div[data-testid="stMarkdownContainer"] .hero-card p,
     justify-content: center;
     font-size: 0.78rem;
     font-weight: 700;
-    background: transparent !important;
-    border: 1px solid #000000 !important;
-    color: #000000 !important;
+    background: #EFF6FF;
+    border: 1px solid #93C5FD;
+    color: #1E3A8A !important;
     flex-shrink: 0;
 }
 
-.step-pill.active .step-pill-num,
+.step-pill.active .step-pill-num {
+    background: #60A5FA;
+    border-color: #3B82F6;
+    color: #0F172A !important;
+}
+
 .step-pill.completed .step-pill-num {
-    background: transparent !important;
-    border: 1px solid #000000 !important;
-    color: #000000 !important;
+    background: #16A34A;
+    border-color: #16A34A;
+    color: #FFFFFF !important;
 }
 
 .step-pill-title {
@@ -672,7 +694,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     box-shadow: 0 10px 28px rgba(59, 130, 246, 0.08) !important;
 }
 
-/* Widget Labels & Circular Help Icon */
+/* Widget Labels & Hide Question Mark Tooltip Icons */
 div[data-testid="stWidgetLabel"] label,
 div[data-testid="stWidgetLabel"] p {
     color: #111827 !important;
@@ -681,22 +703,8 @@ div[data-testid="stWidgetLabel"] p {
     margin-bottom: 0.2rem !important;
 }
 
-div[data-testid="stTooltipIcon"],
-div[data-testid="stTooltipIcon"] *,
-div[data-testid="stTooltipIcon"] *:hover,
-div[data-testid="stTooltipIcon"] *:focus,
-div[data-testid="stTooltipIcon"] *:active {
-    background-color: transparent !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-div[data-testid="stTooltipIcon"] svg,
-div[data-testid="stTooltipIcon"] svg * {
-    color: #000000 !important;
-    stroke: #000000 !important;
-    fill: none !important;
+div[data-testid="stTooltipIcon"] {
+    display: none !important;
 }
 
 /* Select Box Design: Completely Transparent Background, 1px Black Border, Black Text & Icons */
@@ -742,8 +750,8 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] > div *:active {
 }
 
 div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
+    color: #808080 !important;
+    -webkit-text-fill-color: #808080 !important;
     opacity: 1 !important;
 }
 
@@ -791,61 +799,86 @@ ul[data-baseweb="menu"] li[aria-selected="true"] * {
     color: #1E3A8A !important;
 }
 
-/* Numerical Input Design: White Box, Black Border & Visible +/- Stepper Buttons */
-div[data-testid="stNumberInput"] > div {
-    background-color: #FFFFFF !important;
-    border: 1.5px solid #000000 !important;
+/* Numerical Input Design: Completely Transparent Box, 1px Black Border, Black Text & +/- Controls */
+div[data-testid="stNumberInput"],
+div[data-testid="stNumberInput"] > div,
+div[data-testid="stNumberInput"] > div > div,
+div[data-testid="stNumberInput"] > div:hover,
+div[data-testid="stNumberInput"] > div:focus,
+div[data-testid="stNumberInput"] > div:focus-within,
+div[data-testid="stNumberInput"] > div:active,
+div[data-testid="stNumberInput"] div[data-baseweb="base-input"],
+div[data-testid="stNumberInput"] div[data-baseweb="base-input"]:hover,
+div[data-testid="stNumberInput"] div[data-baseweb="base-input"]:focus-within,
+div[data-testid="stNumberInput"] div[data-baseweb="input"],
+div[data-testid="stNumberInput"] div[data-baseweb="input"]:hover,
+div[data-testid="stNumberInput"] div[data-baseweb="input"]:focus-within,
+div[data-testid="stNumberInput"] input,
+div[data-testid="stNumberInput"] input:hover,
+div[data-testid="stNumberInput"] input:focus,
+div[data-testid="stNumberInput"] input:active {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+div[data-testid="stNumberInput"] > div,
+div[data-testid="stNumberInput"] > div:hover,
+div[data-testid="stNumberInput"] > div:focus,
+div[data-testid="stNumberInput"] > div:focus-within,
+div[data-testid="stNumberInput"] > div:active {
+    border: 1px solid #000000 !important;
     border-radius: 10px !important;
     min-height: 44px !important;
     overflow: hidden !important;
-    box-shadow: none !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-div[data-testid="stNumberInput"] > div:hover,
-div[data-testid="stNumberInput"] > div:focus-within {
-    background-color: #FFFFFF !important;
-    border: 1.5px solid #000000 !important;
-    box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.55) !important;
+    transition: none !important;
 }
 
 div[data-testid="stNumberInput"] div[data-baseweb="base-input"],
 div[data-testid="stNumberInput"] div[data-baseweb="input"] {
     border: none !important;
-    background-color: #FFFFFF !important;
-    box-shadow: none !important;
 }
 
 div[data-testid="stNumberInput"] input {
-    background-color: #FFFFFF !important;
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
     font-weight: 600 !important;
     font-size: 0.95rem !important;
 }
 
-div[data-testid="stNumberInput"] button {
-    background-color: #FFFFFF !important;
+div[data-testid="stNumberInput"] input::placeholder {
+    color: #808080 !important;
+    -webkit-text-fill-color: #808080 !important;
+    opacity: 1 !important;
+}
+
+div[data-testid="stNumberInput"] button,
+div[data-testid="stNumberInput"] button:hover,
+div[data-testid="stNumberInput"] button:focus,
+div[data-testid="stNumberInput"] button:active {
+    background-color: transparent !important;
+    background: transparent !important;
     color: #000000 !important;
     border-left: 1px solid #000000 !important;
     min-width: 36px !important;
-    transition: background-color 0.15s ease, color 0.15s ease !important;
-}
-
-div[data-testid="stNumberInput"] button:hover:not(:disabled) {
-    background-color: #DBEAFE !important;
-    color: #1E3A8A !important;
+    box-shadow: none !important;
 }
 
 div[data-testid="stNumberInput"] button:disabled {
     opacity: 0.45 !important;
-    color: #64748B !important;
+    color: #000000 !important;
 }
 
-div[data-testid="stNumberInput"] button svg {
-    fill: currentColor !important;
-    stroke: currentColor !important;
-    color: inherit !important;
+div[data-testid="stNumberInput"] button svg:not([fill="none"]),
+div[data-testid="stNumberInput"] button svg:not([fill="none"]) * {
+    fill: #000000 !important;
+    color: #000000 !important;
+}
+
+div[data-testid="stNumberInput"] button svg[fill="none"],
+div[data-testid="stNumberInput"] button svg[fill="none"] * {
+    stroke: #000000 !important;
+    color: #000000 !important;
 }
 
 /* Primary & Secondary Buttons (Light Blue Primary) */
@@ -1228,7 +1261,6 @@ def predict_student(input_values):
 
 def render_field_input(column):
     label = FIELD_LABELS.get(column, column)
-    help_text = FIELD_HELP.get(column)
 
     if is_dropdown_column(column):
         raw_options = data[column].dropna().unique().tolist()
@@ -1246,7 +1278,6 @@ def render_field_input(column):
             index=default_index,
             placeholder=FIELD_PLACEHOLDERS.get(column, f"Select {label}"),
             format_func=lambda val, col=column: format_option(col, val),
-            help=help_text,
             key=f"widget_{column}",
         )
         st.session_state.form_data[column] = value
@@ -1264,7 +1295,6 @@ def render_field_input(column):
                 max_value=maximum,
                 value=current_val,
                 step=1,
-                help=help_text,
                 key=f"widget_{column}",
             )
         else:
@@ -1272,7 +1302,6 @@ def render_field_input(column):
                 label=label,
                 value=current_val,
                 step=1,
-                help=help_text,
                 key=f"widget_{column}",
             )
         st.session_state.form_data[column] = int(value)
