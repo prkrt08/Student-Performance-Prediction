@@ -864,14 +864,41 @@ div[data-testid="stNumberInput"] div[data-baseweb="input"] {
     border: none !important;
 }
 
-div[data-testid="stNumberInput"] input {
+div[data-testid="stNumberInput"] input,
+div[data-testid="stNumberInput"] input:hover,
+div[data-testid="stNumberInput"] input:focus,
+div[data-testid="stNumberInput"] input:active,
+div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input,
+div[data-testid="stNumberInput"] div[data-baseweb="input"] input,
+div[data-testid="stTextInput"] input,
+div[data-testid="stTextInput"] input:hover,
+div[data-testid="stTextInput"] input:focus,
+div[data-testid="stTextInput"] input:active,
+div[data-testid="stTextArea"] textarea,
+div[data-testid="stTextArea"] textarea:hover,
+div[data-testid="stTextArea"] textarea:focus,
+div[data-testid="stTextArea"] textarea:active,
+div[data-baseweb="base-input"] input,
+div[data-baseweb="input"] input {
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
+    caret-color: #000000 !important;
+    opacity: 1 !important;
     font-weight: 600 !important;
     font-size: 0.95rem !important;
 }
 
-div[data-testid="stNumberInput"] input::placeholder {
+div[data-testid="stNumberInput"] input::placeholder,
+div[data-testid="stNumberInput"] input:hover::placeholder,
+div[data-testid="stNumberInput"] input:focus::placeholder,
+div[data-testid="stNumberInput"] input:active::placeholder,
+div[data-testid="stTextInput"] input::placeholder,
+div[data-testid="stTextInput"] input:hover::placeholder,
+div[data-testid="stTextInput"] input:focus::placeholder,
+div[data-testid="stTextInput"] input:active::placeholder,
+div[data-testid="stTextArea"] textarea::placeholder,
+div[data-baseweb="base-input"] input::placeholder,
+div[data-baseweb="input"] input::placeholder {
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
     opacity: 1 !important;
