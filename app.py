@@ -18,7 +18,7 @@ for column in input_columns:
         options = sorted(data[column].dropna().unique().tolist())
 
         inputs.append(
-            gr.Dropdown(
+           	st.selectbox(
                 choices=options,
                 value=options[0],
                 label=column
@@ -30,7 +30,7 @@ for column in input_columns:
         default = int(data[column].median())
 
         inputs.append(
-            gr.Slider(
+            st.Slider(
                 minimum=minimum,
                 maximum=maximum,
                 value=default,
@@ -59,17 +59,31 @@ def predict(*values):
     return round(float(marks), 2), status
 
 # Create Gradio application
-demo = gr.Interface(
-    fn=predict,
-    inputs=inputs,
-    outputs=[
-        gr.Number(label="Predicted Final Marks (Out of 20)"),
-        gr.Textbox(label="Pass/Fail Result")
-    ],
-    title="Student Performance Prediction System",
-    description="Enter student details to predict final marks and Pass/Fail status.",
-    submit_btn="Predict Performance"
+st.title("Student Performance Prediction System")
+
+st.write(
+    "Enter student details to predict final marks and Pass/Fail status."
 )
+
+with st.form("student_form"):
+    st.subheader("Enter Student Details")
+
+    # Your existing input fields
+    # Example: inputs = [...]
+
+    submit = st.form_submit_button("Predict Performance")
+
+if submit:
+    marks, result = predict(*inputs)
+
+    st.subheader("Prediction Results")
+
+    st.success(f"Predicted Final Marks: {marks:.2f} / 20")
+
+    if result == "PASS":
+        st.success("Pass/Fail Result: PASS")
+    else:
+        st.error("Pass/Fail Result: FAIL")
 
 # Start server
 demo.launch(
