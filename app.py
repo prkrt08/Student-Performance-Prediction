@@ -221,7 +221,7 @@ st.markdown("""
    COMPLETELY TRANSPARENT SELECT BOXES
    ========================================================= */
 
-/* Main select box */
+/* Main dropdown box */
 
 .stSelectbox div[data-baseweb="select"] > div,
 .stSelectbox div[data-baseweb="select"] > div:hover,
@@ -236,7 +236,7 @@ st.markdown("""
     box-shadow: none !important;
 }
 
-/* Selected value and placeholder */
+/* Selected value and placeholder text */
 
 .stSelectbox div[data-baseweb="select"] *,
 .stSelectbox div[data-baseweb="select"] input {
@@ -250,12 +250,13 @@ st.markdown("""
     box-shadow: none !important;
 }
 
-/* Dropdown popup */
+/* Dropdown popup container */
 
-[data-baseweb="popover"],
-[data-baseweb="popover"] > div,
-[data-baseweb="popover"] > div > div,
-[data-baseweb="menu"],
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+div[data-baseweb="popover"] > div > div,
+div[data-baseweb="menu"],
+div[data-baseweb="popover"] [role="listbox"],
 ul[role="listbox"] {
 
     background: transparent !important;
@@ -264,19 +265,29 @@ ul[role="listbox"] {
     box-shadow: none !important;
 }
 
-/* Every dropdown option */
+/* All dropdown options */
 
-[role="option"],
-[role="option"]:hover,
-[role="option"]:focus,
-[role="option"][aria-selected="true"] {
+div[data-baseweb="popover"] [role="option"],
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [role="option"]:focus,
+div[data-baseweb="popover"] [role="option"][aria-selected="true"],
+[role="option"] {
 
     background: transparent !important;
     background-color: transparent !important;
 
     color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
 
     box-shadow: none !important;
+}
+
+/* Dropdown option text */
+
+div[data-baseweb="popover"] [role="option"] * {
+
+    background: transparent !important;
+    color: #111827 !important;
 }
 
 /* Dropdown arrow */
