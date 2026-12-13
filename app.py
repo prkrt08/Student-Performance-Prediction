@@ -1,7 +1,7 @@
-
-import os
+import streamlit as st
 import pandas as pd
 import joblib
+import os
 
 # Load saved models and files
 reg_model = joblib.load("regression_model.pkl")
