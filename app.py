@@ -8,626 +8,389 @@ import os
 # --------------------------------
 
 st.set_page_config(
-    page_title="EduPredict | Student Performance Analytics",
+    page_title="Student Performance Prediction",
     page_icon="🎓",
-    layout="wide",
-    initial_sidebar_state="collapsed"
+    layout="wide"
 )
 
 # --------------------------------
-# 2. Full Forms & Value Mappings
+# 2. Custom Blue & White CSS Styling
 # --------------------------------
 
-COLUMN_FULL_NAMES = {
-    "school": "Student's School",
-    "sex": "Student's Gender",
-    "age": "Student's Age",
-    "address": "Home Address Type",
-    "famsize": "Family Size",
-    "Pstatus": "Parents' Cohabitation Status",
-    "Medu": "Mother's Education",
-    "Fedu": "Father's Education",
-    "Mjob": "Mother's Job",
-    "Fjob": "Father's Job",
-    "reason": "Reason for Choosing School",
-    "guardian": "Student's Guardian",
-    "traveltime": "Travel Time to School",
-    "studytime": "Weekly Study Time",
-    "failures": "Number of Past Class Failures",
-    "schoolsup": "Extra Educational Support",
-    "famsup": "Family Educational Support",
-    "paid": "Extra Paid Classes",
-    "activities": "Extracurricular Activities",
-    "nursery": "Attended Nursery School",
-    "higher": "Wants Higher Education",
-    "internet": "Internet Access at Home",
-    "romantic": "Romantic Relationship",
-    "famrel": "Family Relationship Quality",
-    "freetime": "Free Time After School",
-    "goout": "Going Out with Friends",
-    "Dalc": "Workday Alcohol Consumption",
-    "Walc": "Weekend Alcohol Consumption",
-    "health": "Current Health Status",
-    "absences": "Number of School Absences",
-    "G1": "First Period Grade",
-    "G2": "Second Period Grade",
-    "G3": "Final Grade"
-}
+st.markdown(
+    """
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-VALUE_FULL_NAMES = {
-    # School
-    "GP": "Gabriel Pereira School",
-    "MS": "Mousinho da Silveira School",
-    # Gender
-    "F": "Female",
-    "M": "Male",
-    # Address
-    "U": "Urban",
-    "R": "Rural",
-    # Family Size
-    "LE3": "Less than or Equal to 3 Family Members",
-    "GT3": "Greater than 3 Family Members",
-    # Parents' Cohabitation Status
-    "T": "Parents Living Together",
-    "A": "Parents Living Apart",
-    # Jobs
-    "teacher": "Teacher",
-    "health": "Health Care Related",
-    "services": "Civil Services (e.g. Administrative or Police)",
-    "at_home": "At Home",
-    "other": "Other",
-    # Reason
-    "home": "Close to Home",
-    "reputation": "School Reputation",
-    "course": "Course Preference",
-    # Guardian
-    "mother": "Mother",
-    "father": "Father",
-    # Yes / No
-    "yes": "Yes",
-    "no": "No"
-}
-
-FIELD_HELP_TEXT = {
-    "Medu": "0: None, 1: Primary (4th grade), 2: 5th–9th grade, 3: Secondary, 4: Higher education",
-    "Fedu": "0: None, 1: Primary (4th grade), 2: 5th–9th grade, 3: Secondary, 4: Higher education",
-    "traveltime": "1: <15 min, 2: 15–30 min, 3: 30 min–1 hour, 4: >1 hour",
-    "studytime": "1: <2 hours, 2: 2–5 hours, 3: 5–10 hours, 4: >10 hours",
-    "failures": "Number of past class failures (0 to 3)",
-    "famrel": "Quality of family relationships (1: Very bad to 5: Excellent)",
-    "freetime": "Free time after school (1: Very low to 5: Very high)",
-    "goout": "Going out with friends (1: Very low to 5: Very high)",
-    "Dalc": "Workday alcohol consumption (1: Very low to 5: Very high)",
-    "Walc": "Weekend alcohol consumption (1: Very low to 5: Very high)",
-    "health": "Current health status (1: Very bad to 5: Very good)",
-    "absences": "Total number of school absences (0 to 93)",
-    "G1": "First period grade (0 to 20)",
-    "G2": "Second period grade (0 to 20)",
-    "age": "Student's age in years (15 to 22)"
-}
-
-def format_option_label(raw_val):
-    val_str = str(raw_val)
-    if val_str in VALUE_FULL_NAMES:
-        return VALUE_FULL_NAMES[val_str]
-    return val_str.replace("_", " ").capitalize()
-
-# --------------------------------
-# 3. Custom CSS (Uniform 1.5px Black Borders, Dark Metric Card)
-# --------------------------------
-
-st.markdown("""
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-    :root {
-        --background-color: #F4F7FB !important;
-        --secondary-background-color: transparent !important;
-        --text-color: #000000 !important;
-        --primary-color: #1D4ED8 !important;
+    /* Global Page Background & Typography */
+    .stApp {
+        background: linear-gradient(180deg, #EAF2FF 0%, #F8FBFF 45%, #FFFFFF 100%);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #0F172A;
     }
 
-    html, body, [class*="css"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        background-color: #F4F7FB !important;
-        color: #000000 !important;
-    }
-
-    header[data-testid="stHeader"] {
-        background: transparent !important;
-    }
-    #MainMenu, footer {
-        visibility: hidden;
-    }
+    /* Hide default Streamlit chrome for a clean website feel */
+    #MainMenu { visibility: hidden; }
+    footer { visibility: hidden; }
+    header[data-testid="stHeader"] { background: transparent; }
 
     .block-container {
-        padding-top: 1.8rem !important;
-        padding-bottom: 3rem !important;
-        max-width: 1200px !important;
+        max-width: 1200px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
     }
 
-    /* Top Brand Bar */
-    .top-navbar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #FFFFFF;
-        padding: 0.9rem 1.8rem;
-        border-radius: 12px;
-        border: 1px solid #DBEAFE;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-    }
-    .brand-logo {
-        font-weight: 800;
-        font-size: 1.15rem;
-        color: #0D47A1;
-    }
-    .brand-badge {
-        background: #EFF6FF;
-        color: #1D4ED8;
-        font-size: 0.78rem;
-        font-weight: 700;
-        padding: 0.3rem 0.85rem;
-        border-radius: 999px;
-        border: 1px solid #BFDBFE;
-    }
-
-    /* Hero Header */
+    /* Top Hero Banner */
     .hero-banner {
-        background: linear-gradient(125deg, #0A2540 0%, #0D47A1 55%, #1E88E5 100%);
-        padding: 2.3rem 2.6rem;
-        border-radius: 16px;
+        background: linear-gradient(135deg, #0F3D7A 0%, #1D4ED8 55%, #2563EB 100%);
         color: #FFFFFF;
-        box-shadow: 0 12px 28px rgba(13, 71, 161, 0.16);
-        margin-bottom: 2rem;
+        padding: 2.25rem 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(29, 78, 216, 0.22);
+        margin-bottom: 1.75rem;
     }
+
     .hero-banner h1 {
-        color: #FFFFFF !important;
-        font-size: 2.1rem !important;
-        font-weight: 800 !important;
-        margin: 0 0 0.45rem 0 !important;
-    }
-    .hero-banner p {
-        color: #DBEAFE !important;
-        -webkit-text-fill-color: #DBEAFE !important;
-        font-size: 1rem !important;
-        margin: 0 !important;
-        max-width: 750px;
-    }
-
-    /* Main Form Card */
-    div[data-testid="stForm"] {
-        background-color: #FFFFFF !important;
-        border: 1px solid #DBEAFE !important;
-        border-radius: 16px !important;
-        padding: 2.2rem 2.5rem !important;
-        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05) !important;
-    }
-
-    /* Section Header Styling */
-    .form-section-header {
-        border-left: 4px solid #1D4ED8;
-        padding-left: 0.85rem;
-        margin-top: 1.4rem;
-        margin-bottom: 1rem;
-    }
-    .form-section-header:first-child {
-        margin-top: 0;
-    }
-    .form-section-title {
-        font-size: 1.12rem;
+        color: #FFFFFF;
+        font-size: 2rem;
         font-weight: 700;
-        color: #0D47A1;
+        margin: 0 0 0.5rem 0;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-banner p {
+        color: #DBEAFE;
+        font-size: 1.05rem;
         margin: 0;
-    }
-    .form-section-sub {
-        font-size: 0.84rem;
-        color: #475569;
-        margin: 0.15rem 0 0 0;
+        line-height: 1.5;
     }
 
-    /* All Field Labels in Pure Black */
-    label[data-testid="stWidgetLabel"],
-    label[data-testid="stWidgetLabel"] p,
-    label[data-testid="stWidgetLabel"] span {
-        color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important;
+    /* Form Card Container */
+    div[data-testid="stForm"] {
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid #BFDBFE;
+        border-radius: 16px;
+        padding: 2rem 2rem 1.75rem 2rem;
+        box-shadow: 0 10px 28px rgba(30, 64, 175, 0.08);
+    }
+
+    /* Section Headings */
+    h2, h3 {
+        color: #1E3A8A !important;
+        font-weight: 700 !important;
+    }
+
+    /* Widget Labels */
+    div[data-testid="stWidgetLabel"] label,
+    div[data-testid="stWidgetLabel"] p {
+        color: #1E3A8A !important;
         font-weight: 600 !important;
-        font-size: 0.88rem !important;
-        opacity: 1 !important;
+        font-size: 0.9rem !important;
     }
 
-    /* ============================================================
-       UNIFORM 1.5px BLACK BORDER ON ALL SELECT BOXES & NUMBER INPUTS
-       ============================================================ */
-
-    /* Reset all inner borders/backgrounds first so no double borders occur */
-    div[data-testid="stSelectbox"] *,
-    div[data-testid="stNumberInput"] * {
-        box-sizing: border-box !important;
-    }
-
-    div[data-testid="stSelectbox"] div,
-    div[data-baseweb="select"],
-    div[data-baseweb="select"] * {
+    /* Transparent Select Boxes */
+    div[data-baseweb="select"] > div {
         background-color: transparent !important;
         background: transparent !important;
-        color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important;
-        opacity: 1 !important;
-        border: none !important;
-        box-shadow: none !important;
+        border: 1.5px solid #93C5FD !important;
+        border-radius: 10px !important;
+        color: #0F172A !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* Single uniform outer border for Selectbox */
-    div[data-baseweb="select"] > div:first-child {
-        border: 1.5px solid #000000 !important;
-        border-radius: 8px !important;
-        min-height: 44px !important;
-        height: 44px !important;
-        padding-left: 4px !important;
+    div[data-baseweb="select"] > div:hover {
+        border-color: #2563EB !important;
     }
 
-    div[data-baseweb="select"] > div:first-child:hover,
-    div[data-baseweb="select"] > div:first-child:focus-within {
-        border: 1.5px solid #000000 !important;
-        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1) !important;
+    div[data-baseweb="select"] > div:focus-within {
+        background-color: transparent !important;
+        border-color: #1D4ED8 !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    }
+
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input {
+        background-color: transparent !important;
+        color: #0F172A !important;
     }
 
     div[data-baseweb="select"] svg {
-        fill: #000000 !important;
-        color: #000000 !important;
+        fill: #1D4ED8 !important;
     }
 
-    /* Dropdown Menu Popup List */
+    /* Selectbox Dropdown Menu */
     div[data-baseweb="popover"],
-    div[data-baseweb="popover"] > div,
-    ul[role="listbox"] {
-        background-color: #FFFFFF !important;
-        border: 1.5px solid #000000 !important;
+    ul[data-baseweb="menu"] {
+        background-color: rgba(255, 255, 255, 0.96) !important;
+        backdrop-filter: blur(8px);
+        border: 1px solid #BFDBFE !important;
         border-radius: 10px !important;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12) !important;
     }
-    ul[role="listbox"] li,
-    ul[role="listbox"] li * {
-        background-color: #FFFFFF !important;
-        color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important;
-        font-weight: 500 !important;
+
+    ul[data-baseweb="menu"] li {
+        color: #0F172A !important;
     }
-    ul[role="listbox"] li:hover,
-    ul[role="listbox"] li[aria-selected="true"] {
+
+    ul[data-baseweb="menu"] li:hover {
         background-color: #EFF6FF !important;
-        color: #000000 !important;
-        font-weight: 700 !important;
+        color: #1D4ED8 !important;
     }
 
-    /* Reset all inner borders/backgrounds on Number Input */
-    div[data-testid="stNumberInput"] div,
-    div[data-baseweb="base-input"],
-    div[data-baseweb="input"],
-    div[data-testid="stNumberInput"] input {
-        background-color: transparent !important;
-        background: transparent !important;
-        color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important;
-        font-weight: 600 !important;
-        opacity: 1 !important;
-        border: none !important;
-        box-shadow: none !important;
-    }
-
-    /* Single uniform outer border for Number Input (exact match to Selectbox) */
+    /* Number Input & +/- Stepper Buttons */
     div[data-testid="stNumberInput"] > div {
-        border: 1.5px solid #000000 !important;
-        border-radius: 8px !important;
-        min-height: 44px !important;
-        height: 44px !important;
-        background-color: transparent !important;
-        overflow: hidden !important;
+        background-color: #FFFFFF !important;
+        border: 1.5px solid #93C5FD !important;
+        border-radius: 10px !important;
+        overflow: hidden;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    div[data-testid="stNumberInput"] > div:hover,
     div[data-testid="stNumberInput"] > div:focus-within {
-        border: 1.5px solid #000000 !important;
-        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1) !important;
+        border-color: #1D4ED8 !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
     }
 
-    /* +/- Stepper Buttons */
-    div[data-testid="stNumberInput"] button {
-        background-color: transparent !important;
-        color: #000000 !important;
-        border: none !important;
-        border-left: 1.5px solid #000000 !important;
-        border-radius: 0 !important;
-        height: 100% !important;
-        transition: all 0.15s ease !important;
+    div[data-testid="stNumberInput"] input {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        font-weight: 600 !important;
     }
+
+    div[data-testid="stNumberInput"] button {
+        background-color: #EFF6FF !important;
+        color: #1D4ED8 !important;
+        border-left: 1px solid #BFDBFE !important;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
     div[data-testid="stNumberInput"] button:hover {
-        background-color: #000000 !important;
+        background-color: #1D4ED8 !important;
         color: #FFFFFF !important;
     }
+
     div[data-testid="stNumberInput"] button svg {
         fill: currentColor !important;
-        color: currentColor !important;
     }
 
-    /* ============================================================
-       SUBMIT BUTTON
-       ============================================================ */
-    div[data-testid="stFormSubmitButton"] button {
+    /* Primary Submit Button */
+    div[data-testid="stFormSubmitButton"] > button {
         background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
         color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
         border: none !important;
         border-radius: 10px !important;
-        padding: 0.9rem 2rem !important;
-        font-size: 1.05rem !important;
-        font-weight: 700 !important;
+        padding: 0.75rem 1.5rem !important;
+        font-weight: 600 !important;
+        font-size: 1rem !important;
+        letter-spacing: 0.02em;
+        margin-top: 0.75rem;
         box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28) !important;
-        transition: all 0.2s ease !important;
-        margin-top: 1.2rem;
+        transition: transform 0.15s ease, box-shadow 0.2s ease !important;
     }
-    div[data-testid="stFormSubmitButton"] button p {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-    }
-    div[data-testid="stFormSubmitButton"] button:hover {
-        background: linear-gradient(135deg, #0D47A1 0%, #1D4ED8 100%) !important;
-        box-shadow: 0 8px 22px rgba(13, 71, 161, 0.38) !important;
+
+    div[data-testid="stFormSubmitButton"] > button:hover {
+        background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 100%) !important;
+        box-shadow: 0 8px 22px rgba(29, 78, 216, 0.38) !important;
         transform: translateY(-1px);
     }
 
-    /* ============================================================
-       DARK METRIC CARD FOR PREDICTED FINAL GRADE (G3)
-       ============================================================ */
+    /* Prediction Metric Card */
     div[data-testid="stMetric"] {
-        background: linear-gradient(135deg, #0A192F 0%, #112240 100%) !important;
-        border: 1.5px solid #000000 !important;
-        border-left: 6px solid #2563EB !important;
-        border-radius: 12px !important;
-        padding: 1.4rem 1.6rem !important;
-        box-shadow: 0 8px 20px rgba(10, 25, 47, 0.2) !important;
+        background: #FFFFFF;
+        border: 1px solid #BFDBFE;
+        border-left: 5px solid #2563EB;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 6px 18px rgba(30, 64, 175, 0.07);
     }
-    div[data-testid="stMetricLabel"] p,
-    div[data-testid="stMetricLabel"] div {
-        color: #93C5FD !important;
-        -webkit-text-fill-color: #93C5FD !important;
+
+    div[data-testid="stMetricLabel"] p {
+        color: #1E3A8A !important;
+        font-weight: 600 !important;
+    }
+
+    div[data-testid="stMetricValue"] {
+        color: #1D4ED8 !important;
         font-weight: 700 !important;
-        font-size: 0.95rem !important;
     }
-    div[data-testid="stMetricValue"] div {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        font-weight: 800 !important;
-        font-size: 2.1rem !important;
+
+    /* Divider */
+    hr {
+        border-color: #DBEAFE !important;
     }
-</style>
-""", unsafe_allow_html=True)
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 
 # --------------------------------
-# 4. Load Saved Models and Files
+# 3. Load Saved Models and Files
 # --------------------------------
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-@st.cache_resource
-def load_models():
-    reg = joblib.load(os.path.join(BASE_DIR, "regression_model.pkl"))
-    clf = joblib.load(os.path.join(BASE_DIR, "classification_model.pkl"))
-    cols = joblib.load(os.path.join(BASE_DIR, "feature_columns.pkl"))
-    return reg, clf, cols
+reg_model = joblib.load(
+    os.path.join(BASE_DIR, "regression_model.pkl")
+)
 
-@st.cache_data
-def load_data():
-    return pd.read_csv(os.path.join(BASE_DIR, "student-mat.csv"), sep=";")
+class_model = joblib.load(
+    os.path.join(BASE_DIR, "classification_model.pkl")
+)
 
-reg_model, class_model, feature_columns = load_models()
-data = load_data()
+feature_columns = joblib.load(
+    os.path.join(BASE_DIR, "feature_columns.pkl")
+)
+
+data = pd.read_csv(
+    os.path.join(BASE_DIR, "student-mat.csv"),
+    sep=";"
+)
 
 # --------------------------------
-# 5. Prediction Function
+# 4. Prediction Function
 # --------------------------------
 
-def predict_student(input_dict):
-    input_columns = [col for col in data.columns if col != "G3"]
-    ordered_data = {col: input_dict[col] for col in input_columns}
+def predict_student(input_values):
 
-    student = pd.DataFrame([ordered_data])
+    input_columns = [
+        col for col in data.columns if col != "G3"
+    ]
 
+    input_data = dict(zip(input_columns, input_values))
+
+    student = pd.DataFrame([input_data])
+
+    # Convert categorical data into numerical data
     student = pd.get_dummies(
         student,
         drop_first=True,
         dtype=int
     )
 
+    # Match training columns
     student = student.reindex(
         columns=feature_columns,
         fill_value=0
     )
 
+    # Regression prediction
     marks = reg_model.predict(student)[0]
+
+    # Classification prediction
     result = class_model.predict(student)[0]
+
     status = "PASS" if result == 1 else "FAIL"
 
     return float(marks), status
 
 
 # --------------------------------
-# 6. Helper to Render Single Field with Full Form & Placeholder
+# 5. Application Interface
 # --------------------------------
 
-def render_field(column, user_inputs):
-    full_label = COLUMN_FULL_NAMES.get(column, column)
-    help_text = FIELD_HELP_TEXT.get(column, f"Select or enter {full_label.lower()}")
-
-    if data[column].dtype == "object":
-        options = sorted(data[column].dropna().unique().tolist())
-        user_inputs[column] = st.selectbox(
-            label=full_label,
-            options=options,
-            format_func=format_option_label,
-            placeholder=f"Select {full_label}",
-            help=help_text,
-            key=f"input_{column}"
-        )
-    else:
-        minimum = int(data[column].min())
-        maximum = int(data[column].max())
-        default = int(data[column].median())
-        user_inputs[column] = st.number_input(
-            label=full_label,
-            min_value=minimum,
-            max_value=maximum,
-            value=default,
-            step=1,
-            placeholder=f"Enter {full_label} ({minimum}–{maximum})",
-            help=help_text,
-            key=f"input_{column}"
-        )
-
-def section_banner(title, subtitle):
-    st.markdown(f"""
-    <div class="form-section-header">
-        <p class="form-section-title">{title}</p>
-        <p class="form-section-sub">{subtitle}</p>
+st.markdown(
+    """
+    <div class="hero-banner">
+        <h1>🎓 Student Performance Prediction System</h1>
+        <p>Enter student academic, demographic, and lifestyle details below to predict final marks and Pass/Fail status.</p>
     </div>
-    """, unsafe_allow_html=True)
+    """,
+    unsafe_allow_html=True
+)
 
 # --------------------------------
-# 7. Application Interface
+# 6. Student Input Form
 # --------------------------------
 
-st.markdown("""
-<div class="top-navbar">
-    <div class="brand-logo">🎓 EduPredict Analytics</div>
-    <div class="brand-badge">ML Predictive Portal</div>
-</div>
-
-<div class="hero-banner">
-    <h1>Student Performance Prediction System</h1>
-    <p>Enter structured academic records, family context, and lifestyle metrics below to generate an instant final grade forecast and Pass/Fail evaluation.</p>
-</div>
-""", unsafe_allow_html=True)
-
-# --------------------------------
-# 8. Professional Structured Form
-# --------------------------------
-
-user_inputs = {}
-expected_columns = [col for col in data.columns if col != "G3"]
+input_columns = [
+    col for col in data.columns if col != "G3"
+]
 
 with st.form("student_form"):
 
-    # --- SECTION 1: ACADEMIC METRICS & PRIOR GRADES ---
-    section_banner(
-        "1. Academic Record & Prior Grades",
-        "Core examination scores, study routine, attendance, and educational support"
-    )
-    row1 = st.columns(4, gap="medium")
-    for col_widget, col_name in zip(row1, ["G1", "G2", "studytime", "failures"]):
-        with col_widget:
-            render_field(col_name, user_inputs)
+    st.subheader("Enter Student Details")
 
-    row2 = st.columns(4, gap="medium")
-    for col_widget, col_name in zip(row2, ["absences", "schoolsup", "paid", "higher"]):
-        with col_widget:
-            render_field(col_name, user_inputs)
+    cols = st.columns(3)
+    inputs = []
 
-    st.markdown("<hr style='border: none; border-top: 1px solid #E2E8F0; margin: 1.5rem 0;'>", unsafe_allow_html=True)
+    for idx, column in enumerate(input_columns):
 
-    # --- SECTION 2: STUDENT DEMOGRAPHICS ---
-    section_banner(
-        "2. Student Demographics",
-        "Institution enrollment, age, gender, and residential classification"
-    )
-    row3 = st.columns(4, gap="medium")
-    for col_widget, col_name in zip(row3, ["school", "sex", "age", "address"]):
-        with col_widget:
-            render_field(col_name, user_inputs)
+        with cols[idx % 3]:
 
-    st.markdown("<hr style='border: none; border-top: 1px solid #E2E8F0; margin: 1.5rem 0;'>", unsafe_allow_html=True)
+            if data[column].dtype == "object":
 
-    # --- SECTION 3: FAMILY BACKGROUND & GUARDIANSHIP ---
-    section_banner(
-        "3. Family Background & Home Support",
-        "Household structure, parental education, occupation, and family relationship quality"
-    )
-    row4 = st.columns(4, gap="medium")
-    for col_widget, col_name in zip(row4, ["famsize", "Pstatus", "guardian", "famrel"]):
-        with col_widget:
-            render_field(col_name, user_inputs)
+                options = sorted(
+                    data[column].dropna().unique().tolist()
+                )
 
-    row5 = st.columns(4, gap="medium")
-    for col_widget, col_name in zip(row5, ["Medu", "Fedu", "Mjob", "Fjob"]):
-        with col_widget:
-            render_field(col_name, user_inputs)
+                value = st.selectbox(
+                    label=column,
+                    options=options,
+                    key=f"input_{column}"
+                )
 
-    row6 = st.columns([1, 3], gap="medium")
-    with row6[0]:
-        render_field("famsup", user_inputs)
+            else:
 
-    st.markdown("<hr style='border: none; border-top: 1px solid #E2E8F0; margin: 1.5rem 0;'>", unsafe_allow_html=True)
+                minimum = int(data[column].min())
+                maximum = int(data[column].max())
+                default = int(data[column].median())
 
-    # --- SECTION 4: LIFESTYLE, COMMUTE & SOCIAL HABITS ---
-    section_banner(
-        "4. Lifestyle, Commute & Social Factors",
-        "School choice motivation, travel time, extracurriculars, internet access, and wellness"
-    )
-    row7 = st.columns(4, gap="medium")
-    for col_widget, col_name in zip(row7, ["reason", "traveltime", "internet", "nursery"]):
-        with col_widget:
-            render_field(col_name, user_inputs)
+                if minimum < maximum:
+                    value = st.number_input(
+                        label=column,
+                        min_value=minimum,
+                        max_value=maximum,
+                        value=default,
+                        step=1,
+                        key=f"input_{column}"
+                    )
+                else:
+                    value = st.number_input(
+                        label=column,
+                        value=default,
+                        step=1,
+                        key=f"input_{column}"
+                    )
 
-    row8 = st.columns(4, gap="medium")
-    for col_widget, col_name in zip(row8, ["activities", "romantic", "freetime", "goout"]):
-        with col_widget:
-            render_field(col_name, user_inputs)
+            inputs.append(value)
 
-    row9 = st.columns(4, gap="medium")
-    for col_widget, col_name in zip(row9[:3], ["Dalc", "Walc", "health"]):
-        with col_widget:
-            render_field(col_name, user_inputs)
-
-    # Safety fallback in case custom CSV has any extra columns
-    for col_name in expected_columns:
-        if col_name not in user_inputs:
-            render_field(col_name, user_inputs)
-
-    st.markdown("<br>", unsafe_allow_html=True)
     submit = st.form_submit_button(
-        "Generate Performance Prediction",
+        "Predict Performance",
         use_container_width=True
     )
 
 
 # --------------------------------
-# 9. Display Prediction Results
+# 7. Display Prediction Results
 # --------------------------------
 
 if submit:
 
     try:
 
-        marks, result = predict_student(user_inputs)
+        marks, result = predict_student(inputs)
 
-        st.markdown("<br>", unsafe_allow_html=True)
-        st.subheader("Evaluation Summary")
+        st.divider()
 
-        res_col1, res_col2 = st.columns([1, 2], gap="large")
+        st.subheader("Prediction Results")
+
+        res_col1, res_col2 = st.columns(2)
 
         with res_col1:
             st.metric(
-                label="Predicted Final Grade (G3)",
+                label="Predicted Final Marks",
                 value=f"{marks:.2f} / 20"
             )
 
         with res_col2:
             if result == "PASS":
-                st.success("### Status: PASS 🎉\nThe student is projected to meet the academic passing standard based on the current profile.")
+                st.success("Student Result: PASS 🎉")
             else:
-                st.error("### Status: FAIL ⚠️\nThe student is projected to fall below the passing standard and may require academic support.")
+                st.error("Student Result: FAIL")
+
+        st.info(
+            "Note: Predictions are estimates based on "
+            "the trained machine learning models."
+        )
 
     except Exception as e:
 
