@@ -17,27 +17,27 @@ st.set_page_config(
 
 
 # =========================================================
-# 2. PROFESSIONAL WEBSITE CSS
+# 2. PROFESSIONAL WEBSITE DESIGN
 # =========================================================
 
 st.markdown("""
 <style>
 
-/* ---------- GLOBAL ---------- */
+/* GLOBAL DESIGN */
 
 .stApp {
-    background: #f4f7fc;
-    color: #172b4d;
+    background: #f4f7fc !important;
+    color: #172b4d !important;
 }
 
 .block-container {
     max-width: 1380px;
-    padding: 2rem 2.5rem 2rem 2.5rem;
+    padding: 2rem 2.5rem;
 }
 
 /* Hide Streamlit top header */
+
 [data-testid="stHeader"] {
-    background: transparent !important;
     display: none !important;
 }
 
@@ -48,86 +48,72 @@ st.markdown("""
 }
 
 
-/* ---------- SIDEBAR ---------- */
+/* SIDEBAR */
 
 [data-testid="stSidebar"] {
     background: #ffffff !important;
-    border-right: 1px solid #e5eaf2 !important;
+    border-right: 1px solid #dce4ef !important;
 }
 
-[data-testid="stSidebar"] > div:first-child {
-    padding: 1.5rem 1rem;
-}
-
-/* Sidebar text */
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] span,
-[data-testid="stSidebar"] label,
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3 {
-    color: #263b59 !important;
+    color: #243b5a !important;
 }
 
-/* Brand panel */
 .sidebar-brand {
     background: linear-gradient(135deg, #123b70, #2878d0);
     border-radius: 15px;
     padding: 20px 16px;
-    margin-bottom: 26px;
+    margin-bottom: 25px;
 }
 
 .sidebar-brand-title {
     color: #ffffff !important;
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 800;
-    letter-spacing: -0.5px;
 }
 
 .sidebar-brand-subtitle {
-    color: #dceaff !important;
-    font-size: 12px;
+    color: #ffffff !important;
+    opacity: 0.95;
+    font-size: 11px;
     margin-top: 7px;
+    letter-spacing: 1px;
 }
 
-/* Sidebar section headings */
 .sidebar-heading {
-    color: #8a99ad !important;
-    font-size: 10px;
+    color: #52657e !important;
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    margin-top: 22px;
+    letter-spacing: 1px;
+    margin-top: 23px;
     margin-bottom: 10px;
 }
 
-/* Sidebar navigation items */
 .sidebar-nav {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 11px 13px;
+    padding: 12px;
     margin: 5px 0;
     border-radius: 9px;
-    color: #40536f !important;
+    color: #344966 !important;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 650;
 }
 
 .sidebar-nav-active {
     background: #eaf2ff;
-    color: #1769d2 !important;
+    color: #1559a8 !important;
     border-left: 3px solid #1769d2;
 }
 
-.sidebar-nav-icon {
-    font-size: 17px;
-}
-
-/* Sidebar information panel */
 .sidebar-info {
     background: #f5f8fd;
-    border: 1px solid #e5edf7;
+    border: 1px solid #dce5f1;
     padding: 14px;
     border-radius: 11px;
     margin-top: 10px;
@@ -135,36 +121,35 @@ st.markdown("""
 
 .sidebar-info-title {
     color: #173f70 !important;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 750;
     margin-bottom: 8px;
 }
 
 .sidebar-info-text {
-    color: #64748b !important;
+    color: #40536f !important;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.sidebar-footer {
+    border-top: 1px solid #e0e7f0;
+    margin-top: 25px;
+    padding-top: 17px;
+    color: #52657e !important;
     font-size: 12px;
     line-height: 1.8;
 }
 
-/* Sidebar footer */
-.sidebar-footer {
-    border-top: 1px solid #e5eaf2;
-    margin-top: 30px;
-    padding-top: 17px;
-    color: #8492a6 !important;
-    font-size: 11px;
-    line-height: 1.8;
-}
 
-
-/* ---------- MAIN HEADER ---------- */
+/* MAIN HEADER */
 
 .header-box {
     background: linear-gradient(120deg, #123b70, #2878d0);
-    padding: 35px;
+    padding: 36px;
     border-radius: 18px;
     margin-bottom: 26px;
-    box-shadow: 0 8px 25px rgba(25, 77, 140, 0.13);
+    box-shadow: 0 8px 25px rgba(25, 77, 140, 0.12);
 }
 
 .header-box h1 {
@@ -175,14 +160,14 @@ st.markdown("""
 }
 
 .header-box p {
-    color: #e5efff !important;
+    color: #ffffff !important;
     font-size: 15px;
     margin: 0;
     line-height: 1.7;
 }
 
 
-/* ---------- PAGE HEADINGS ---------- */
+/* PAGE HEADINGS */
 
 .page-heading {
     color: #173f70 !important;
@@ -193,8 +178,8 @@ st.markdown("""
 }
 
 .page-description {
-    color: #75849a !important;
-    font-size: 13px;
+    color: #40536f !important;
+    font-size: 14px;
     margin-bottom: 22px;
 }
 
@@ -205,111 +190,132 @@ st.markdown("""
 }
 
 .section-description {
-    color: #78869b !important;
+    color: #52657e !important;
     font-size: 13px;
     margin-bottom: 18px;
 }
 
 
-/* ---------- ALL CONTAINERS ---------- */
+/* WHITE SECTION BOXES */
 
 [data-testid="stVerticalBlockBorderWrapper"] {
     background: #ffffff !important;
-    border: 1px solid #e3eaf3 !important;
+    border: 1px solid #dce5f1 !important;
     border-radius: 14px !important;
     padding: 14px !important;
     box-shadow: 0 3px 12px rgba(25, 50, 90, 0.035);
 }
 
 
-/* ---------- DROPDOWN LABELS ---------- */
+/* DROPDOWN LABELS */
 
 .stSelectbox label,
 .stNumberInput label {
-    color: #243b5a !important;
+    color: #172b4d !important;
     font-size: 13px !important;
-    font-weight: 650 !important;
+    font-weight: 700 !important;
 }
 
-/* Selected dropdown field */
+/* Dropdown field */
+
 .stSelectbox div[data-baseweb="select"] > div {
     background: #ffffff !important;
-    border: 1px solid #d5deea !important;
-    border-radius: 9px !important;
-    min-height: 43px;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
 }
 
-/* Selected dropdown text */
+/* Dropdown selected text */
+
 .stSelectbox div[data-baseweb="select"] *,
 .stSelectbox div[data-baseweb="select"] input {
     color: #111827 !important;
     -webkit-text-fill-color: #111827 !important;
 }
 
-/* Dropdown options menu */
+/* Dropdown menu */
+
 [data-baseweb="popover"],
 [data-baseweb="menu"],
 ul[role="listbox"] {
     background: #ffffff !important;
+    border: 1px solid #d5deea !important;
 }
 
-/* Individual dropdown options */
+/* Every dropdown option */
+
 [role="option"] {
     background: #ffffff !important;
     color: #111827 !important;
     font-size: 14px !important;
 }
 
-/* Dropdown option hover */
-[role="option"]:hover {
-    background: #eaf2ff !important;
-    color: #123b70 !important;
-}
+/* Remove coloured hover and selection backgrounds */
 
-/* Selected dropdown option */
+[role="option"]:hover,
+[role="option"][aria-selected="true"],
 [aria-selected="true"] {
-    background: #eaf2ff !important;
-    color: #123b70 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
 }
 
 /* Dropdown arrow */
+
 .stSelectbox svg {
-    fill: #263b59 !important;
-    color: #263b59 !important;
+    color: #111827 !important;
+    fill: #111827 !important;
 }
 
 
-/* ---------- NUMBER INPUTS ---------- */
+/* NUMERICAL INPUTS */
+
+/* White input field with black text */
 
 .stNumberInput input {
     background: #ffffff !important;
     color: #111827 !important;
     -webkit-text-fill-color: #111827 !important;
-    border: 1px solid #d5deea !important;
-    border-radius: 9px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
     min-height: 43px;
 }
 
-/* Number input buttons */
+/* Prevent typing into numerical input.
+   Keep the plus and minus buttons clickable. */
+
+.stNumberInput input {
+    pointer-events: none !important;
+    user-select: none !important;
+    caret-color: transparent !important;
+}
+
+/* Plus and minus buttons */
+
 .stNumberInput button {
-    background: #f1f5fb !important;
-    color: #263b59 !important;
-    border-color: #d5deea !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #cbd5e1 !important;
 }
 
-/* Help and valid range text */
-.stCaption,
-[data-testid="stCaptionContainer"] {
-    color: #7b8798 !important;
-    font-size: 11px !important;
+.stNumberInput button svg {
+    color: #111827 !important;
+    fill: #111827 !important;
+}
+
+/* Help text and captions */
+
+[data-testid="stCaptionContainer"],
+.stCaption {
+    color: #40536f !important;
+    font-size: 12px !important;
 }
 
 
-/* ---------- OVERVIEW CARDS ---------- */
+/* OVERVIEW CARDS */
 
 .info-card {
     background: #ffffff;
-    border: 1px solid #e3eaf3;
+    border: 1px solid #dce5f1;
     border-radius: 14px;
     padding: 23px 14px;
     text-align: center;
@@ -323,13 +329,13 @@ ul[role="listbox"] {
 }
 
 .info-text {
-    color: #40536f !important;
+    color: #344966 !important;
     font-size: 13px;
-    font-weight: 650;
+    font-weight: 700;
 }
 
 
-/* ---------- BUTTON ---------- */
+/* SUBMIT BUTTON */
 
 .stFormSubmitButton button {
     background: #1769d2 !important;
@@ -339,20 +345,19 @@ ul[role="listbox"] {
     min-height: 49px;
     font-size: 15px;
     font-weight: 750;
-    transition: 0.2s;
 }
 
 .stFormSubmitButton button:hover {
     background: #1054ad !important;
-    box-shadow: 0 5px 13px rgba(23, 105, 210, 0.2);
+    color: #ffffff !important;
 }
 
 
-/* ---------- RESULTS ---------- */
+/* RESULT CARDS */
 
 .result-card {
     background: #ffffff;
-    border: 1px solid #e3eaf3;
+    border: 1px solid #dce5f1;
     border-radius: 15px;
     padding: 27px;
     min-height: 145px;
@@ -360,7 +365,7 @@ ul[role="listbox"] {
 }
 
 .result-heading {
-    color: #718096 !important;
+    color: #40536f !important;
     font-size: 12px;
     font-weight: 750;
     letter-spacing: 0.7px;
@@ -374,32 +379,32 @@ ul[role="listbox"] {
 }
 
 .pass-result {
-    color: #15945b !important;
+    color: #087a49 !important;
     font-size: 32px;
     font-weight: 800;
     margin-top: 18px;
 }
 
 .fail-result {
-    color: #dc4545 !important;
+    color: #c62828 !important;
     font-size: 32px;
     font-weight: 800;
     margin-top: 18px;
 }
 
 
-/* ---------- FOOTER ---------- */
+/* FOOTER */
 
 .footer {
     background: #ffffff !important;
-    border: 1px solid #e3eaf3;
+    border: 1px solid #dce5f1;
     border-radius: 13px;
     text-align: center;
     padding: 22px;
     margin-top: 25px;
-    color: #53657e !important;
-    font-size: 12px;
-    line-height: 1.8;
+    color: #40536f !important;
+    font-size: 13px;
+    line-height: 1.9;
 }
 
 .footer strong {
@@ -408,7 +413,7 @@ ul[role="listbox"] {
 }
 
 
-/* ---------- RESPONSIVE ---------- */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
 
@@ -466,7 +471,7 @@ except Exception as error:
 
 
 # =========================================================
-# 4. PROFESSIONAL SIDEBAR
+# 4. SIDEBAR
 # =========================================================
 
 with st.sidebar:
@@ -480,34 +485,27 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown(
-        '<div class="sidebar-heading">MAIN MENU</div>',
-        unsafe_allow_html=True
-    )
-
     st.markdown("""
-    <div class="sidebar-nav sidebar-nav-active">
-        <span class="sidebar-nav-icon">▦</span>
-        Dashboard
-    </div>
-    <div class="sidebar-nav">
-        <span class="sidebar-nav-icon">👤</span>
-        Student Information
-    </div>
-    <div class="sidebar-nav">
-        <span class="sidebar-nav-icon">📊</span>
-        Performance Prediction
-    </div>
-    <div class="sidebar-nav">
-        <span class="sidebar-nav-icon">🎯</span>
-        Prediction Results
-    </div>
-    """, unsafe_allow_html=True)
+    <div class="sidebar-heading">MAIN MENU</div>
 
-    st.markdown(
-        '<div class="sidebar-heading">APPLICATION DETAILS</div>',
-        unsafe_allow_html=True
-    )
+    <div class="sidebar-nav sidebar-nav-active">
+        <span>▦</span> Dashboard
+    </div>
+
+    <div class="sidebar-nav">
+        <span>👤</span> Student Information
+    </div>
+
+    <div class="sidebar-nav">
+        <span>📊</span> Performance Prediction
+    </div>
+
+    <div class="sidebar-nav">
+        <span>🎯</span> Prediction Results
+    </div>
+
+    <div class="sidebar-heading">APPLICATION DETAILS</div>
+    """, unsafe_allow_html=True)
 
     st.markdown(f"""
     <div class="sidebar-info">
@@ -518,37 +516,21 @@ with st.sidebar:
             Input Variables: {len(feature_columns)}
         </div>
     </div>
-    """, unsafe_allow_html=True)
 
-    st.markdown("""
     <div class="sidebar-info">
-        <div class="sidebar-info-title">🤖 Prediction Engines</div>
+        <div class="sidebar-info-title">🤖 Prediction Models</div>
         <div class="sidebar-info-text">
             Linear Regression<br>
             Random Forest Classifier
         </div>
     </div>
-    """, unsafe_allow_html=True)
 
-    st.markdown("""
     <div class="sidebar-heading">TECHNOLOGY</div>
 
-    <div class="sidebar-nav">
-        <span class="sidebar-nav-icon">🐍</span>
-        Python
-    </div>
-    <div class="sidebar-nav">
-        <span class="sidebar-nav-icon">📊</span>
-        Pandas
-    </div>
-    <div class="sidebar-nav">
-        <span class="sidebar-nav-icon">🤖</span>
-        Scikit-learn
-    </div>
-    <div class="sidebar-nav">
-        <span class="sidebar-nav-icon">🌐</span>
-        Streamlit
-    </div>
+    <div class="sidebar-nav">🐍 Python</div>
+    <div class="sidebar-nav">📊 Pandas</div>
+    <div class="sidebar-nav">🤖 Scikit-learn</div>
+    <div class="sidebar-nav">🌐 Streamlit</div>
 
     <div class="sidebar-footer">
         EduMetric<br>
@@ -566,8 +548,8 @@ st.markdown("""
 <div class="header-box">
     <h1>Student Performance Prediction</h1>
     <p>
-        Analyze academic indicators and estimate student
-        examination performance using machine learning.
+        Enter student details and get an instant estimate
+        of academic performance.
     </p>
 </div>
 """, unsafe_allow_html=True)
@@ -577,7 +559,7 @@ st.markdown("""
 # 6. OVERVIEW CARDS
 # =========================================================
 
-card1, card2, card3 = st.columns(3)
+card1, card2 = st.columns(2)
 
 with card1:
 
@@ -594,15 +576,6 @@ with card2:
     <div class="info-card">
         <div class="info-icon">🎯</div>
         <div class="info-text">Pass / Fail Classification</div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with card3:
-
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-icon">🤖</div>
-        <div class="info-text">Machine Learning Analysis</div>
     </div>
     """, unsafe_allow_html=True)
 
@@ -692,12 +665,15 @@ labels = {
 
 st.markdown("""
 <div class="page-heading">Student Information</div>
+
 <div class="page-description">
 Enter the required information to generate an academic performance prediction.
 </div>
 """, unsafe_allow_html=True)
 
+
 input_data = {}
+
 
 with st.form("student_prediction_form"):
 
@@ -732,7 +708,7 @@ with st.form("student_prediction_form"):
                         column.replace("_", " ").title()
                     )
 
-                    # CATEGORICAL FIELDS
+                    # CATEGORICAL INPUTS
 
                     if data[column].dtype == "object":
 
@@ -747,7 +723,7 @@ with st.form("student_prediction_form"):
                             key=f"field_{column}"
                         )
 
-                    # NUMERICAL FIELDS
+                    # NUMERICAL INPUTS
 
                     else:
 
@@ -759,9 +735,9 @@ with st.form("student_prediction_form"):
                             min_value=minimum,
                             max_value=maximum,
                             value=None,
-                            placeholder=f"Enter {field_label}",
+                            placeholder="Use + or − to select",
                             step=1,
-                            help=f"Valid range: {minimum} to {maximum}",
+                            help=f"Allowed range: {minimum} to {maximum}",
                             key=f"field_{column}"
                         )
 
@@ -814,8 +790,6 @@ if submit:
             include="object"
         ).columns
 
-        # Match category order with training dataset
-
         for column in categorical_columns:
 
             categories = sorted(
@@ -827,15 +801,11 @@ if submit:
                 categories=categories
             )
 
-        # Convert categorical values into numerical columns
-
         student = pd.get_dummies(
             student,
             drop_first=True,
             dtype=int
         )
-
-        # Match saved model feature columns
 
         student = student.reindex(
             columns=feature_columns,
@@ -859,6 +829,7 @@ if submit:
 
         st.markdown("""
         <div class="page-heading">Prediction Results</div>
+
         <div class="page-description">
         Estimated academic performance based on the submitted information.
         </div>
@@ -916,7 +887,7 @@ if submit:
 
 
 # =========================================================
-# 14. PROFESSIONAL FOOTER
+# 14. FOOTER
 # =========================================================
 
 st.divider()
@@ -925,10 +896,8 @@ st.markdown("""
 <div class="footer">
     <strong>🎓 EduMetric | Student Performance Analytics</strong>
     <br>
-    Intelligent academic performance estimation powered by machine learning.
+    Enter student details and receive an academic performance estimate.
     <br>
-    <span style="color:#8794a8;">
-        © 2026 EduMetric. All rights reserved.
-    </span>
+    © 2026 EduMetric
 </div>
 """, unsafe_allow_html=True)
