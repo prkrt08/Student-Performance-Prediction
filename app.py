@@ -15,7 +15,7 @@ st.set_page_config(
 )
 
 # --------------------------------
-# 2. Custom CSS (Black Text, Transparent Boxes with Blue Border)
+# 2. Custom CSS (Blue & White Theme + Transparent Black-Bordered Boxes)
 # --------------------------------
 
 st.markdown("""
@@ -26,7 +26,7 @@ st.markdown("""
         --background-color: #F4F7FB !important;
         --secondary-background-color: transparent !important;
         --text-color: #000000 !important;
-        --primary-color: #2563EB !important;
+        --primary-color: #1D4ED8 !important;
     }
 
     html, body, [class*="css"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {
@@ -43,9 +43,9 @@ st.markdown("""
     }
 
     .block-container {
-        padding-top: 2rem !important;
+        padding-top: 1.8rem !important;
         padding-bottom: 3rem !important;
-        max-width: 1200px !important;
+        max-width: 1180px !important;
     }
 
     /* Top Brand Bar */
@@ -56,7 +56,7 @@ st.markdown("""
         background: #FFFFFF;
         padding: 0.9rem 1.8rem;
         border-radius: 12px;
-        border: 1px solid #E2E8F0;
+        border: 1px solid #DBEAFE;
         margin-bottom: 1.5rem;
         box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
@@ -70,7 +70,7 @@ st.markdown("""
         color: #1D4ED8;
         font-size: 0.78rem;
         font-weight: 700;
-        padding: 0.3rem 0.8rem;
+        padding: 0.3rem 0.85rem;
         border-radius: 999px;
         border: 1px solid #BFDBFE;
     }
@@ -78,7 +78,7 @@ st.markdown("""
     /* Hero Header */
     .hero-banner {
         background: linear-gradient(125deg, #0A2540 0%, #0D47A1 55%, #1E88E5 100%);
-        padding: 2.5rem 2.8rem;
+        padding: 2.3rem 2.6rem;
         border-radius: 16px;
         color: #FFFFFF;
         box-shadow: 0 12px 28px rgba(13, 71, 161, 0.16);
@@ -86,13 +86,14 @@ st.markdown("""
     }
     .hero-banner h1 {
         color: #FFFFFF !important;
-        font-size: 2.15rem !important;
+        font-size: 2.1rem !important;
         font-weight: 800 !important;
-        margin: 0 0 0.5rem 0 !important;
+        margin: 0 0 0.45rem 0 !important;
     }
     .hero-banner p {
         color: #DBEAFE !important;
-        font-size: 1.02rem !important;
+        -webkit-text-fill-color: #DBEAFE !important;
+        font-size: 1rem !important;
         margin: 0 !important;
         max-width: 720px;
     }
@@ -100,39 +101,47 @@ st.markdown("""
     /* Main Form Card */
     div[data-testid="stForm"] {
         background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
+        border: 1px solid #DBEAFE !important;
         border-radius: 16px !important;
         padding: 2.2rem 2.5rem !important;
         box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05) !important;
     }
 
-    h2, h3 {
-        color: #000000 !important;
-        font-weight: 700 !important;
+    /* Section Header Styling */
+    .form-section-header {
+        border-left: 4px solid #1D4ED8;
+        padding-left: 0.85rem;
+        margin-top: 1.4rem;
+        margin-bottom: 1rem;
+    }
+    .form-section-header:first-child {
+        margin-top: 0;
+    }
+    .form-section-title {
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: #0D47A1;
+        margin: 0;
+    }
+    .form-section-sub {
+        font-size: 0.84rem;
+        color: #475569;
+        margin: 0.15rem 0 0 0;
     }
 
-    /* ============================================================
-       ALL FIELD LABELS IN PURE BLACK (#000000)
-       ============================================================ */
+    /* All Field Labels in Pure Black */
     label[data-testid="stWidgetLabel"],
     label[data-testid="stWidgetLabel"] p,
-    label[data-testid="stWidgetLabel"] span,
-    div[data-testid="stMarkdownContainer"] p {
+    label[data-testid="stWidgetLabel"] span {
         color: #000000 !important;
         -webkit-text-fill-color: #000000 !important;
         font-weight: 600 !important;
-        font-size: 0.92rem !important;
+        font-size: 0.9rem !important;
         opacity: 1 !important;
     }
 
-    /* Keep hero banner paragraph white */
-    .hero-banner p {
-        color: #DBEAFE !important;
-        -webkit-text-fill-color: #DBEAFE !important;
-    }
-
     /* ============================================================
-       1. TRANSPARENT SELECT BOXES WITH BLUE BORDER & BLACK TEXT
+       1. TRANSPARENT SELECT BOXES WITH BLACK BORDER & BLACK TEXT
        ============================================================ */
     div[data-testid="stSelectbox"] div,
     div[data-baseweb="select"],
@@ -145,7 +154,7 @@ st.markdown("""
     }
 
     div[data-baseweb="select"] > div:first-child {
-        border: 1.5px solid #2563EB !important;
+        border: 1.5px solid #000000 !important;
         border-radius: 8px !important;
         min-height: 42px !important;
         box-shadow: none !important;
@@ -153,32 +162,23 @@ st.markdown("""
 
     div[data-baseweb="select"] > div:first-child:hover,
     div[data-baseweb="select"] > div:first-child:focus-within {
-        border-color: #0D47A1 !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
-    }
-
-    div[data-baseweb="select"] span,
-    div[data-baseweb="select"] div,
-    div[data-baseweb="select"] input {
-        color: #000000 !important;
-        -webkit-text-fill-color: #000000 !important;
-        font-weight: 600 !important;
-        opacity: 1 !important;
+        border-color: #000000 !important;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12) !important;
     }
 
     div[data-baseweb="select"] svg {
-        fill: #2563EB !important;
-        color: #2563EB !important;
+        fill: #000000 !important;
+        color: #000000 !important;
     }
 
-    /* Dropdown Menu Popup List (White Background, Black Text) */
+    /* Dropdown Menu Popup List */
     div[data-baseweb="popover"],
     div[data-baseweb="popover"] > div,
     ul[role="listbox"] {
         background-color: #FFFFFF !important;
-        border: 1px solid #BFDBFE !important;
+        border: 1.5px solid #000000 !important;
         border-radius: 10px !important;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1) !important;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12) !important;
     }
     ul[role="listbox"] li,
     ul[role="listbox"] li * {
@@ -195,7 +195,7 @@ st.markdown("""
     }
 
     /* ============================================================
-       2. TRANSPARENT NUMBER INPUT BOXES WITH BLUE BORDER & BLACK TEXT
+       2. TRANSPARENT NUMBER INPUT BOXES WITH BLACK BORDER & BLACK TEXT
        ============================================================ */
     div[data-testid="stNumberInput"] div,
     div[data-baseweb="base-input"],
@@ -209,16 +209,19 @@ st.markdown("""
         opacity: 1 !important;
     }
 
+    /* Outer Black Border of Number Input */
     div[data-testid="stNumberInput"] > div {
-        border: 1.5px solid #2563EB !important;
+        border: 1.5px solid #000000 !important;
         border-radius: 8px !important;
         min-height: 42px !important;
         background-color: transparent !important;
+        box-shadow: none !important;
     }
 
+    div[data-testid="stNumberInput"] > div:hover,
     div[data-testid="stNumberInput"] > div:focus-within {
-        border-color: #0D47A1 !important;
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+        border-color: #000000 !important;
+        box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.12) !important;
     }
 
     div[data-baseweb="base-input"],
@@ -227,20 +230,21 @@ st.markdown("""
         box-shadow: none !important;
     }
 
-    /* +/- Stepper Buttons */
+    /* +/- Stepper Buttons (Black Icons & Black Divider Border) */
     div[data-testid="stNumberInput"] button {
-        background-color: #EFF6FF !important;
-        color: #1D4ED8 !important;
+        background-color: transparent !important;
+        color: #000000 !important;
         border: none !important;
-        border-left: 1px solid #BFDBFE !important;
+        border-left: 1px solid #000000 !important;
         transition: all 0.15s ease !important;
     }
     div[data-testid="stNumberInput"] button:hover {
-        background-color: #2563EB !important;
+        background-color: #000000 !important;
         color: #FFFFFF !important;
     }
     div[data-testid="stNumberInput"] button svg {
         fill: currentColor !important;
+        color: currentColor !important;
     }
 
     /* ============================================================
@@ -252,12 +256,12 @@ st.markdown("""
         -webkit-text-fill-color: #FFFFFF !important;
         border: none !important;
         border-radius: 10px !important;
-        padding: 0.85rem 2rem !important;
+        padding: 0.9rem 2rem !important;
         font-size: 1.05rem !important;
         font-weight: 700 !important;
         box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28) !important;
         transition: all 0.2s ease !important;
-        margin-top: 1rem;
+        margin-top: 1.2rem;
     }
     div[data-testid="stFormSubmitButton"] button p {
         color: #FFFFFF !important;
@@ -271,8 +275,8 @@ st.markdown("""
 
     div[data-testid="stMetric"] {
         background-color: #FFFFFF !important;
-        border: 1px solid #BFDBFE !important;
-        border-left: 6px solid #2563EB !important;
+        border: 1.5px solid #000000 !important;
+        border-left: 6px solid #1D4ED8 !important;
         border-radius: 12px !important;
         padding: 1.3rem 1.5rem !important;
         box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05) !important;
@@ -306,7 +310,6 @@ def load_data():
 reg_model, class_model, feature_columns = load_models()
 data = load_data()
 
-# Helper to capitalize the first letter without altering uppercase acronyms
 def capitalize_first(text):
     text = str(text)
     return text[0].upper() + text[1:] if text else text
@@ -315,15 +318,12 @@ def capitalize_first(text):
 # 4. Prediction Function
 # --------------------------------
 
-def predict_student(input_values):
+def predict_student(input_dict):
+    # Ensure exact feature column order matching dataset
+    input_columns = [col for col in data.columns if col != "G3"]
+    ordered_data = {col: input_dict[col] for col in input_columns}
 
-    input_columns = [
-        col for col in data.columns if col != "G3"
-    ]
-
-    input_data = dict(zip(input_columns, input_values))
-
-    student = pd.DataFrame([input_data])
+    student = pd.DataFrame([ordered_data])
 
     student = pd.get_dummies(
         student,
@@ -344,7 +344,42 @@ def predict_student(input_values):
 
 
 # --------------------------------
-# 5. Application Interface
+# 5. Helper to Render Single Field
+# --------------------------------
+
+def render_field(column, user_inputs):
+    display_label = capitalize_first(column)
+    if data[column].dtype == "object":
+        options = sorted(data[column].dropna().unique().tolist())
+        user_inputs[column] = st.selectbox(
+            label=display_label,
+            options=options,
+            format_func=capitalize_first,
+            key=f"input_{column}"
+        )
+    else:
+        minimum = int(data[column].min())
+        maximum = int(data[column].max())
+        default = int(data[column].median())
+        user_inputs[column] = st.number_input(
+            label=display_label,
+            min_value=minimum,
+            max_value=maximum,
+            value=default,
+            step=1,
+            key=f"input_{column}"
+        )
+
+def section_banner(title, subtitle):
+    st.markdown(f"""
+    <div class="form-section-header">
+        <p class="form-section-title">{title}</p>
+        <p class="form-section-sub">{subtitle}</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+# --------------------------------
+# 6. Application Interface
 # --------------------------------
 
 st.markdown("""
@@ -355,62 +390,93 @@ st.markdown("""
 
 <div class="hero-banner">
     <h1>Student Performance Prediction System</h1>
-    <p>Configure academic history, family background, and study metrics below to generate an instant final grade forecast and Pass/Fail evaluation.</p>
+    <p>Enter structured academic records, family context, and lifestyle metrics below to generate an instant final grade forecast and Pass/Fail evaluation.</p>
 </div>
 """, unsafe_allow_html=True)
 
 # --------------------------------
-# 6. Student Input Form
+# 7. Professional Structured Form
 # --------------------------------
 
-input_columns = [
-    col for col in data.columns if col != "G3"
-]
+user_inputs = {}
+expected_columns = [col for col in data.columns if col != "G3"]
 
 with st.form("student_form"):
 
-    st.subheader("Student Profile & Academic Parameters")
-    st.caption("Select categorical options from the transparent dropdowns and use the - / + controls to adjust numerical metrics.")
-    st.markdown("---")
+    # --- SECTION 1: ACADEMIC METRICS & PRIOR GRADES ---
+    section_banner(
+        "1. Academic Record & Prior Grades",
+        "Core examination scores, study routine, attendance, and educational support"
+    )
+    row1 = st.columns(4, gap="medium")
+    for col_widget, col_name in zip(row1, ["G1", "G2", "studytime", "failures"]):
+        with col_widget:
+            render_field(col_name, user_inputs)
 
-    inputs = []
-    cols = st.columns(3, gap="large")
+    row2 = st.columns(4, gap="medium")
+    for col_widget, col_name in zip(row2, ["absences", "schoolsup", "paid", "higher"]):
+        with col_widget:
+            render_field(col_name, user_inputs)
 
-    for idx, column in enumerate(input_columns):
-        # Capitalize first letter of label for display
-        display_label = capitalize_first(column)
+    st.markdown("<hr style='border: none; border-top: 1px solid #E2E8F0; margin: 1.5rem 0;'>", unsafe_allow_html=True)
 
-        with cols[idx % 3]:
-            if data[column].dtype == "object":
+    # --- SECTION 2: STUDENT DEMOGRAPHICS ---
+    section_banner(
+        "2. Student Demographics",
+        "Institution enrollment, age, gender, and residential classification"
+    )
+    row3 = st.columns(4, gap="medium")
+    for col_widget, col_name in zip(row3, ["school", "sex", "age", "address"]):
+        with col_widget:
+            render_field(col_name, user_inputs)
 
-                options = sorted(
-                    data[column].dropna().unique().tolist()
-                )
+    st.markdown("<hr style='border: none; border-top: 1px solid #E2E8F0; margin: 1.5rem 0;'>", unsafe_allow_html=True)
 
-                # format_func displays capitalized options while returning exact raw values
-                value = st.selectbox(
-                    label=display_label,
-                    options=options,
-                    format_func=capitalize_first,
-                    key=f"input_{column}"
-                )
+    # --- SECTION 3: FAMILY BACKGROUND & GUARDIANSHIP ---
+    section_banner(
+        "3. Family Background & Home Support",
+        "Household structure, parental education, occupation, and family relationship quality"
+    )
+    row4 = st.columns(4, gap="medium")
+    for col_widget, col_name in zip(row4, ["famsize", "Pstatus", "guardian", "famrel"]):
+        with col_widget:
+            render_field(col_name, user_inputs)
 
-            else:
+    row5 = st.columns(4, gap="medium")
+    for col_widget, col_name in zip(row5, ["Medu", "Fedu", "Mjob", "Fjob"]):
+        with col_widget:
+            render_field(col_name, user_inputs)
 
-                minimum = int(data[column].min())
-                maximum = int(data[column].max())
-                default = int(data[column].median())
+    row6 = st.columns([1, 3], gap="medium")
+    with row6[0]:
+        render_field("famsup", user_inputs)
 
-                value = st.number_input(
-                    label=display_label,
-                    min_value=minimum,
-                    max_value=maximum,
-                    value=default,
-                    step=1,
-                    key=f"input_{column}"
-                )
+    st.markdown("<hr style='border: none; border-top: 1px solid #E2E8F0; margin: 1.5rem 0;'>", unsafe_allow_html=True)
 
-            inputs.append(value)
+    # --- SECTION 4: LIFESTYLE, COMMUTE & SOCIAL HABITS ---
+    section_banner(
+        "4. Lifestyle, Commute & Social Factors",
+        "School choice motivation, travel time, extracurriculars, internet access, and wellness"
+    )
+    row7 = st.columns(4, gap="medium")
+    for col_widget, col_name in zip(row7, ["reason", "traveltime", "internet", "nursery"]):
+        with col_widget:
+            render_field(col_name, user_inputs)
+
+    row8 = st.columns(4, gap="medium")
+    for col_widget, col_name in zip(row8, ["activities", "romantic", "freetime", "goout"]):
+        with col_widget:
+            render_field(col_name, user_inputs)
+
+    row9 = st.columns([1, 1, 1, 1], gap="medium")
+    for col_widget, col_name in zip(row9[:3], ["Dalc", "Walc", "health"]):
+        with col_widget:
+            render_field(col_name, user_inputs)
+
+    # Safety fallback in case custom CSV has any extra columns
+    for col_name in expected_columns:
+        if col_name not in user_inputs:
+            render_field(col_name, user_inputs)
 
     st.markdown("<br>", unsafe_allow_html=True)
     submit = st.form_submit_button(
@@ -420,14 +486,14 @@ with st.form("student_form"):
 
 
 # --------------------------------
-# 7. Display Prediction Results
+# 8. Display Prediction Results
 # --------------------------------
 
 if submit:
 
     try:
 
-        marks, result = predict_student(inputs)
+        marks, result = predict_student(user_inputs)
 
         st.markdown("<br>", unsafe_allow_html=True)
         st.subheader("Evaluation Summary")
