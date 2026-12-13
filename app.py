@@ -216,16 +216,18 @@ st.markdown("""
     font-weight: 700 !important;
 }
 
-/* Dropdown field */
+
+/* TRANSPARENT DROPDOWN FIELD */
 
 .stSelectbox div[data-baseweb="select"] > div {
-    background: #ffffff !important;
+    background: transparent !important;
+    background-color: transparent !important;
     border: 1px solid #cbd5e1 !important;
     border-radius: 8px !important;
     box-shadow: none !important;
 }
 
-/* Dropdown selected text */
+/* DROPDOWN SELECTED TEXT */
 
 .stSelectbox div[data-baseweb="select"] *,
 .stSelectbox div[data-baseweb="select"] input {
@@ -233,33 +235,36 @@ st.markdown("""
     -webkit-text-fill-color: #111827 !important;
 }
 
-/* Dropdown menu */
+/* TRANSPARENT DROPDOWN MENU */
 
 [data-baseweb="popover"],
 [data-baseweb="menu"],
 ul[role="listbox"] {
-    background: #ffffff !important;
+    background: transparent !important;
+    background-color: transparent !important;
     border: 1px solid #d5deea !important;
 }
 
-/* Every dropdown option */
+/* EVERY DROPDOWN OPTION */
 
 [role="option"] {
-    background: #ffffff !important;
+    background: transparent !important;
+    background-color: transparent !important;
     color: #111827 !important;
     font-size: 14px !important;
 }
 
-/* Remove coloured hover and selection backgrounds */
+/* REMOVE COLOURED HOVER AND SELECTION BACKGROUNDS */
 
 [role="option"]:hover,
 [role="option"][aria-selected="true"],
 [aria-selected="true"] {
-    background: #ffffff !important;
+    background: transparent !important;
+    background-color: transparent !important;
     color: #111827 !important;
 }
 
-/* Dropdown arrow */
+/* DROPDOWN ARROW */
 
 .stSelectbox svg {
     color: #111827 !important;
@@ -269,8 +274,6 @@ ul[role="listbox"] {
 
 /* NUMERICAL INPUTS */
 
-/* White input field with black text */
-
 .stNumberInput input {
     background: #ffffff !important;
     color: #111827 !important;
@@ -278,23 +281,23 @@ ul[role="listbox"] {
     border: 1px solid #cbd5e1 !important;
     border-radius: 8px !important;
     min-height: 43px;
+    user-select: text !important;
+    pointer-events: auto !important;
+    caret-color: auto !important;
 }
 
-/* Prevent typing into numerical input.
-   Keep the plus and minus buttons clickable. */
-
-.stNumberInput input {
-    pointer-events: none !important;
-    user-select: none !important;
-    caret-color: transparent !important;
-}
-
-/* Plus and minus buttons */
+/* PLUS AND MINUS BUTTONS */
 
 .stNumberInput button {
     background: #ffffff !important;
     color: #111827 !important;
     border: 1px solid #cbd5e1 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+.stNumberInput button:hover {
+    background: #edf3fb !important;
 }
 
 .stNumberInput button svg {
@@ -302,7 +305,8 @@ ul[role="listbox"] {
     fill: #111827 !important;
 }
 
-/* Help text and captions */
+
+/* HELP TEXT AND CAPTIONS */
 
 [data-testid="stCaptionContainer"],
 .stCaption {
@@ -734,8 +738,7 @@ with st.form("student_prediction_form"):
                             field_label,
                             min_value=minimum,
                             max_value=maximum,
-                            value=None,
-                            placeholder="Use + or − to select",
+                            value=minimum,
                             step=1,
                             help=f"Allowed range: {minimum} to {maximum}",
                             key=f"field_{column}"
@@ -817,8 +820,15 @@ if submit:
         # 12. PREDICTION
         # ================================================
 
-        marks = reg_model.predict(student)[0]
-        result = class_model.predict(student)[0]
+        try:
+
+            marks = reg_model.predict(student)[0]
+            result = class_model.predict(student)[0]
+
+        except Exception as error:
+
+            st.error(f"Prediction error: {error}")
+            st.stop()
 
 
         # ================================================
