@@ -259,7 +259,11 @@ div[data-testid="stToolbarActions"] *,
 div[data-testid="stAppDeployButton"],
 div[data-testid="stAppDeployButton"] *,
 div[data-testid="stSidebarCollapsedControl"],
-div[data-testid="stSidebarCollapsedControl"] * {
+div[data-testid="stSidebarCollapsedControl"] *,
+div[data-testid="stSidebarHeader"],
+div[data-testid="stSidebarHeader"] *,
+button[data-testid="stSidebarCollapseButton"],
+button[data-testid="stSidebarCollapseButton"] * {
     color: #0F172A !important;
 }
 
@@ -268,7 +272,9 @@ header[data-testid="stHeader"] [fill]:not([fill="none"]),
 div[data-testid="stToolbar"] svg:not([fill="none"]),
 div[data-testid="stToolbar"] [fill]:not([fill="none"]),
 div[data-testid="stToolbarActions"] svg:not([fill="none"]),
-div[data-testid="stToolbarActions"] [fill]:not([fill="none"]) {
+div[data-testid="stToolbarActions"] [fill]:not([fill="none"]),
+div[data-testid="stSidebarHeader"] svg:not([fill="none"]),
+div[data-testid="stSidebarHeader"] [fill]:not([fill="none"]) {
     fill: #0F172A !important;
 }
 
@@ -277,7 +283,9 @@ header[data-testid="stHeader"] [stroke]:not([stroke="none"]),
 div[data-testid="stToolbar"] svg[fill="none"],
 div[data-testid="stToolbar"] [stroke]:not([stroke="none"]),
 div[data-testid="stToolbarActions"] svg[fill="none"],
-div[data-testid="stToolbarActions"] [stroke]:not([stroke="none"]) {
+div[data-testid="stToolbarActions"] [stroke]:not([stroke="none"]),
+div[data-testid="stSidebarHeader"] svg[fill="none"],
+div[data-testid="stSidebarHeader"] [stroke]:not([stroke="none"]) {
     stroke: #0F172A !important;
 }
 
@@ -328,7 +336,6 @@ section[data-testid="stSidebar"] label {
 .sidebar-logo-icon {
     width: 40px;
     height: 40px;
-    color:#000000;
     border-radius: 10px;
     background: #FFFFFF;
     border: 1px solid #93C5FD;
@@ -397,21 +404,16 @@ section[data-testid="stSidebar"] label {
     font-size: 0.78rem;
     font-weight: 700;
     flex-shrink: 0;
-    background: #EFF6FF;
-    border: 1px solid #93C5FD;
-    color: #1E3A8A !important;
+    background: transparent !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
 }
 
-.sidebar-step-item.active .sidebar-step-badge {
-    background: #60A5FA;
-    border-color: #3B82F6;
-    color: #0F172A !important;
-}
-
+.sidebar-step-item.active .sidebar-step-badge,
 .sidebar-step-item.completed .sidebar-step-badge {
-    background: #16A34A;
-    border-color: #16A34A;
-    color: #FFFFFF !important;
+    background: transparent !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
 }
 
 .sidebar-step-label {
@@ -576,22 +578,17 @@ div[data-testid="stMarkdownContainer"] .hero-card p,
     justify-content: center;
     font-size: 0.78rem;
     font-weight: 700;
-    background: #EFF6FF;
-    border: 1px solid #93C5FD;
-    color: #1E3A8A !important;
+    background: transparent !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
     flex-shrink: 0;
 }
 
-.step-pill.active .step-pill-num {
-    background: #60A5FA;
-    border-color: #3B82F6;
-    color: #0F172A !important;
-}
-
+.step-pill.active .step-pill-num,
 .step-pill.completed .step-pill-num {
-    background: #16A34A;
-    border-color: #16A34A;
-    color: #FFFFFF !important;
+    background: transparent !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
 }
 
 .step-pill-title {
@@ -649,7 +646,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
     box-shadow: 0 10px 28px rgba(59, 130, 246, 0.08) !important;
 }
 
-/* Widget Labels & Help Icon */
+/* Widget Labels & Circular Help Icon */
 div[data-testid="stWidgetLabel"] label,
 div[data-testid="stWidgetLabel"] p {
     color: #111827 !important;
@@ -658,54 +655,68 @@ div[data-testid="stWidgetLabel"] p {
     margin-bottom: 0.2rem !important;
 }
 
-/* Tooltip Icon Fix (prevent solid filled circle) */
 div[data-testid="stTooltipIcon"],
-div[data-testid="stTooltipIcon"] button {
+div[data-testid="stTooltipIcon"] button,
+div[data-testid="stTooltipIcon"] button:hover,
+div[data-testid="stTooltipIcon"] button:focus,
+div[data-testid="stTooltipIcon"] button:active {
+    background-color: transparent !important;
     background: transparent !important;
     border: none !important;
+    box-shadow: none !important;
 }
 
-div[data-testid="stTooltipIcon"] svg {
-    color: #2563EB !important;
-    stroke: #2563EB !important;
+div[data-testid="stTooltipIcon"] svg,
+div[data-testid="stTooltipIcon"] svg * {
+    color: #000000 !important;
+    stroke: #000000 !important;
     fill: none !important;
 }
 
-/* Select Box Design: Solid White Background, Black Border, Black Text & Arrow */
+/* Select Box Design: Completely Transparent Background, 1px Black Border, Black Text & Icons */
+div[data-testid="stSelectbox"],
+div[data-testid="stSelectbox"] > div,
 div[data-testid="stSelectbox"] div[data-baseweb="select"],
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    background-color: #FFFFFF !important;
-    background: #FFFFFF !important;
-    border-radius: 10px !important;
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:active,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div[aria-expanded="true"],
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div[aria-selected="true"] {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    border: 1.5px solid #000000 !important;
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:active,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div[aria-expanded="true"],
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div[aria-selected="true"] {
+    border: 1px solid #000000 !important;
+    border-radius: 10px !important;
     min-height: 44px !important;
     color: #000000 !important;
-    box-shadow: none !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
-    background-color: #FFFFFF !important;
-    border: 1.5px solid #000000 !important;
-    box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.55) !important;
+    transition: none !important;
 }
 
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div div,
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div span,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div input {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div input,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div button {
     background-color: transparent !important;
+    background: transparent !important;
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
     font-size: 0.93rem !important;
 }
 
 div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
-    color: #374151 !important;
-    -webkit-text-fill-color: #374151 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     opacity: 1 !important;
 }
 
