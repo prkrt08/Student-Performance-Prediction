@@ -241,7 +241,7 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
-/* Top Header & Toolbar Icons: Ensure all top-right icons are clearly visible */
+/* Top Header & Toolbar Icons: Ensure Favorite, Edit, GitHub, and Share are black and visible */
 #MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
 
@@ -252,10 +252,23 @@ header[data-testid="stHeader"] {
 
 header[data-testid="stHeader"],
 header[data-testid="stHeader"] *,
+header[data-testid="stHeader"] *:hover,
+header[data-testid="stHeader"] *:focus,
+header[data-testid="stHeader"] *:active,
 div[data-testid="stToolbar"],
 div[data-testid="stToolbar"] *,
+div[data-testid="stToolbar"] *:hover,
+div[data-testid="stToolbar"] *:focus,
+div[data-testid="stToolbar"] *:active,
 div[data-testid="stToolbarActions"],
 div[data-testid="stToolbarActions"] *,
+div[data-testid="stToolbarActions"] *:hover,
+div[data-testid="stToolbarActions"] *:focus,
+div[data-testid="stToolbarActions"] *:active,
+div[data-testid="stToolbarActionButton"],
+div[data-testid="stToolbarActionButton"] *,
+span[data-testid="stToolbarActionButtonIcon"],
+span[data-testid="stToolbarActionButtonIcon"] *,
 div[data-testid="stAppDeployButton"],
 div[data-testid="stAppDeployButton"] *,
 div[data-testid="stSidebarCollapsedControl"],
@@ -264,7 +277,8 @@ div[data-testid="stSidebarHeader"],
 div[data-testid="stSidebarHeader"] *,
 button[data-testid="stSidebarCollapseButton"],
 button[data-testid="stSidebarCollapseButton"] * {
-    color: #0F172A !important;
+    color: #000000 !important;
+    opacity: 1 !important;
 }
 
 header[data-testid="stHeader"] svg:not([fill="none"]),
@@ -273,9 +287,15 @@ div[data-testid="stToolbar"] svg:not([fill="none"]),
 div[data-testid="stToolbar"] [fill]:not([fill="none"]),
 div[data-testid="stToolbarActions"] svg:not([fill="none"]),
 div[data-testid="stToolbarActions"] [fill]:not([fill="none"]),
+div[data-testid="stToolbarActionButton"] svg:not([fill="none"]),
+div[data-testid="stToolbarActionButton"] [fill]:not([fill="none"]),
+span[data-testid="stToolbarActionButtonIcon"] svg:not([fill="none"]),
+span[data-testid="stToolbarActionButtonIcon"] [fill]:not([fill="none"]),
+div[data-testid="stAppDeployButton"] svg:not([fill="none"]),
+div[data-testid="stAppDeployButton"] [fill]:not([fill="none"]),
 div[data-testid="stSidebarHeader"] svg:not([fill="none"]),
 div[data-testid="stSidebarHeader"] [fill]:not([fill="none"]) {
-    fill: #0F172A !important;
+    fill: #000000 !important;
 }
 
 header[data-testid="stHeader"] svg[fill="none"],
@@ -284,9 +304,15 @@ div[data-testid="stToolbar"] svg[fill="none"],
 div[data-testid="stToolbar"] [stroke]:not([stroke="none"]),
 div[data-testid="stToolbarActions"] svg[fill="none"],
 div[data-testid="stToolbarActions"] [stroke]:not([stroke="none"]),
+div[data-testid="stToolbarActionButton"] svg[fill="none"],
+div[data-testid="stToolbarActionButton"] [stroke]:not([stroke="none"]),
+span[data-testid="stToolbarActionButtonIcon"] svg[fill="none"],
+span[data-testid="stToolbarActionButtonIcon"] [stroke]:not([stroke="none"]),
+div[data-testid="stAppDeployButton"] svg[fill="none"],
+div[data-testid="stAppDeployButton"] [stroke]:not([stroke="none"]),
 div[data-testid="stSidebarHeader"] svg[fill="none"],
 div[data-testid="stSidebarHeader"] [stroke]:not([stroke="none"]) {
-    stroke: #0F172A !important;
+    stroke: #000000 !important;
 }
 
 header[data-testid="stHeader"] button:hover,
@@ -703,10 +729,10 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] > div[aria-selected="t
     transition: none !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div span,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div input,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div button {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div *,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div *:hover,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div *:focus,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div *:active {
     background-color: transparent !important;
     background: transparent !important;
     color: #000000 !important;
@@ -721,7 +747,7 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
 }
 
 div[data-testid="stSelectbox"] div[data-baseweb="select"] svg,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] svg path {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] svg * {
     fill: #000000 !important;
     color: #000000 !important;
 }
