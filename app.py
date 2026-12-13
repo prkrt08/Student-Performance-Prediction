@@ -328,7 +328,7 @@ section[data-testid="stSidebar"] label {
 .sidebar-logo-icon {
     width: 40px;
     height: 40px;
-    color:black;
+    color:#000000;
     border-radius: 10px;
     background: #FFFFFF;
     border: 1px solid #93C5FD;
