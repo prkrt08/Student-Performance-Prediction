@@ -614,69 +614,88 @@ div[data-testid="stWidgetLabel"] p {
     margin-bottom: 0.2rem !important;
 }
 
-div[data-testid="stTooltipIcon"] svg {
-    color: #1D4ED8 !important;
-    fill: #1D4ED8 !important;
-    stroke: #1D4ED8 !important;
+/* Tooltip Icon Fix (prevent solid filled circle) */
+div[data-testid="stTooltipIcon"],
+div[data-testid="stTooltipIcon"] button {
+    background: transparent !important;
+    border: none !important;
 }
 
-/* Select Box Design: White Background, Black Border, Black Text & Arrow */
-div[data-baseweb="select"] > div {
+div[data-testid="stTooltipIcon"] svg {
+    color: #1D4ED8 !important;
+    stroke: #1D4ED8 !important;
+    fill: none !important;
+}
+
+/* Select Box Design: Solid White Background, Black Border, Black Text & Arrow */
+div[data-testid="stSelectbox"] div[data-baseweb="select"],
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
     background: #FFFFFF !important;
-    border: 1px solid #000000 !important;
     border-radius: 10px !important;
+}
+
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+    border: 1.5px solid #000000 !important;
     min-height: 44px !important;
     color: #000000 !important;
+    box-shadow: none !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-div[data-baseweb="select"] > div:hover {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
     background-color: #FFFFFF !important;
-    border-color: #000000 !important;
-    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35) !important;
+    border: 1.5px solid #000000 !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.45) !important;
 }
 
-div[data-baseweb="select"] > div:focus-within {
-    background-color: #FFFFFF !important;
-    border-color: #000000 !important;
-    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.4) !important;
-}
-
-div[data-baseweb="select"] span,
-div[data-baseweb="select"] div,
-div[data-baseweb="select"] input {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div div,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div span,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] > div input {
     background-color: transparent !important;
     color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     font-size: 0.93rem !important;
 }
 
-div[data-baseweb="select"] input::placeholder {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
     color: #374151 !important;
+    -webkit-text-fill-color: #374151 !important;
     opacity: 1 !important;
 }
 
-div[data-baseweb="select"] svg {
+div[data-testid="stSelectbox"] div[data-baseweb="select"] svg,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] svg path {
     fill: #000000 !important;
     color: #000000 !important;
 }
 
-/* Dropdown Popover Menu */
+/* Dropdown Popover Menu: White Background with Black Border */
 div[data-baseweb="popover"],
 div[data-baseweb="popover"] > div,
+div[data-baseweb="popover"] ul,
 ul[data-baseweb="menu"] {
     background-color: #FFFFFF !important;
-    border: 1px solid #000000 !important;
-    border-radius: 10px !important;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14) !important;
+    color: #000000 !important;
 }
 
-ul[data-baseweb="menu"] li,
-ul[data-baseweb="menu"] li span,
-ul[data-baseweb="menu"] li div {
+div[data-baseweb="popover"] {
+    border: 1.5px solid #000000 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16) !important;
+    overflow: hidden !important;
+}
+
+ul[data-baseweb="menu"] li {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 0.92rem !important;
+}
+
+ul[data-baseweb="menu"] li * {
     color: #000000 !important;
     background-color: transparent !important;
-    font-size: 0.92rem !important;
 }
 
 ul[data-baseweb="menu"] li:hover,
@@ -685,23 +704,27 @@ ul[data-baseweb="menu"] li[aria-selected="true"] {
     color: #1E3A8A !important;
 }
 
-/* Numerical Input Design: Thin Dark Border & Light Blue +/- Stepper Buttons */
+ul[data-baseweb="menu"] li:hover *,
+ul[data-baseweb="menu"] li[aria-selected="true"] * {
+    color: #1E3A8A !important;
+}
+
+/* Numerical Input Design: White Box, Black Border & Visible +/- Stepper Buttons */
 div[data-testid="stNumberInput"] > div {
     background-color: #FFFFFF !important;
-    border: 1px solid #1E293B !important;
+    border: 1.5px solid #000000 !important;
     border-radius: 10px !important;
     min-height: 44px !important;
     overflow: hidden !important;
+    box-shadow: none !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-div[data-testid="stNumberInput"] > div:hover {
-    border-color: #1D4ED8 !important;
-}
-
+div[data-testid="stNumberInput"] > div:hover,
 div[data-testid="stNumberInput"] > div:focus-within {
-    border-color: #1D4ED8 !important;
-    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35) !important;
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #000000 !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.45) !important;
 }
 
 div[data-testid="stNumberInput"] div[data-baseweb="base-input"],
@@ -713,22 +736,23 @@ div[data-testid="stNumberInput"] div[data-baseweb="input"] {
 
 div[data-testid="stNumberInput"] input {
     background-color: #FFFFFF !important;
-    color: #111827 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     font-weight: 600 !important;
     font-size: 0.95rem !important;
 }
 
 div[data-testid="stNumberInput"] button {
-    background-color: #EFF6FF !important;
-    color: #1E3A8A !important;
-    border-left: 1px solid #93C5FD !important;
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border-left: 1px solid #000000 !important;
     min-width: 36px !important;
     transition: background-color 0.15s ease, color 0.15s ease !important;
 }
 
 div[data-testid="stNumberInput"] button:hover:not(:disabled) {
-    background-color: #1D4ED8 !important;
-    color: #FFFFFF !important;
+    background-color: #DBEAFE !important;
+    color: #1E3A8A !important;
 }
 
 div[data-testid="stNumberInput"] button:disabled {
