@@ -9,7 +9,7 @@ import joblib
 # =====================================================
 
 st.set_page_config(
-    page_title="Student Performance Prediction",
+    page_title="Academic Insights | Student Performance",
     page_icon="🎓",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -28,7 +28,7 @@ st.markdown("""
 ================================= */
 
 .stApp {
-    background-color: #f4f7fc !important;
+    background-color: #f5f7fb !important;
 }
 
 .block-container {
@@ -60,8 +60,12 @@ st.markdown("""
 ================================= */
 
 [data-testid="stSidebar"] {
-    background-color: #eaf2ff !important;
-    border-right: 1px solid #d5e3f5;
+    background: linear-gradient(180deg, #10243e 0%, #0b1a2e 100%) !important;
+    border-right: 1px solid #20354f;
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    padding: 1.5rem 1.15rem;
 }
 
 [data-testid="stSidebar"] p,
@@ -70,11 +74,126 @@ st.markdown("""
 [data-testid="stSidebar"] h3,
 [data-testid="stSidebar"] span,
 [data-testid="stSidebar"] label {
-    color: #17365d !important;
+    color: #e7eef8 !important;
 }
 
 [data-testid="stSidebar"] hr {
-    border-color: #c5d7ee !important;
+    border-color: #2a3e57 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #91a4bc !important;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0 24px;
+}
+
+.sidebar-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #4a9cff, #2168d5);
+    color: #ffffff !important;
+    font-size: 19px;
+    font-weight: 800;
+    box-shadow: 0 7px 18px rgba(34, 111, 220, 0.3);
+}
+
+.sidebar-brand-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: 0.01em;
+}
+
+.sidebar-brand-caption {
+    color: #91a4bc;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.sidebar-section-label {
+    color: #8297b0;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    margin: 8px 0 10px;
+}
+
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(112, 166, 235, 0.24);
+    border-radius: 10px;
+    background: rgba(57, 123, 207, 0.18);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 11px 12px;
+    margin-bottom: 22px;
+}
+
+.sidebar-nav-icon {
+    color: #78b3ff;
+    font-size: 16px;
+}
+
+.sidebar-model-card,
+.sidebar-stat-card {
+    border: 1px solid #273c56;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.045);
+    padding: 12px;
+    margin-bottom: 9px;
+}
+
+.sidebar-card-label {
+    color: #91a4bc;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.sidebar-card-value {
+    color: #f4f7fb;
+    font-size: 13px;
+    font-weight: 650;
+    margin-top: 5px;
+}
+
+.sidebar-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.sidebar-stat-card {
+    margin: 0;
+}
+
+.sidebar-stat-card .sidebar-card-value {
+    color: #8fc1ff;
+    font-size: 21px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.sidebar-footer {
+    border-top: 1px solid #273c56;
+    color: #8297b0;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 24px;
+    padding-top: 16px;
 }
 
 
@@ -84,18 +203,19 @@ st.markdown("""
 
 .header-box {
     background: linear-gradient(
-        120deg,
-        #123b70,
-        #2878d0
+        115deg,
+        #102844,
+        #1757a6
     );
-    padding: 35px;
+    padding: 36px 40px;
     border-radius: 18px;
-    margin-bottom: 25px;
+    margin-bottom: 27px;
+    box-shadow: 0 12px 30px rgba(16, 40, 68, 0.12);
 }
 
 .header-box h1 {
     color: #ffffff !important;
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 800;
     margin: 0 0 12px 0;
 }
@@ -185,13 +305,37 @@ st.markdown("""
 
 .stSelectbox div[data-baseweb="select"] > div {
     background-color: #ffffff !important;
+    color: #111827 !important;
     border-radius: 8px !important;
+}
+
+[data-testid="stSelectbox"] [data-baseweb="select"] input,
+[data-testid="stSelectbox"] [data-baseweb="select"] div,
+[data-testid="stSelectbox"] [data-baseweb="select"] span {
+    color: #111827 !important;
+}
+
+[data-baseweb="popover"] [data-baseweb="menu"],
+[role="listbox"] {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+}
+
+[role="option"] {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+}
+
+[role="option"]:hover,
+[role="option"][aria-selected="true"] {
+    background-color: #edf4ff !important;
+    color: #111827 !important;
 }
 
 .stNumberInput input {
     background-color: #ffffff !important;
     border-radius: 8px !important;
-    color: #243b5a !important;
+    color: #111827 !important;
 }
 
 /* Valid range text */
@@ -291,7 +435,7 @@ st.markdown("""
 @media (max-width: 768px) {
 
     .header-box {
-        padding: 22px;
+        padding: 24px;
     }
 
     .header-box h1 {
@@ -362,52 +506,51 @@ except Exception as error:
 
 with st.sidebar:
 
-    st.markdown("## 🎓 Student Predictor")
+    st.markdown("""
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-mark">A</div>
+        <div>
+            <div class="sidebar-brand-title">Academic Insights</div>
+            <div class="sidebar-brand-caption">PERFORMANCE ANALYTICS</div>
+        </div>
+    </div>
+    <div class="sidebar-section-label">WORKSPACE</div>
+    <div class="sidebar-nav-item">
+        <span class="sidebar-nav-icon">◈</span>
+        Prediction workspace
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.caption("Machine Learning Application")
+    st.markdown('<div class="sidebar-section-label">MODEL OVERVIEW</div>',
+                unsafe_allow_html=True)
+    st.markdown("""
+    <div class="sidebar-model-card">
+        <div class="sidebar-card-label">Marks estimation</div>
+        <div class="sidebar-card-value">Linear Regression</div>
+    </div>
+    <div class="sidebar-model-card">
+        <div class="sidebar-card-label">Outcome classification</div>
+        <div class="sidebar-card-value">Random Forest</div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.divider()
-
-    st.markdown("### Project Overview")
-
-    st.write(
-        "This application predicts student final marks "
-        "and academic results using machine learning."
-    )
-
-    st.divider()
-
-    st.markdown("### Prediction Models")
-
-    st.write("📊 Linear Regression")
-
-    st.write("🎯 Random Forest Classifier")
-
-    st.divider()
-
-    st.markdown("### Dataset Information")
-
-    st.write("Subject: Mathematics")
-
-    st.write(f"Total Records: {len(data)}")
-
-    st.write(f"Input Variables: {len(feature_columns)}")
-
-    st.divider()
-
-    st.markdown("### Technologies Used")
-
-    st.write("🐍 Python")
-
-    st.write("📊 Pandas")
-
-    st.write("🤖 Scikit-learn")
-
-    st.write("🌐 Streamlit")
-
-    st.divider()
-
-    st.caption("Student Performance Prediction System")
+    st.markdown('<div class="sidebar-section-label">MATHEMATICS DATASET</div>',
+                unsafe_allow_html=True)
+    st.markdown(f"""
+    <div class="sidebar-stat-grid">
+        <div class="sidebar-stat-card">
+            <div class="sidebar-card-label">Records</div>
+            <div class="sidebar-card-value">{len(data):,}</div>
+        </div>
+        <div class="sidebar-stat-card">
+            <div class="sidebar-card-label">Inputs</div>
+            <div class="sidebar-card-value">{len(feature_columns)}</div>
+        </div>
+    </div>
+    <div class="sidebar-footer">
+        Decision support for understanding student performance.
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # =====================================================
@@ -416,8 +559,8 @@ with st.sidebar:
 
 st.markdown("""
 <div class="header-box">
-<h1>🎓 Student Performance Prediction</h1>
-<p>A machine learning application to estimate student final marks and academic results.</p>
+<h1>Academic Performance Insights</h1>
+<p>Explore estimated final marks and outcome indicators using student and study information.</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -861,10 +1004,8 @@ st.divider()
 
 st.markdown("""
 <div class="footer">
-🎓 Student Performance Prediction System
+Academic Insights
 <br><br>
-Developed using Python, Pandas, Scikit-learn and Streamlit
-<br>
-Machine Learning Project
+Performance estimates to support informed academic conversations.
 </div>
 """, unsafe_allow_html=True)
