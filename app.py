@@ -1,30 +1,83 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
+import os
 
-# -------------------------------
+# --------------------------------
 # 1. Page Configuration
-# -------------------------------
+# --------------------------------
 
 st.set_page_config(
     page_title="Student Performance Prediction",
     page_icon="🎓",
-    layout="centered"
+    layout="wide"
 )
 
-# -------------------------------
-# 2. Load Saved Files
-# -------------------------------
+# --------------------------------
+# 2. Load Saved Models and Files
+# --------------------------------
 
-reg_model = joblib.load("regression_model.pkl")
-class_model = joblib.load("classification_model.pkl")
-feature_columns = joblib.load("feature_columns.pkl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-data = pd.read_csv("student-mat.csv", sep=";")
+reg_model = joblib.load(
+    os.path.join(BASE_DIR, "regression_model.pkl")
+)
 
-# -------------------------------
-# 3. Website Heading
-# -------------------------------
+class_model = joblib.load(
+    os.path.join(BASE_DIR, "classification_model.pkl")
+)
+
+feature_columns = joblib.load(
+    os.path.join(BASE_DIR, "feature_columns.pkl")
+)
+
+data = pd.read_csv(
+    os.path.join(BASE_DIR, "student-mat.csv"),
+    sep=";"
+)
+
+# --------------------------------
+# 3. Prediction Function
+# --------------------------------
+
+def predict_student(input_values):
+
+    input_columns = [
+        col for col in data.columns if col != "G3"
+    ]
+
+    input_data = dict(zip(input_columns, input_values))
+
+    student = pd.DataFrame([input_data])
+
+    # Convert categorical data into numerical data
+    student = pd.get_dummies(
+        student,
+        drop_first=True,
+        dtype=int
+    )
+
+    # Match training columns
+    student = student.reindex(
+        columns=feature_columns,
+        fill_value=0
+    )
+
+    # Regression prediction
+    marks = reg_model.predict(student)[0]
+
+    # Classification prediction
+    result = class_model.predict(student)[0]
+
+    status = "PASS" if result == 1 else "FAIL"
+
+    return float(marks), status
+
+
+# --------------------------------
+# 4. Application Interface
+# --------------------------------
 
 st.title("🎓 Student Performance Prediction System")
 
@@ -33,144 +86,90 @@ st.write(
     "and Pass/Fail status."
 )
 
-st.info(
-    "Fill in all fields. Check the valid range "
-    "shown below each numerical field."
-)
+st.divider()
 
-# -------------------------------
-# 4. Create Input Form
-# -------------------------------
+# --------------------------------
+# 5. Student Input Form
+# --------------------------------
 
-input_data = {}
+input_columns = [
+    col for col in data.columns if col != "G3"
+]
 
 with st.form("student_form"):
 
     st.subheader("Enter Student Details")
 
-    for column in data.columns:
+    inputs = []
 
-        # Skip final grade because it is the output
-        if column == "G3":
-            continue
+    for column in input_columns:
 
-        # Dropdown for categorical variables
         if data[column].dtype == "object":
 
             options = sorted(
                 data[column].dropna().unique().tolist()
             )
 
-            input_data[column] = st.selectbox(
-                column,
-                ["Select an option"] + options,
-                index=0
+            value = st.selectbox(
+                label=column,
+                options=options
             )
 
-        # Numerical input fields
         else:
 
             minimum = int(data[column].min())
             maximum = int(data[column].max())
+            default = int(data[column].median())
 
-            input_data[column] = st.number_input(
-                column,
+            value = st.slider(
+                label=column,
                 min_value=minimum,
                 max_value=maximum,
-                value=None,
-                placeholder=f"Enter {column}",
-                step=1,
-                help=f"Valid range: {minimum} to {maximum}"
+                value=default,
+                step=1
             )
 
-            st.caption(
-                f"Valid values: {minimum} to {maximum}"
-            )
+        inputs.append(value)
 
     submit = st.form_submit_button(
         "Predict Performance",
         use_container_width=True
     )
 
-# -------------------------------
-# 5. Prediction
-# -------------------------------
+
+# --------------------------------
+# 6. Display Prediction Results
+# --------------------------------
 
 if submit:
 
-    # Check empty fields
-    empty_fields = [
-        column
-        for column, value in input_data.items()
-        if value is None or value == "Select an option"
-    ]
+    try:
 
-    if empty_fields:
+        marks, result = predict_student(inputs)
 
-        st.warning(
-            "Please complete all fields before prediction."
-        )
-
-        st.write("Missing fields:")
-
-        for field in empty_fields:
-            st.write(f"- {field}")
-
-    else:
-
-        # Convert input into DataFrame
-        student = pd.DataFrame([input_data])
-
-        # Convert categorical columns consistently
-        categorical_columns = data.drop(
-            columns=["G3"]
-        ).select_dtypes(include="object").columns
-
-        for column in categorical_columns:
-
-            categories = sorted(
-                data[column].dropna().unique().tolist()
-            )
-
-            student[column] = pd.Categorical(
-                student[column],
-                categories=categories
-            )
-
-        # Convert categorical data into numerical data
-        student = pd.get_dummies(
-            student,
-            drop_first=True,
-            dtype=int
-        )
-
-        # Match training features
-        student = student.reindex(
-            columns=feature_columns,
-            fill_value=0
-        )
-
-        # -------------------------------
-        # 6. Make Predictions
-        # -------------------------------
-
-        marks = reg_model.predict(student)[0]
-        result = class_model.predict(student)[0]
-
-        # -------------------------------
-        # 7. Display Results
-        # -------------------------------
+        st.divider()
 
         st.subheader("Prediction Results")
 
-        st.success(
-            f"Predicted Final Marks: {marks:.2f} / 20"
+        st.metric(
+            label="Predicted Final Marks",
+            value=f"{marks:.2f} / 20"
         )
 
-        if result == 1:
+        if result == "PASS":
 
-            st.success("Student Result: PASS")
+            st.success("Student Result: PASS 🎉")
 
         else:
 
             st.error("Student Result: FAIL")
+
+        st.info(
+            "Note: Predictions are estimates based on "
+            "the trained machine learning models."
+        )
+
+    except Exception as e:
+
+        st.error(f"Prediction Error: {e}")
+
