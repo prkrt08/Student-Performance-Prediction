@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import joblib
@@ -17,8 +16,8 @@ st.set_page_config(
 # 2. Load Saved Files
 # -------------------------------
 
-regression_model = joblib.load("regression_model.pkl")
-classification_model = joblib.load("classification_model.pkl")
+reg_model = joblib.load("regression_model.pkl")
+class_model = joblib.load("classification_model.pkl")
 feature_columns = joblib.load("feature_columns.pkl")
 
 data = pd.read_csv("student-mat.csv", sep=";")
@@ -34,47 +33,13 @@ st.write(
     "and Pass/Fail status."
 )
 
-# -------------------------------
-# 4. Full Field Names
-# -------------------------------
-
-field_names = {
-    "school": "School",
-    "sex": "Sex",
-    "age": "Age",
-    "address": "Address",
-    "famsize": "Family Size",
-    "Pstatus": "Parents' Living Status",
-    "Medu": "Mother's Education",
-    "Fedu": "Father's Education",
-    "Mjob": "Mother's Occupation",
-    "Fjob": "Father's Occupation",
-    "reason": "Reason for Choosing School",
-    "guardian": "Guardian",
-    "traveltime": "Travel Time to School",
-    "studytime": "Weekly Study Time",
-    "failures": "Previous Class Failures",
-    "schoolsup": "School Educational Support",
-    "famsup": "Family Educational Support",
-    "paid": "Extra Paid Classes",
-    "activities": "Extracurricular Activities",
-    "nursery": "Nursery School Attendance",
-    "higher": "Higher Education Interest",
-    "internet": "Internet Access",
-    "romantic": "Romantic Relationship",
-    "famrel": "Family Relationship Quality",
-    "freetime": "Free Time",
-    "goout": "Going Out with Friends",
-    "Dalc": "Workday Alcohol Consumption",
-    "Walc": "Weekend Alcohol Consumption",
-    "health": "Current Health Status",
-    "absences": "School Absences",
-    "G1": "First Period Grade",
-    "G2": "Second Period Grade"
-}
+st.info(
+    "Fill in all fields. Check the valid range "
+    "shown below each numerical field."
+)
 
 # -------------------------------
-# 5. Create Input Form
+# 4. Create Input Form
 # -------------------------------
 
 input_data = {}
@@ -89,11 +54,6 @@ with st.form("student_form"):
         if column == "G3":
             continue
 
-        field_label = field_names.get(
-            column,
-            column.replace("_", " ").title()
-        )
-
         # Dropdown for categorical variables
         if data[column].dtype == "object":
 
@@ -102,7 +62,7 @@ with st.form("student_form"):
             )
 
             input_data[column] = st.selectbox(
-                field_label,
+                column,
                 ["Select an option"] + options,
                 index=0
             )
@@ -114,11 +74,11 @@ with st.form("student_form"):
             maximum = int(data[column].max())
 
             input_data[column] = st.number_input(
-                field_label,
+                column,
                 min_value=minimum,
                 max_value=maximum,
                 value=None,
-                placeholder=f"Enter {field_label}",
+                placeholder=f"Enter {column}",
                 step=1,
                 help=f"Valid range: {minimum} to {maximum}"
             )
@@ -133,7 +93,7 @@ with st.form("student_form"):
     )
 
 # -------------------------------
-# 6. Prediction
+# 5. Prediction
 # -------------------------------
 
 if submit:
@@ -154,7 +114,7 @@ if submit:
         st.write("Missing fields:")
 
         for field in empty_fields:
-            st.write(f"- {field_names.get(field, field)}")
+            st.write(f"- {field}")
 
     else:
 
@@ -191,19 +151,14 @@ if submit:
         )
 
         # -------------------------------
-        # 7. Make Predictions
+        # 6. Make Predictions
         # -------------------------------
 
-        try:
-            marks = regression_model.predict(student)[0]
-            result = classification_model.predict(student)[0]
-
-        except Exception as error:
-            st.error(f"Prediction error: {error}")
-            st.stop()
+        marks = reg_model.predict(student)[0]
+        result = class_model.predict(student)[0]
 
         # -------------------------------
-        # 8. Display Results
+        # 7. Display Results
         # -------------------------------
 
         st.subheader("Prediction Results")
