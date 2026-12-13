@@ -226,7 +226,7 @@ STEPS = [
 DROPDOWN_NUMERIC_COLUMNS = {"Medu", "Fedu"}
 
 # --------------------------------
-# 3. Custom White & Blue SaaS Styling
+# 3. Custom White & Light Blue SaaS Styling
 # --------------------------------
 
 st.markdown(
@@ -236,7 +236,7 @@ st.markdown(
 
 /* Global Page Styling */
 html, body, .stApp {
-    background: linear-gradient(180deg, #EEF4FF 0%, #F8FBFF 42%, #FFFFFF 100%) !important;
+    background: linear-gradient(180deg, #DBEAFE 0%, #EFF6FF 48%, #F8FBFF 100%) !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     color: #111827 !important;
 }
@@ -269,8 +269,8 @@ div[data-testid="stMarkdownContainer"] span {
 
 /* Sidebar Styling */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #FFFFFF 0%, #F3F8FF 100%) !important;
-    border-right: 1px solid #DBEAFE !important;
+    background: linear-gradient(180deg, #EFF6FF 0%, #F8FBFF 100%) !important;
+    border-right: 1px solid #93C5FD !important;
 }
 
 section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] p,
@@ -284,7 +284,7 @@ section[data-testid="stSidebar"] label {
     align-items: center;
     gap: 0.75rem;
     padding: 0.9rem 1rem;
-    background: linear-gradient(135deg, #0F3D7A 0%, #1D4ED8 60%, #2563EB 100%);
+    background: linear-gradient(135deg, #0F3D7A 0%, #1D4ED8 60%, #3B82F6 100%);
     border-radius: 14px;
     box-shadow: 0 8px 20px rgba(29, 78, 216, 0.18);
     margin-bottom: 1.25rem;
@@ -335,20 +335,20 @@ section[data-testid="stSidebar"] label {
     padding: 0.65rem 0.8rem;
     border-radius: 10px;
     margin-bottom: 0.45rem;
-    border: 1px solid #E2E8F0;
+    border: 1px solid #BFDBFE;
     background: #FFFFFF;
     transition: all 0.2s ease;
 }
 
 .sidebar-step-item.active {
     border-color: #2563EB;
-    background: #EFF6FF;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+    background: #DBEAFE;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
 }
 
 .sidebar-step-item.completed {
-    border-color: #BFDBFE;
-    background: #F8FAFF;
+    border-color: #93C5FD;
+    background: #EFF6FF;
 }
 
 .sidebar-step-badge {
@@ -361,8 +361,8 @@ section[data-testid="stSidebar"] label {
     font-size: 0.78rem;
     font-weight: 700;
     flex-shrink: 0;
-    background: #E2E8F0;
-    color: #1E293B !important;
+    background: #DBEAFE;
+    color: #1E3A8A !important;
 }
 
 .sidebar-step-item.active .sidebar-step-badge {
@@ -388,29 +388,29 @@ section[data-testid="stSidebar"] label {
 }
 
 .sidebar-info-card {
-    background: #FFFFFF;
-    border: 1px solid #DBEAFE;
+    background: #DBEAFE;
+    border: 1px solid #93C5FD;
     border-radius: 12px;
     padding: 0.9rem 1rem;
     margin-top: 0.75rem;
-    box-shadow: 0 2px 10px rgba(30, 64, 175, 0.04);
+    box-shadow: 0 2px 10px rgba(30, 64, 175, 0.06);
 }
 
 .sidebar-info-card p {
     margin: 0 !important;
     font-size: 0.82rem !important;
     line-height: 1.5 !important;
-    color: #334155 !important;
+    color: #1E293B !important;
 }
 
 /* Top Brand Hero Header */
 .hero-card {
-    background: linear-gradient(135deg, #0F3D7A 0%, #1D4ED8 55%, #2563EB 100%);
+    background: linear-gradient(135deg, #0F3D7A 0%, #1D4ED8 55%, #3B82F6 100%);
     border-radius: 18px;
     padding: 1.9rem 2.25rem;
     margin-bottom: 1.4rem;
-    box-shadow: 0 14px 32px rgba(29, 78, 216, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 14px 32px rgba(29, 78, 216, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -421,8 +421,8 @@ section[data-testid="stSidebar"] label {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.32);
     border-radius: 999px;
     padding: 0.3rem 0.85rem;
     font-size: 0.78rem;
@@ -451,12 +451,12 @@ section[data-testid="stSidebar"] label {
 
 /* Progress Stepper Card */
 .stepper-wrapper {
-    background: #FFFFFF;
-    border: 1px solid #DBEAFE;
+    background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+    border: 1px solid #93C5FD;
     border-radius: 16px;
     padding: 1.15rem 1.5rem;
     margin-bottom: 1.25rem;
-    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.05);
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.07);
 }
 
 .stepper-top-row {
@@ -472,8 +472,8 @@ section[data-testid="stSidebar"] label {
     font-size: 0.84rem;
     font-weight: 700;
     color: #1D4ED8 !important;
-    background: #EFF6FF;
-    border: 1px solid #BFDBFE;
+    background: #DBEAFE;
+    border: 1px solid #93C5FD;
     padding: 0.28rem 0.75rem;
     border-radius: 999px;
 }
@@ -481,13 +481,13 @@ section[data-testid="stSidebar"] label {
 .stepper-percent {
     font-size: 0.84rem;
     font-weight: 600;
-    color: #334155 !important;
+    color: #1E3A8A !important;
 }
 
 .progress-track {
     width: 100%;
     height: 8px;
-    background: #E2E8F0;
+    background: #DBEAFE;
     border-radius: 999px;
     overflow: hidden;
     margin-bottom: 1rem;
@@ -495,7 +495,7 @@ section[data-testid="stSidebar"] label {
 
 .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 100%);
+    background: linear-gradient(90deg, #1D4ED8 0%, #60A5FA 100%);
     border-radius: 999px;
     transition: width 0.35s ease;
 }
@@ -512,12 +512,12 @@ section[data-testid="stSidebar"] label {
     gap: 0.65rem;
     padding: 0.6rem 0.85rem;
     border-radius: 10px;
-    border: 1px solid #E2E8F0;
-    background: #F8FAFC;
+    border: 1px solid #BFDBFE;
+    background: #FFFFFF;
 }
 
 .step-pill.active {
-    background: #EFF6FF;
+    background: #DBEAFE;
     border-color: #2563EB;
 }
 
@@ -535,8 +535,8 @@ section[data-testid="stSidebar"] label {
     justify-content: center;
     font-size: 0.78rem;
     font-weight: 700;
-    background: #CBD5E1;
-    color: #111827 !important;
+    background: #DBEAFE;
+    color: #1E3A8A !important;
     flex-shrink: 0;
 }
 
@@ -574,13 +574,13 @@ div[data-testid="stVerticalBlockBorderWrapper"],
 }
 
 .step-header-box {
-    background: linear-gradient(135deg, #FFFFFF 0%, #F8FBFF 100%);
-    border: 1px solid #DBEAFE;
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    border: 1px solid #93C5FD;
     border-left: 5px solid #2563EB;
     border-radius: 14px;
     padding: 1.15rem 1.4rem;
     margin-bottom: 1.25rem;
-    box-shadow: 0 4px 16px rgba(30, 64, 175, 0.05);
+    box-shadow: 0 4px 16px rgba(30, 64, 175, 0.06);
 }
 
 .step-header-title {
@@ -592,17 +592,17 @@ div[data-testid="stVerticalBlockBorderWrapper"],
 
 .step-header-subtitle {
     font-size: 0.92rem;
-    color: #475569 !important;
+    color: #334155 !important;
     margin: 0;
 }
 
 /* Styled Card Container using st.container(border=True) */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: rgba(255, 255, 255, 0.96) !important;
-    border: 1px solid #BFDBFE !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%) !important;
+    border: 1px solid #93C5FD !important;
     border-radius: 16px !important;
     padding: 1.35rem 1.5rem 1.5rem 1.5rem !important;
-    box-shadow: 0 10px 28px rgba(30, 64, 175, 0.06) !important;
+    box-shadow: 0 10px 28px rgba(30, 64, 175, 0.08) !important;
 }
 
 /* Widget Labels & Help Icon */
@@ -620,46 +620,43 @@ div[data-testid="stTooltipIcon"] svg {
     stroke: #1D4ED8 !important;
 }
 
-/* Select Box Design: Solid White Background, Black Border, Black Text & Arrow */
-div[data-testid="stSelectbox"] div[data-baseweb="select"],
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div > div {
+/* Select Box Design: White Background, Black Border, Black Text & Arrow */
+div[data-baseweb="select"] > div {
     background-color: #FFFFFF !important;
     background: #FFFFFF !important;
-    color: #000000 !important;
-}
-
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
     border: 1px solid #000000 !important;
     border-radius: 10px !important;
     min-height: 44px !important;
+    color: #000000 !important;
     transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
-    border-color: #1D4ED8 !important;
+div[data-baseweb="select"] > div:hover {
+    background-color: #FFFFFF !important;
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35) !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+div[data-baseweb="select"] > div:focus-within {
     background-color: #FFFFFF !important;
-    border-color: #1D4ED8 !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+    border-color: #000000 !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.4) !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] span,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] div,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input {
-    background-color: #FFFFFF !important;
+div[data-baseweb="select"] span,
+div[data-baseweb="select"] div,
+div[data-baseweb="select"] input {
+    background-color: transparent !important;
     color: #000000 !important;
     font-size: 0.93rem !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
+div[data-baseweb="select"] input::placeholder {
     color: #374151 !important;
     opacity: 1 !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] svg {
+div[data-baseweb="select"] svg {
     fill: #000000 !important;
     color: #000000 !important;
 }
@@ -671,27 +668,27 @@ ul[data-baseweb="menu"] {
     background-color: #FFFFFF !important;
     border: 1px solid #000000 !important;
     border-radius: 10px !important;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14) !important;
 }
 
 ul[data-baseweb="menu"] li,
 ul[data-baseweb="menu"] li span,
 ul[data-baseweb="menu"] li div {
     color: #000000 !important;
-    background-color: #FFFFFF !important;
+    background-color: transparent !important;
     font-size: 0.92rem !important;
 }
 
 ul[data-baseweb="menu"] li:hover,
 ul[data-baseweb="menu"] li[aria-selected="true"] {
-    background-color: #EFF6FF !important;
-    color: #1D4ED8 !important;
+    background-color: #DBEAFE !important;
+    color: #1E3A8A !important;
 }
 
-/* Numerical Input Design: Solid White Background, Black Border & Visible +/- Stepper Buttons */
+/* Numerical Input Design: Thin Dark Border & Light Blue +/- Stepper Buttons */
 div[data-testid="stNumberInput"] > div {
     background-color: #FFFFFF !important;
-    border: 1px solid #000000 !important;
+    border: 1px solid #1E293B !important;
     border-radius: 10px !important;
     min-height: 44px !important;
     overflow: hidden !important;
@@ -704,7 +701,7 @@ div[data-testid="stNumberInput"] > div:hover {
 
 div[data-testid="stNumberInput"] > div:focus-within {
     border-color: #1D4ED8 !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35) !important;
 }
 
 div[data-testid="stNumberInput"] div[data-baseweb="base-input"],
@@ -716,15 +713,15 @@ div[data-testid="stNumberInput"] div[data-baseweb="input"] {
 
 div[data-testid="stNumberInput"] input {
     background-color: #FFFFFF !important;
-    color: #000000 !important;
+    color: #111827 !important;
     font-weight: 600 !important;
     font-size: 0.95rem !important;
 }
 
 div[data-testid="stNumberInput"] button {
-    background-color: #FFFFFF !important;
-    color: #000000 !important;
-    border-left: 1px solid #000000 !important;
+    background-color: #EFF6FF !important;
+    color: #1E3A8A !important;
+    border-left: 1px solid #93C5FD !important;
     min-width: 36px !important;
     transition: background-color 0.15s ease, color 0.15s ease !important;
 }
@@ -835,8 +832,8 @@ button[data-testid="stBaseButton-secondary"]:hover * {
 
 /* Results Cards */
 .result-card {
-    background: #FFFFFF;
-    border: 1px solid #BFDBFE;
+    background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+    border: 1px solid #93C5FD;
     border-radius: 16px;
     padding: 1.6rem 1.75rem;
     box-shadow: 0 8px 24px rgba(30, 64, 175, 0.08);
@@ -869,14 +866,14 @@ button[data-testid="stBaseButton-secondary"]:hover * {
 .score-bar-track {
     width: 100%;
     height: 10px;
-    background: #E2E8F0;
+    background: #DBEAFE;
     border-radius: 999px;
     overflow: hidden;
 }
 
 .score-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #1D4ED8 0%, #3B82F6 100%);
+    background: linear-gradient(90deg, #1D4ED8 0%, #60A5FA 100%);
     border-radius: 999px;
 }
 
@@ -939,8 +936,8 @@ button[data-testid="stBaseButton-secondary"]:hover * {
 }
 
 .summary-mini-card {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
+    background: #EFF6FF;
+    border: 1px solid #93C5FD;
     border-radius: 12px;
     padding: 0.9rem 1rem;
 }
@@ -948,7 +945,7 @@ button[data-testid="stBaseButton-secondary"]:hover * {
 .summary-mini-label {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #475569 !important;
+    color: #1E3A8A !important;
     margin-bottom: 0.25rem;
 }
 
@@ -959,8 +956,8 @@ button[data-testid="stBaseButton-secondary"]:hover * {
 }
 
 .info-banner {
-    background: #EFF6FF;
-    border: 1px solid #BFDBFE;
+    background: #DBEAFE;
+    border: 1px solid #93C5FD;
     border-radius: 12px;
     padding: 0.95rem 1.2rem;
     margin-top: 1.25rem;
@@ -972,10 +969,10 @@ button[data-testid="stBaseButton-secondary"]:hover * {
 .app-footer {
     margin-top: 2.5rem;
     padding-top: 1.1rem;
-    border-top: 1px solid #DBEAFE;
+    border-top: 1px solid #93C5FD;
     text-align: center;
     font-size: 0.84rem;
-    color: #475569 !important;
+    color: #334155 !important;
 }
 
 @media (max-width: 768px) {
@@ -1517,9 +1514,3 @@ st.markdown(
 """,
     unsafe_allow_html=True,
 )
-
-div[data-testid="stNumberInput"] button svg {
-    fill: currentColor !important;
-    stroke: currentColor !important;
-    color: inherit !important;
-}
