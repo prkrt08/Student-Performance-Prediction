@@ -15,21 +15,27 @@ st.set_page_config(
 )
 
 # --------------------------------
-# 2. Custom CSS (Enterprise Blue & White + Transparent Border-Only Selectboxes)
+# 2. Custom CSS (Removes Dark Fill & Makes All Boxes Transparent with Blue Border)
 # --------------------------------
 
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-    /* Force clean light theme across entire app regardless of system dark mode */
+    /* Override Streamlit Root Theme Variables */
+    :root {
+        --background-color: #F4F7FB !important;
+        --secondary-background-color: transparent !important;
+        --text-color: #0F172A !important;
+        --primary-color: #2563EB !important;
+    }
+
     html, body, [class*="css"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {
         font-family: 'Plus Jakarta Sans', sans-serif !important;
         background-color: #F4F7FB !important;
         color: #0F172A !important;
     }
 
-    /* Hide default Streamlit chrome */
     header[data-testid="stHeader"] {
         background: transparent !important;
     }
@@ -37,7 +43,6 @@ st.markdown("""
         visibility: hidden;
     }
 
-    /* Main container spacing */
     .block-container {
         padding-top: 2rem !important;
         padding-bottom: 3rem !important;
@@ -60,7 +65,6 @@ st.markdown("""
         font-weight: 800;
         font-size: 1.15rem;
         color: #0D47A1;
-        letter-spacing: -0.3px;
     }
     .brand-badge {
         background: #EFF6FF;
@@ -72,7 +76,7 @@ st.markdown("""
         border: 1px solid #BFDBFE;
     }
 
-    /* Professional Hero Header */
+    /* Hero Header */
     .hero-banner {
         background: linear-gradient(125deg, #0A2540 0%, #0D47A1 55%, #1E88E5 100%);
         padding: 2.5rem 2.8rem;
@@ -86,14 +90,12 @@ st.markdown("""
         font-size: 2.15rem !important;
         font-weight: 800 !important;
         margin: 0 0 0.5rem 0 !important;
-        letter-spacing: -0.6px;
     }
     .hero-banner p {
         color: #DBEAFE !important;
         font-size: 1.02rem !important;
         margin: 0 !important;
         max-width: 720px;
-        line-height: 1.55;
     }
 
     /* Main Form Card */
@@ -105,64 +107,53 @@ st.markdown("""
         box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05) !important;
     }
 
-    /* Section Titles */
     h2, h3 {
         color: #0A2540 !important;
         font-weight: 700 !important;
-        letter-spacing: -0.3px;
     }
 
-    /* Input Field Labels */
+    /* Field Labels */
     label[data-testid="stWidgetLabel"] p {
         color: #1E3A8A !important;
         font-weight: 600 !important;
         font-size: 0.88rem !important;
-        margin-bottom: 0.25rem !important;
     }
 
     /* ============================================================
-       TRANSPARENT SELECT BOX (NO DARK GRAY BACKGROUND, BORDER ONLY)
+       1. MAKE ALL SELECT BOXES 100% TRANSPARENT (BORDER ONLY)
        ============================================================ */
-    div[data-testid="stSelectbox"] > div,
+    div[data-testid="stSelectbox"] div,
     div[data-baseweb="select"],
-    div[data-baseweb="select"] > div,
-    div[data-baseweb="select"] > div > div {
-        background: transparent !important;
+    div[data-baseweb="select"] * {
         background-color: transparent !important;
-        color: #0F172A !important;
+        background: transparent !important;
     }
 
-    /* Outer border of select box */
-    div[data-baseweb="select"] > div {
+    div[data-baseweb="select"] > div:first-child {
         border: 1.5px solid #2563EB !important;
         border-radius: 8px !important;
         min-height: 42px !important;
         box-shadow: none !important;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     }
 
-    div[data-baseweb="select"] > div:hover,
-    div[data-baseweb="select"] > div:focus-within {
+    div[data-baseweb="select"] > div:first-child:hover,
+    div[data-baseweb="select"] > div:first-child:focus-within {
         border-color: #0D47A1 !important;
         box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
-        background: transparent !important;
-        background-color: transparent !important;
     }
 
-    /* Selected text & dropdown arrow inside selectbox */
+    /* Selectbox Text & Arrow Color */
     div[data-baseweb="select"] span,
-    div[data-baseweb="select"] input {
+    div[data-baseweb="select"] div {
         color: #0F172A !important;
-        font-weight: 500 !important;
-        background: transparent !important;
-        background-color: transparent !important;
+        font-weight: 600 !important;
     }
     div[data-baseweb="select"] svg {
         fill: #2563EB !important;
         color: #2563EB !important;
     }
 
-    /* Dropdown Menu Popup List (White & Blue instead of dark gray) */
+    /* Dropdown Menu Popup List (Clean White & Blue) */
     div[data-baseweb="popover"],
     div[data-baseweb="popover"] > div,
     ul[role="listbox"] {
@@ -184,23 +175,44 @@ st.markdown("""
     }
 
     /* ============================================================
-       NUMBER INPUT & +/- STEPPER BUTTONS (WHITE & BLUE)
+       2. MAKE ALL NUMBER INPUT BOXES 100% TRANSPARENT (BORDER ONLY)
        ============================================================ */
-    div[data-testid="stNumberInput"] > div,
-    div[data-testid="stNumberInput"] div[data-baseweb="input"] {
-        background-color: #FFFFFF !important;
+    div[data-testid="stNumberInput"] div,
+    div[data-baseweb="base-input"],
+    div[data-baseweb="input"],
+    div[data-testid="stNumberInput"] input {
+        background-color: transparent !important;
+        background: transparent !important;
+        color: #0F172A !important;
+        -webkit-text-fill-color: #0F172A !important;
+        font-weight: 600 !important;
+    }
+
+    /* Outer border of Number Input */
+    div[data-testid="stNumberInput"] > div {
         border: 1.5px solid #2563EB !important;
         border-radius: 8px !important;
         min-height: 42px !important;
-    }
-    div[data-testid="stNumberInput"] input {
         background-color: transparent !important;
-        color: #0F172A !important;
-        font-weight: 600 !important;
     }
+
+    div[data-testid="stNumberInput"] > div:focus-within {
+        border-color: #0D47A1 !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+    }
+
+    /* Remove inner double border around base-input */
+    div[data-baseweb="base-input"],
+    div[data-baseweb="input"] {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* +/- Stepper Buttons */
     div[data-testid="stNumberInput"] button {
         background-color: #EFF6FF !important;
         color: #1D4ED8 !important;
+        border: none !important;
         border-left: 1px solid #BFDBFE !important;
         transition: all 0.15s ease !important;
     }
@@ -213,7 +225,7 @@ st.markdown("""
     }
 
     /* ============================================================
-       SUBMIT BUTTON (PROFESSIONAL BLUE CTA)
+       3. SUBMIT BUTTON & RESULTS
        ============================================================ */
     div[data-testid="stFormSubmitButton"] button {
         background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
@@ -223,7 +235,6 @@ st.markdown("""
         padding: 0.85rem 2rem !important;
         font-size: 1.05rem !important;
         font-weight: 700 !important;
-        letter-spacing: 0.2px;
         box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28) !important;
         transition: all 0.2s ease !important;
         margin-top: 1rem;
@@ -234,7 +245,6 @@ st.markdown("""
         transform: translateY(-1px);
     }
 
-    /* Result Metric Card */
     div[data-testid="stMetric"] {
         background-color: #FFFFFF !important;
         border: 1px solid #BFDBFE !important;
@@ -288,25 +298,19 @@ def predict_student(input_values):
 
     student = pd.DataFrame([input_data])
 
-    # Convert categorical data into numerical data
     student = pd.get_dummies(
         student,
         drop_first=True,
         dtype=int
     )
 
-    # Match training columns
     student = student.reindex(
         columns=feature_columns,
         fill_value=0
     )
 
-    # Regression prediction
     marks = reg_model.predict(student)[0]
-
-    # Classification prediction
     result = class_model.predict(student)[0]
-
     status = "PASS" if result == 1 else "FAIL"
 
     return float(marks), status
