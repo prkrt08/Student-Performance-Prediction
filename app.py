@@ -265,10 +265,6 @@ html, body, .stApp {
     stroke: #000000 !important;
 }
 
-[data-testid="stHeader"] button:hover,
-[data-testid="stToolbar"] button:hover,
-[data-testid="stHeaderActionElements"] button:hover {
-}
 
 .block-container {
     max-width: 1120px;
