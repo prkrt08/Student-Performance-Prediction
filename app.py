@@ -408,6 +408,28 @@ section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg,
     opacity: 1 !important;
 }
 
+/* App icons and select dropdown arrows only — preserve backgrounds and layout */
+section.main button svg,
+section.main a svg,
+section.main [role="button"] svg,
+section[data-testid="stSidebar"] button svg,
+section[data-testid="stSidebar"] a svg,
+div[data-baseweb="select"] svg,
+div[data-testid="stSelectbox"] svg,
+div[data-testid="stMultiSelect"] svg,
+[data-testid="stIconMaterial"] {
+    color: #000000 !important;
+    fill: #000000 !important;
+    stroke: #000000 !important;
+    opacity: 1 !important;
+}
+
+div[data-baseweb="select"] svg,
+div[data-testid="stSelectbox"] svg,
+div[data-testid="stMultiSelect"] svg {
+    filter: brightness(0) !important;
+}
+
 .block-container {
     max-width: 1120px;
     padding-top: 1.5rem;
