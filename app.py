@@ -241,148 +241,35 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
-/* Top Header, Toolbar & Sidebar Toggle Icons: Ensure Favorite, Edit, Share, GitHub, and Backward Arrow are pure black (#000000) */
+/* Native Streamlit toolbar is outside the app's reliable styling area.
+   Hide it and use the in-app toolbar below instead. */
 #MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
-
 [data-testid="stHeader"] {
     background: rgba(239, 246, 255, 0.88) !important;
     backdrop-filter: blur(6px);
 }
-
-/* Icon text, Material font icons ([data-testid="stIconMaterial"]), and inherited currentColor */
-[data-testid="stHeaderActionElements"],
-[data-testid="stHeaderActionElements"] *,
-[data-testid="stHeaderActionElements"]:hover *,
-[data-testid="stHeaderActionElements"]:focus-within *,
-[data-testid="stToolbar"],
-[data-testid="stToolbar"] *,
-[data-testid="stToolbar"]:hover *,
-[data-testid="stToolbar"]:focus-within *,
-[data-testid="stToolbarActionButton"],
-[data-testid="stToolbarActionButton"] *,
-[data-testid="stToolbarActionButton"]:hover *,
-[data-testid="stToolbarActionButton"]:focus *,
-[data-testid="stToolbarActionButton"]:focus-visible *,
-[data-testid="stToolbarActionButton"]:focus-within *,
-[data-testid="stToolbarActionButton"]:active *,
-[data-testid="stToolbarActionButton"][aria-selected="true"] *,
-[data-testid="stToolbarActionButton"][aria-pressed="true"] *,
-[data-testid="stToolbarActionButton"][aria-expanded="true"] *,
-[data-testid="stToolbarActionButtonIcon"],
-[data-testid="stToolbarActionButtonIcon"] *,
-[data-testid="stActionButton"],
-[data-testid="stActionButton"] *,
-[data-testid="stActionButton"]:hover *,
-[data-testid="stActionButton"]:focus *,
-[data-testid="stActionButton"]:focus-visible *,
-[data-testid="stActionButton"]:focus-within *,
-[data-testid="stActionButton"]:active *,
-[data-testid="stActionButton"][aria-selected="true"] *,
-[data-testid="stActionButton"][aria-pressed="true"] *,
-[data-testid="stActionButton"][aria-expanded="true"] *,
-[data-testid="stActionButtonIcon"],
-[data-testid="stActionButtonIcon"] *,
-[data-testid="stAppDeployButton"],
-[data-testid="stAppDeployButton"] *,
-[data-testid="stAppDeployButton"]:hover *,
-[data-testid="stAppDeployButton"]:focus-within *,
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"],
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] *,
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:hover *,
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:focus *,
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:focus-visible *,
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:focus-within *,
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:active *,
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button,
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button *,
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:hover *,
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:focus *,
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:focus-visible *,
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:active *,
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"],
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] *,
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:hover *,
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:focus *,
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:focus-visible *,
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:focus-within *,
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:active *,
-[data-testid="collapsedControl"],
-[data-testid="collapsedControl"] *,
-[data-testid="collapsedControl"]:hover *,
-[data-testid="collapsedControl"]:focus *,
-[data-testid="collapsedControl"]:focus-visible *,
-[data-testid="collapsedControl"]:focus-within *,
-[data-testid="collapsedControl"]:active * {
+[data-testid="stToolbar"] { visibility: hidden !important; }
+.st-key-custom_toolbar button,
+.st-key-custom_toolbar a {
     color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    opacity: 1 !important;
+    border: 1px solid #CBD5E1 !important;
+    background: rgba(255,255,255,0.82) !important;
+    border-radius: 10px !important;
+    min-height: 2.45rem !important;
+    font-weight: 650 !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.06) !important;
 }
-
-/* SVG fill for filled icons and un-attributed shapes (avoids filling fill="none" paths) */
-[data-testid="stHeaderActionElements"] [fill]:not([fill="none"]),
-[data-testid="stHeaderActionElements"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
-[data-testid="stToolbar"] [fill]:not([fill="none"]),
-[data-testid="stToolbar"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
-[data-testid="stToolbarActionButton"] [fill]:not([fill="none"]),
-[data-testid="stToolbarActionButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
-[data-testid="stToolbarActionButtonIcon"] [fill]:not([fill="none"]),
-[data-testid="stActionButton"] [fill]:not([fill="none"]),
-[data-testid="stActionButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
-[data-testid="stActionButtonIcon"] [fill]:not([fill="none"]),
-[data-testid="stAppDeployButton"] [fill]:not([fill="none"]),
-[data-testid="stAppDeployButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] [fill]:not([fill="none"]),
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button [fill]:not([fill="none"]),
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] [fill]:not([fill="none"]),
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
-[data-testid="collapsedControl"] [fill]:not([fill="none"]),
-[data-testid="collapsedControl"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]) {
+.st-key-custom_toolbar button:hover,
+.st-key-custom_toolbar a:hover {
+    color: #000000 !important;
+    border-color: #64748B !important;
+    background: #EFF6FF !important;
+}
+.st-key-custom_toolbar svg {
     fill: #000000 !important;
-    color: #000000 !important;
-    opacity: 1 !important;
-}
-
-/* SVG stroke for stroked icons */
-[data-testid="stHeaderActionElements"] [stroke]:not([stroke="none"]),
-[data-testid="stToolbar"] [stroke]:not([stroke="none"]),
-[data-testid="stToolbarActionButton"] [stroke]:not([stroke="none"]),
-[data-testid="stToolbarActionButtonIcon"] [stroke]:not([stroke="none"]),
-[data-testid="stActionButton"] [stroke]:not([stroke="none"]),
-[data-testid="stActionButtonIcon"] [stroke]:not([stroke="none"]),
-[data-testid="stAppDeployButton"] [stroke]:not([stroke="none"]),
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] [stroke]:not([stroke="none"]),
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button [stroke]:not([stroke="none"]),
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] [stroke]:not([stroke="none"]),
-[data-testid="collapsedControl"] [stroke]:not([stroke="none"]) {
     stroke: #000000 !important;
-    color: #000000 !important;
-    opacity: 1 !important;
 }
-
-/* Force monochrome SVG/IMG icon graphics inside these specific icon elements to #000000 */
-[data-testid="stHeaderActionElements"] svg,
-[data-testid="stHeaderActionElements"] img,
-[data-testid="stToolbar"] svg,
-[data-testid="stToolbar"] img,
-[data-testid="stToolbarActionButton"] svg,
-[data-testid="stToolbarActionButton"] img,
-[data-testid="stToolbarActionButtonIcon"] svg,
-[data-testid="stActionButton"] svg,
-[data-testid="stActionButton"] img,
-[data-testid="stActionButtonIcon"] svg,
-[data-testid="stAppDeployButton"] svg,
-[data-testid="stAppDeployButton"] img,
-section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg,
-section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg,
-[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] svg,
-[data-testid="collapsedControl"] svg {
-    filter: brightness(0) !important;
-    opacity: 1 !important;
-}
-
 .block-container {
     max-width: 1120px;
     padding-top: 1.5rem;
@@ -1709,7 +1596,52 @@ else:
             f'</div>'
         )
 
-    st.markdown(
+    st.markd# --------------------------------
+# 5A. In-App Toolbar (black icons)
+# --------------------------------
+st.session_state.setdefault("toolbar_favorite", False)
+
+with st.container(key="custom_toolbar"):
+    back_col, fav_col, edit_col, share_col, github_col = st.columns(
+        [0.75, 0.65, 0.65, 0.65, 0.65],
+        gap="small",
+    )
+    with back_col:
+        if st.button("←", key="toolbar_back", help="Go back", use_container_width=True):
+            if st.session_state.show_results:
+                st.session_state.show_results = False
+            else:
+                st.session_state.current_step = max(1, st.session_state.current_step - 1)
+            st.session_state.validation_errors = []
+            st.rerun()
+    with fav_col:
+        favorite_label = "♥" if st.session_state.toolbar_favorite else "♡"
+        if st.button(favorite_label, key="toolbar_favorite_button", help="Add or remove favorite", use_container_width=True):
+            st.session_state.toolbar_favorite = not st.session_state.toolbar_favorite
+            st.rerun()
+    with edit_col:
+        st.link_button(
+            "✎",
+            "https://github.com/prkrt08/Student-Performance-Prediction/edit/main/app.py",
+            help="Edit app.py on GitHub",
+            use_container_width=True,
+        )
+    with share_col:
+        st.link_button(
+            "↗",
+            "mailto:?subject=EduMetric%20-%20Student%20Performance%20Prediction&body=https%3A%2F%2Fgithub.com%2Fprkrt08%2FStudent-Performance-Prediction",
+            help="Share the EduMetric project by email",
+            use_container_width=True,
+        )
+    with github_col:
+        st.link_button(
+            "GH",
+            "https://github.com/prkrt08/Student-Performance-Prediction",
+            help="Open GitHub repository",
+            use_container_width=True,
+        )
+
+own(
         f"""
 <div class="stepper-wrapper">
     <div class="stepper-top-row">
