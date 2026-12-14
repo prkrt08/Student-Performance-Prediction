@@ -241,6 +241,44 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
+/* Match the Streamlit top header and toolbar to the app background */
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+header[data-testid="stHeader"] {
+    background: linear-gradient(180deg, #EFF6FF 0%, #F5F9FF 50%, #FFFFFF 100%) !important;
+    background-color: #EFF6FF !important;
+}
+
+/* Keep the header action icons and their hover states black */
+[data-testid="stHeader"] button,
+[data-testid="stToolbar"] button,
+[data-testid="stHeaderActionElements"] button,
+[data-testid="stToolbar"] a {
+    color: #000000 !important;
+}
+
+[data-testid="stHeader"] button svg,
+[data-testid="stToolbar"] button svg,
+[data-testid="stHeaderActionElements"] button svg,
+[data-testid="stToolbar"] a svg {
+    color: #000000 !important;
+    fill: none !important;
+    stroke: #000000 !important;
+}
+
+[data-testid="stHeader"] button svg *,
+[data-testid="stToolbar"] button svg *,
+[data-testid="stHeaderActionElements"] button svg *,
+[data-testid="stToolbar"] a svg * {
+    stroke: #000000 !important;
+}
+
+[data-testid="stHeader"] button:hover,
+[data-testid="stToolbar"] button:hover,
+[data-testid="stHeaderActionElements"] button:hover {
+    background: rgba(0, 0, 0, 0.06) !important;
+}
+
 .block-container {
     max-width: 1120px;
     padding-top: 1.5rem;
