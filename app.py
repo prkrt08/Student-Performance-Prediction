@@ -1317,17 +1317,27 @@ def validate_columns(columns):
 
 def predict_student(input_values):
     input_data = dict(zip(input_columns, input_values))
-
     student = pd.DataFrame([input_data])
 
-    # Convert categorical data into numerical data
+    # Use the full dataset's categories so one-row prediction data
+    # gets the same dummy columns and reference categories as training.
+    categorical_columns = data.select_dtypes(include=["object"]).columns
+
+    for column in categorical_columns:
+        categories = sorted(data[column].dropna().unique().tolist())
+        student[column] = pd.Categorical(
+            student[column],
+            categories=categories,
+        )
+
+    # Encode categorical values using the training category levels.
     student = pd.get_dummies(
         student,
         drop_first=True,
         dtype=int,
     )
 
-    # Match training columns
+    # Match the exact feature order expected by the saved models.
     student = student.reindex(
         columns=feature_columns,
         fill_value=0,
