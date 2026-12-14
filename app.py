@@ -783,6 +783,15 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] input:active::placehol
     opacity: 1 !important;
 }
 
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input::-webkit-input-placeholder,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input:hover::-webkit-input-placeholder,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input:focus::-webkit-input-placeholder,
+div[data-testid="stSelectbox"] div[data-baseweb="select"] input:active::-webkit-input-placeholder {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
 div[data-testid="stSelectbox"] div[data-baseweb="select"] svg,
 div[data-testid="stSelectbox"] div[data-baseweb="select"] svg * {
     fill: #000000 !important;
@@ -867,30 +876,23 @@ div[data-testid="stNumberInput"] div[data-baseweb="input"] {
     border: none !important;
 }
 
+/* User-entered text & numerical values (normal, hover, focus, active) */
+input,
+input:hover,
+input:focus,
+input:active,
+textarea,
+textarea:hover,
+textarea:focus,
+textarea:active,
 div[data-testid="stNumberInput"] input,
 div[data-testid="stNumberInput"] input:hover,
 div[data-testid="stNumberInput"] input:focus,
 div[data-testid="stNumberInput"] input:active,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"],
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:hover,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:focus,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:active,
-div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input,
-div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input:hover,
-div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input:focus,
-div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input:active,
-div[data-testid="stNumberInput"] div[data-baseweb="input"] input,
-div[data-testid="stNumberInput"] div[data-baseweb="input"] input:hover,
-div[data-testid="stNumberInput"] div[data-baseweb="input"] input:focus,
-div[data-testid="stNumberInput"] div[data-baseweb="input"] input:active,
 div[data-testid="stTextInput"] input,
 div[data-testid="stTextInput"] input:hover,
 div[data-testid="stTextInput"] input:focus,
 div[data-testid="stTextInput"] input:active,
-div[data-testid="stTextInputRootElement"] input,
-div[data-testid="stTextInputRootElement"] input:hover,
-div[data-testid="stTextInputRootElement"] input:focus,
-div[data-testid="stTextInputRootElement"] input:active,
 div[data-testid="stTextArea"] textarea,
 div[data-testid="stTextArea"] textarea:hover,
 div[data-testid="stTextArea"] textarea:focus,
@@ -914,35 +916,37 @@ div[data-baseweb="textarea"] textarea:active {
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
     caret-color: #000000 !important;
+}
+
+div[data-testid="stNumberInput"] input,
+div[data-testid="stTextInput"] input,
+div[data-testid="stTextArea"] textarea,
+div[data-baseweb="base-input"] input,
+div[data-baseweb="base-input"] textarea,
+div[data-baseweb="input"] input,
+div[data-baseweb="textarea"] textarea {
     opacity: 1 !important;
     font-weight: 600 !important;
     font-size: 0.95rem !important;
 }
 
+/* Placeholder text (normal, hover, focus, active) */
+input::placeholder,
+input:hover::placeholder,
+input:focus::placeholder,
+input:active::placeholder,
+textarea::placeholder,
+textarea:hover::placeholder,
+textarea:focus::placeholder,
+textarea:active::placeholder,
 div[data-testid="stNumberInput"] input::placeholder,
 div[data-testid="stNumberInput"] input:hover::placeholder,
 div[data-testid="stNumberInput"] input:focus::placeholder,
 div[data-testid="stNumberInput"] input:active::placeholder,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]::placeholder,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:hover::placeholder,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:focus::placeholder,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:active::placeholder,
-div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input::placeholder,
-div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input:hover::placeholder,
-div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input:focus::placeholder,
-div[data-testid="stNumberInput"] div[data-baseweb="base-input"] input:active::placeholder,
-div[data-testid="stNumberInput"] div[data-baseweb="input"] input::placeholder,
-div[data-testid="stNumberInput"] div[data-baseweb="input"] input:hover::placeholder,
-div[data-testid="stNumberInput"] div[data-baseweb="input"] input:focus::placeholder,
-div[data-testid="stNumberInput"] div[data-baseweb="input"] input:active::placeholder,
 div[data-testid="stTextInput"] input::placeholder,
 div[data-testid="stTextInput"] input:hover::placeholder,
 div[data-testid="stTextInput"] input:focus::placeholder,
 div[data-testid="stTextInput"] input:active::placeholder,
-div[data-testid="stTextInputRootElement"] input::placeholder,
-div[data-testid="stTextInputRootElement"] input:hover::placeholder,
-div[data-testid="stTextInputRootElement"] input:focus::placeholder,
-div[data-testid="stTextInputRootElement"] input:active::placeholder,
 div[data-testid="stTextArea"] textarea::placeholder,
 div[data-testid="stTextArea"] textarea:hover::placeholder,
 div[data-testid="stTextArea"] textarea:focus::placeholder,
@@ -968,26 +972,22 @@ div[data-baseweb="textarea"] textarea:active::placeholder {
     opacity: 1 !important;
 }
 
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input::-webkit-input-placeholder,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input:hover::-webkit-input-placeholder,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input:focus::-webkit-input-placeholder,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] input:active::-webkit-input-placeholder,
+input::-webkit-input-placeholder,
+input:hover::-webkit-input-placeholder,
+input:focus::-webkit-input-placeholder,
+input:active::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder,
+textarea:hover::-webkit-input-placeholder,
+textarea:focus::-webkit-input-placeholder,
+textarea:active::-webkit-input-placeholder,
 div[data-testid="stNumberInput"] input::-webkit-input-placeholder,
 div[data-testid="stNumberInput"] input:hover::-webkit-input-placeholder,
 div[data-testid="stNumberInput"] input:focus::-webkit-input-placeholder,
 div[data-testid="stNumberInput"] input:active::-webkit-input-placeholder,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]::-webkit-input-placeholder,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:hover::-webkit-input-placeholder,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:focus::-webkit-input-placeholder,
-div[data-testid="stNumberInput"] input[data-testid="stNumberInputField"]:active::-webkit-input-placeholder,
 div[data-testid="stTextInput"] input::-webkit-input-placeholder,
 div[data-testid="stTextInput"] input:hover::-webkit-input-placeholder,
 div[data-testid="stTextInput"] input:focus::-webkit-input-placeholder,
 div[data-testid="stTextInput"] input:active::-webkit-input-placeholder,
-div[data-testid="stTextInputRootElement"] input::-webkit-input-placeholder,
-div[data-testid="stTextInputRootElement"] input:hover::-webkit-input-placeholder,
-div[data-testid="stTextInputRootElement"] input:focus::-webkit-input-placeholder,
-div[data-testid="stTextInputRootElement"] input:active::-webkit-input-placeholder,
 div[data-testid="stTextArea"] textarea::-webkit-input-placeholder,
 div[data-testid="stTextArea"] textarea:hover::-webkit-input-placeholder,
 div[data-testid="stTextArea"] textarea:focus::-webkit-input-placeholder,
