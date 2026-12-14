@@ -241,45 +241,6 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
-/* Make existing Streamlit header icons black without changing the navbar background */
-[data-testid="stHeader"] button,
-[data-testid="stToolbar"] button,
-[data-testid="stHeaderActionElements"] button,
-[data-testid="stToolbar"] a {
-    color: #000000 !important;
-}
-
-[data-testid="stHeader"] button svg,
-[data-testid="stToolbar"] button svg,
-[data-testid="stHeaderActionElements"] button svg,
-[data-testid="stToolbar"] a svg {
-    color: #000000 !important;
-    fill: none !important;
-    stroke: #000000 !important;
-}
-
-[data-testid="stHeader"] button svg *,
-[data-testid="stToolbar"] button svg *,
-[data-testid="stHeaderActionElements"] button svg *,
-[data-testid="stToolbar"] a svg * {
-    stroke: #000000 !important;
-}
-
-
-.block-container {
-    max-width: 1120px;
-    padding-top: 1.5rem;
-    padding-bottom: 3rem;
-}
-
-/* Force crisp dark text across markdown containers */
-div[data-testid="stMarkdownContainer"],
-div[data-testid="stMarkdownContainer"] p,
-div[data-testid="stMarkdownContainer"] li,
-div[data-testid="stMarkdownContainer"] span {
-    color: #1F2937;
-}
-
 /* Sidebar Styling */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%) !important;
