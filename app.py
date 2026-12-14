@@ -241,15 +241,7 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
-/* Match the Streamlit top header and toolbar to the app background */
-[data-testid="stHeader"],
-[data-testid="stToolbar"],
-header[data-testid="stHeader"] {
-    background: linear-gradient(180deg, #EFF6FF 0%, #F5F9FF 50%, #FFFFFF 100%) !important;
-    background-color: #EFF6FF !important;
-}
-
-/* Keep the header action icons and their hover states black */
+/* Make existing Streamlit header icons black without changing the navbar background */
 [data-testid="stHeader"] button,
 [data-testid="stToolbar"] button,
 [data-testid="stHeaderActionElements"] button,
@@ -276,7 +268,6 @@ header[data-testid="stHeader"] {
 [data-testid="stHeader"] button:hover,
 [data-testid="stToolbar"] button:hover,
 [data-testid="stHeaderActionElements"] button:hover {
-    background: rgba(0, 0, 0, 0.06) !important;
 }
 
 .block-container {
