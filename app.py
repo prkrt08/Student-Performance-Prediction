@@ -870,14 +870,14 @@ div[data-testid="stSelectbox"] div[data-baseweb="select"] svg * {
     color: #000000 !important;
 }
 
-/* Make only the selectbox dropdown arrows smaller */
+/* Reduce only the selectbox dropdown arrow size */
 div[data-testid="stSelectbox"] div[data-baseweb="select"] svg,
 div[data-testid="stMultiSelect"] div[data-baseweb="select"] svg {
-    width: 12px !important;
-    height: 12px !important;
-    min-width: 12px !important;
-    max-width: 12px !important;
-    flex: 0 0 12px !important;
+    width: 8px !important;
+    height: 8px !important;
+    min-width: 8px !important;
+    max-width: 8px !important;
+    flex: 0 0 8px !important;
 }
 
 /* Dropdown Popover Menu: White Background with Black Border */
