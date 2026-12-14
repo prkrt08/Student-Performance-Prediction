@@ -241,6 +241,162 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
+/* Top Header, Toolbar & Sidebar Toggle Icons: Ensure Favorite, Edit, Share, GitHub, and Backward Arrow are pure black (#000000) */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+
+[data-testid="stHeader"] {
+    background: rgba(239, 246, 255, 0.88) !important;
+    backdrop-filter: blur(6px);
+}
+
+/* Icon text, Material font icons ([data-testid="stIconMaterial"]), and inherited currentColor */
+[data-testid="stHeaderActionElements"],
+[data-testid="stHeaderActionElements"] *,
+[data-testid="stHeaderActionElements"]:hover *,
+[data-testid="stHeaderActionElements"]:focus-within *,
+[data-testid="stToolbar"],
+[data-testid="stToolbar"] *,
+[data-testid="stToolbar"]:hover *,
+[data-testid="stToolbar"]:focus-within *,
+[data-testid="stToolbarActionButton"],
+[data-testid="stToolbarActionButton"] *,
+[data-testid="stToolbarActionButton"]:hover *,
+[data-testid="stToolbarActionButton"]:focus *,
+[data-testid="stToolbarActionButton"]:focus-visible *,
+[data-testid="stToolbarActionButton"]:focus-within *,
+[data-testid="stToolbarActionButton"]:active *,
+[data-testid="stToolbarActionButton"][aria-selected="true"] *,
+[data-testid="stToolbarActionButton"][aria-pressed="true"] *,
+[data-testid="stToolbarActionButton"][aria-expanded="true"] *,
+[data-testid="stToolbarActionButtonIcon"],
+[data-testid="stToolbarActionButtonIcon"] *,
+[data-testid="stActionButton"],
+[data-testid="stActionButton"] *,
+[data-testid="stActionButton"]:hover *,
+[data-testid="stActionButton"]:focus *,
+[data-testid="stActionButton"]:focus-visible *,
+[data-testid="stActionButton"]:focus-within *,
+[data-testid="stActionButton"]:active *,
+[data-testid="stActionButton"][aria-selected="true"] *,
+[data-testid="stActionButton"][aria-pressed="true"] *,
+[data-testid="stActionButton"][aria-expanded="true"] *,
+[data-testid="stActionButtonIcon"],
+[data-testid="stActionButtonIcon"] *,
+[data-testid="stAppDeployButton"],
+[data-testid="stAppDeployButton"] *,
+[data-testid="stAppDeployButton"]:hover *,
+[data-testid="stAppDeployButton"]:focus-within *,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"],
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] *,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:hover *,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:focus *,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:focus-visible *,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:focus-within *,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"]:active *,
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button,
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button *,
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:hover *,
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:focus *,
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:focus-visible *,
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button:active *,
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"],
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] *,
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:hover *,
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:focus *,
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:focus-visible *,
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:focus-within *,
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]:active *,
+[data-testid="collapsedControl"],
+[data-testid="collapsedControl"] *,
+[data-testid="collapsedControl"]:hover *,
+[data-testid="collapsedControl"]:focus *,
+[data-testid="collapsedControl"]:focus-visible *,
+[data-testid="collapsedControl"]:focus-within *,
+[data-testid="collapsedControl"]:active * {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* SVG fill for filled icons and un-attributed shapes (avoids filling fill="none" paths) */
+[data-testid="stHeaderActionElements"] [fill]:not([fill="none"]),
+[data-testid="stHeaderActionElements"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
+[data-testid="stToolbar"] [fill]:not([fill="none"]),
+[data-testid="stToolbar"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
+[data-testid="stToolbarActionButton"] [fill]:not([fill="none"]),
+[data-testid="stToolbarActionButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
+[data-testid="stToolbarActionButtonIcon"] [fill]:not([fill="none"]),
+[data-testid="stActionButton"] [fill]:not([fill="none"]),
+[data-testid="stActionButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
+[data-testid="stActionButtonIcon"] [fill]:not([fill="none"]),
+[data-testid="stAppDeployButton"] [fill]:not([fill="none"]),
+[data-testid="stAppDeployButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] [fill]:not([fill="none"]),
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button [fill]:not([fill="none"]),
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] [fill]:not([fill="none"]),
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]),
+[data-testid="collapsedControl"] [fill]:not([fill="none"]),
+[data-testid="collapsedControl"] svg:not([fill="none"]):not([stroke]) path:not([fill="none"]):not([stroke]) {
+    fill: #000000 !important;
+    color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* SVG stroke for stroked icons */
+[data-testid="stHeaderActionElements"] [stroke]:not([stroke="none"]),
+[data-testid="stToolbar"] [stroke]:not([stroke="none"]),
+[data-testid="stToolbarActionButton"] [stroke]:not([stroke="none"]),
+[data-testid="stToolbarActionButtonIcon"] [stroke]:not([stroke="none"]),
+[data-testid="stActionButton"] [stroke]:not([stroke="none"]),
+[data-testid="stActionButtonIcon"] [stroke]:not([stroke="none"]),
+[data-testid="stAppDeployButton"] [stroke]:not([stroke="none"]),
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] [stroke]:not([stroke="none"]),
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button [stroke]:not([stroke="none"]),
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] [stroke]:not([stroke="none"]),
+[data-testid="collapsedControl"] [stroke]:not([stroke="none"]) {
+    stroke: #000000 !important;
+    color: #000000 !important;
+    opacity: 1 !important;
+}
+
+/* Force monochrome SVG/IMG icon graphics inside these specific icon elements to #000000 */
+[data-testid="stHeaderActionElements"] svg,
+[data-testid="stHeaderActionElements"] img,
+[data-testid="stToolbar"] svg,
+[data-testid="stToolbar"] img,
+[data-testid="stToolbarActionButton"] svg,
+[data-testid="stToolbarActionButton"] img,
+[data-testid="stToolbarActionButtonIcon"] svg,
+[data-testid="stActionButton"] svg,
+[data-testid="stActionButton"] img,
+[data-testid="stActionButtonIcon"] svg,
+[data-testid="stAppDeployButton"] svg,
+[data-testid="stAppDeployButton"] img,
+section[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] svg,
+section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] button svg,
+[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] svg,
+[data-testid="collapsedControl"] svg {
+    filter: brightness(0) !important;
+    opacity: 1 !important;
+}
+
+.block-container {
+    max-width: 1120px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+}
+
+/* Force crisp dark text across markdown containers */
+div[data-testid="stMarkdownContainer"],
+div[data-testid="stMarkdownContainer"] p,
+div[data-testid="stMarkdownContainer"] li,
+div[data-testid="stMarkdownContainer"] span {
+    color: #1F2937;
+}
+
 /* Sidebar Styling */
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #F0F7FF 0%, #FFFFFF 100%) !important;
