@@ -241,35 +241,6 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
-/* Native Streamlit toolbar is outside the app's reliable styling area.
-   Hide it and use the in-app toolbar below instead. */
-#MainMenu { visibility: hidden; }
-footer { visibility: hidden; }
-[data-testid="stHeader"] {
-    background: rgba(239, 246, 255, 0.88) !important;
-    backdrop-filter: blur(6px);
-}
-[data-testid="stToolbar"] { visibility: hidden !important; }
-.st-key-custom_toolbar button,
-.st-key-custom_toolbar a {
-    color: #000000 !important;
-    border: 1px solid #CBD5E1 !important;
-    background: rgba(255,255,255,0.82) !important;
-    border-radius: 10px !important;
-    min-height: 2.45rem !important;
-    font-weight: 650 !important;
-    box-shadow: 0 1px 3px rgba(15,23,42,0.06) !important;
-}
-.st-key-custom_toolbar button:hover,
-.st-key-custom_toolbar a:hover {
-    color: #000000 !important;
-    border-color: #64748B !important;
-    background: #EFF6FF !important;
-}
-.st-key-custom_toolbar svg {
-    fill: #000000 !important;
-    stroke: #000000 !important;
-}
 .block-container {
     max-width: 1120px;
     padding-top: 1.5rem;
@@ -1381,53 +1352,6 @@ def render_field_input(column):
 
 
 init_session_state()
-
-# --------------------------------
-# 5A. In-App Toolbar (black icons)
-# --------------------------------
-st.session_state.setdefault("toolbar_favorite", False)
-
-with st.container(key="custom_toolbar"):
-    back_col, fav_col, edit_col, share_col, github_col = st.columns(
-        [0.75, 0.65, 0.65, 0.65, 0.65],
-        gap="small",
-    )
-    with back_col:
-        if st.button("←", key="toolbar_back", help="Go back", use_container_width=True):
-            if st.session_state.show_results:
-                st.session_state.show_results = False
-            else:
-                st.session_state.current_step = max(1, st.session_state.current_step - 1)
-            st.session_state.validation_errors = []
-            st.rerun()
-    with fav_col:
-        favorite_label = "♥" if st.session_state.toolbar_favorite else "♡"
-        if st.button(favorite_label, key="toolbar_favorite_button", help="Add or remove favorite", use_container_width=True):
-            st.session_state.toolbar_favorite = not st.session_state.toolbar_favorite
-            st.rerun()
-    with edit_col:
-        st.link_button(
-            "✎",
-            "https://github.com/prkrt08/Student-Performance-Prediction/edit/main/app.py",
-            help="Edit app.py on GitHub",
-            use_container_width=True,
-        )
-    with share_col:
-        st.link_button(
-            "↗",
-            "mailto:?subject=EduMetric%20-%20Student%20Performance%20Prediction&body=https%3A%2F%2Fgithub.com%2Fprkrt08%2FStudent-Performance-Prediction",
-            help="Share the EduMetric project by email",
-            use_container_width=True,
-        )
-    with github_col:
-        st.link_button(
-            "GH",
-            "https://github.com/prkrt08/Student-Performance-Prediction",
-            help="Open GitHub repository",
-            use_container_width=True,
-        )
-
-
 
 # --------------------------------
 # 6. Sidebar Navigation & Guide
