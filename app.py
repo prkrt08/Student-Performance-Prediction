@@ -241,6 +241,31 @@ html, body, .stApp {
     color: #111827 !important;
 }
 
+/* ONLY EXISTING NAVBAR ICON COLORS — do not change navbar layout or background */
+[data-testid="stHeader"] [data-testid="stToolbar"] button,
+[data-testid="stHeader"] [data-testid="stToolbar"] a,
+[data-testid="stHeader"] [data-testid="stHeaderActionElements"] button,
+[data-testid="stHeader"] [data-testid="stHeaderActionElements"] a,
+[data-testid="stToolbar"] button,
+[data-testid="stToolbar"] a {
+    color: #000000 !important;
+}
+
+[data-testid="stHeader"] [data-testid="stToolbar"] svg,
+[data-testid="stHeader"] [data-testid="stHeaderActionElements"] svg,
+[data-testid="stToolbar"] svg {
+    color: #000000 !important;
+    stroke: #000000 !important;
+    fill: #000000 !important;
+}
+
+[data-testid="stHeader"] [data-testid="stToolbar"] svg *,
+[data-testid="stHeader"] [data-testid="stHeaderActionElements"] svg *,
+[data-testid="stToolbar"] svg * {
+    stroke: #000000 !important;
+    fill: #000000 !important;
+}
+
 /* Top Header, Toolbar & Sidebar Toggle Icons: Ensure Favorite, Edit, Share, GitHub, and Backward Arrow are pure black (#000000) */
 #MainMenu { visibility: hidden; }
 footer { visibility: hidden; }
