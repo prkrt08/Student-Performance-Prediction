@@ -1334,6 +1334,29 @@ button[data-testid="stBaseButton-secondary"]:hover * {
         padding: 1.4rem 1.3rem;
     }
 }
+
+/* Final override: recolor only icon graphics in the existing Streamlit header */
+[data-testid="stHeader"] svg,
+[data-testid="stHeader"] svg *,
+[data-testid="stToolbar"] svg,
+[data-testid="stToolbar"] svg *,
+[data-testid="stHeaderActionElements"] svg,
+[data-testid="stHeaderActionElements"] svg *,
+header[data-testid="stHeader"] svg,
+header[data-testid="stHeader"] svg * {
+    color: #000000 !important;
+    stroke: #000000 !important;
+    fill: #000000 !important;
+    filter: brightness(0) !important;
+}
+
+/* Material/icon-font glyphs in the existing header */
+[data-testid="stHeader"] [data-testid="stIconMaterial"],
+[data-testid="stHeader"] [data-testid="stIconMaterial"] *,
+[data-testid="stToolbar"] [data-testid="stIconMaterial"] {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+}
 </style>
 """,
     unsafe_allow_html=True,
