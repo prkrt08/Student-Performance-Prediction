@@ -1265,6 +1265,10 @@ def is_dropdown_column(column):
 def get_numeric_bounds(column):
     minimum = 0
     maximum = max(0, int(data[column].max()))
+
+    if column == "absences":
+        maximum = 32
+
     default = 0
     return minimum, maximum, default
 
