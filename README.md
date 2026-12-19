@@ -124,7 +124,7 @@ The application will open in your browser.
 
 ## Live Application
 
-[EduMetric — Student Performance Prediction]([https://student-performance-prediction-iwgxaur5g8o7n8bh23qfwf.streamlit.app/](https://student-performance-prediction-4m44ypdzebk8t9ddo3ejwn.streamlit.app/))
+[EduMetric — Student Performance Prediction](https://student-performance-prediction-4m44ypdzebk8t9ddo3ejwn.streamlit.app/)
 
 ## GitHub Repository
 
