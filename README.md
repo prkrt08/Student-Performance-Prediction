@@ -6,37 +6,37 @@ The application uses Machine Learning algorithms to analyze student data and est
 
 ## Features
 
-* Predicts estimated final examination marks out of 20.
-* Predicts whether a student will PASS or FAIL.
-* Interactive and user-friendly Streamlit interface.
-* Accepts student, family, academic, and lifestyle information.
-* Uses trained Machine Learning models for predictions.
-* Deployed online using Streamlit Community Cloud.
+- Predicts estimated final examination marks out of 20.
+- Predicts whether a student will PASS or FAIL.
+- Interactive and user-friendly Streamlit interface.
+- Accepts student, family, academic, and lifestyle information.
+- Uses trained Machine Learning models for predictions.
+- Deployed online using Streamlit Community Cloud.
 
 ## Technologies Used
 
-* Python – Programming language.
-* Pandas – Data manipulation and analysis.
-* NumPy – Numerical operations.
-* Scikit-learn – Machine Learning model development.
-* Matplotlib and Seaborn – Data visualization.
-* Joblib – Saving and loading trained models.
-* Streamlit – Web application development.
-* GitHub – Version control and project hosting.
-* Streamlit Community Cloud – Application deployment.
+- **Python** – Programming language.
+- **Pandas** – Data manipulation and analysis.
+- **NumPy** – Numerical operations.
+- **Scikit-learn** – Machine Learning model development.
+- **Matplotlib and Seaborn** – Data visualization.
+- **Joblib** – Saving and loading trained models.
+- **Streamlit** – Web application development.
+- **GitHub** – Version control and project hosting.
+- **Streamlit Community Cloud** – Application deployment.
 
 ## Machine Learning Algorithms
 
 This project uses two supervised Machine Learning algorithms:
 
-1. **Linear Regression**
+### 1. Linear Regression
 Used to predict the student's estimated final examination marks (G3).
-2. **Random Forest Classifier**
+
+### 2. Random Forest Classifier
 Used to classify students into two categories:
-* PASS – Final marks greater than or equal to 10.
-* FAIL – Final marks below 10.
 
-
+- PASS – Final marks greater than or equal to 10.
+- FAIL – Final marks below 10.
 
 ## Dataset Information
 
@@ -44,15 +44,15 @@ The project uses the Student Performance Dataset.
 
 The dataset contains information about:
 
-* Student details
-* Family background
-* Parents' education and occupation
-* Study time and past failures
-* School and family support
-* Lifestyle and personal activities
-* Previous examination marks (G1 and G2)
-* Student absences
-* Final examination marks (G3)
+- Student details
+- Family background
+- Parents' education and occupation
+- Study time and past failures
+- School and family support
+- Lifestyle and personal activities
+- Previous examination marks (G1 and G2)
+- Student absences
+- Final examination marks (G3)
 
 **Target Variable:** G3 (Final Grade)
 
@@ -63,7 +63,7 @@ The models were evaluated using a held-out test dataset.
 ### Classification Model
 
 | Evaluation Metric | Score |
-| --- | --- |
+|---|---:|
 | Accuracy | 92.31% |
 | Precision | 95.18% |
 | Recall | 95.76% |
@@ -72,7 +72,7 @@ The models were evaluated using a held-out test dataset.
 ### Regression Model
 
 | Evaluation Metric | Score |
-| --- | --- |
+|---|---:|
 | Mean Absolute Error (MAE) | 0.89 |
 | R² Score | 0.8178 |
 
@@ -90,31 +90,30 @@ Student-Performance-Prediction/
 ├── feature_columns.pkl
 ├── requirements.txt
 └── README.md
-
 ```
 
 ## Live Application
 
-EduMetric — Student Performance Prediction(https://student-performance-prediction-4m44ypdzebk8t9ddo3ejwn.streamlit.app/)
+[EduMetric — Student Performance Prediction](https://student-performance-prediction-4m44ypdzebk8t9ddo3ejwn.streamlit.app/)
 
 ## GitHub Repository
 
-Student Performance Prediction — GitHub(https://github.com/prkrt08/Student-Performance-Prediction.git)
+[Student Performance Prediction — GitHub](https://github.com/prkrt08/Student-Performance-Prediction.git)
 
 ## Future Improvements
 
-* Improve prediction accuracy and failure detection.
-* Add explainable AI to understand prediction results.
-* Evaluate models using cross-validation and additional unseen data.
-* Add more student performance indicators.
-* Improve the user interface and prediction reports.
+- Improve prediction accuracy and failure detection.
+- Add explainable AI to understand prediction results.
+- Evaluate models using cross-validation and additional unseen data.
+- Add more student performance indicators.
+- Improve the user interface and prediction reports.
 
 ## Limitations
 
-* Predictions are estimates and not guaranteed academic results.
-* Model performance may vary for students whose data differs from the training dataset.
-* The regression and classification models operate independently, so their predictions may occasionally disagree.
-* The application should not be used as the sole basis for real academic decisions.
+- Predictions are estimates and not guaranteed academic results.
+- Model performance may vary for students whose data differs from the training dataset.
+- The regression and classification models operate independently, so their predictions may occasionally disagree.
+- The application should not be used as the sole basis for real academic decisions.
 
 ## Conclusion
 
@@ -122,4 +121,4 @@ EduMetric demonstrates how Machine Learning can be used to analyze student infor
 
 **Project Name:** EduMetric — Student Performance Prediction
 
-Developed using Python, Scikit-learn and Streamlit.
+**Developed using Python, Scikit-learn and Streamlit.**
