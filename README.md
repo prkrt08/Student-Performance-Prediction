@@ -89,7 +89,6 @@ Student-Performance-Prediction/
 ├── classification_model.pkl
 ├── feature_columns.pkl
 ├── requirements.txt
-├── config.toml
 └── README.md
 ```
 
