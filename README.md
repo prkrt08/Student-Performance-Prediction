@@ -95,11 +95,11 @@ Student-Performance-Prediction/
 
 ## Live Application
 
-EduMetric — Student Performance Prediction
+EduMetric — Student Performance Prediction(https://student-performance-prediction-4m44ypdzebk8t9ddo3ejwn.streamlit.app/)
 
 ## GitHub Repository
 
-Student Performance Prediction — GitHub
+Student Performance Prediction — GitHub(https://github.com/prkrt08/Student-Performance-Prediction.git)
 
 ## Future Improvements
 
